@@ -20,7 +20,10 @@ NEXT_PUBLIC_ADMIN_API_URL = "https://pf.digigalaxy.cloud"
 #   npx wrangler secret put OPENAI_API_KEY
 #   npx wrangler secret put AI_API_KEY
 #   npx wrangler secret put CLOUDFLARE_AI_TOKEN
+# AI_API_URL is the GOP backend proxy window; AI_API_KEY must hold the SAME
+# value as Content AI Settings -> AI Proxy Token on pf.digigalaxy.cloud.
 AI_PROVIDER = "openai"
+AI_API_URL = "https://pf.digigalaxy.cloud/api/method/gop.content_intel.agents.api.ai_proxy_chat"
 AI_MODEL = "qwen2.5:7b"
 OPENAI_BASE_URL = "https://api.openai.com/v1"
 OPENAI_MODEL = "gpt-4o-mini"

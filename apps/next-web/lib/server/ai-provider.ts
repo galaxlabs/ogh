@@ -17,12 +17,25 @@ function env(value: string | undefined) {
 /**
  * Every configured provider, in the order they should be tried.
  *
- * The cloud endpoint (AI_API_URL) keeps priority because it is the cheap local
- * one, OpenAI is the fallback, and Cloudflare Workers AI is the last resort.
- * Any combination can be enabled at the same time.
+ * Free Gemini keeps priority, then the cheap local cloud endpoint (AI_API_URL),
+ * then paid OpenAI as the fallback, and Cloudflare Workers AI as the last
+ * resort. Any combination can be enabled at the same time.
  */
 function getConfigs(): AiConfig[] {
   const configs: AiConfig[] = [];
+
+  const geminiKey = env(process.env.GEMINI_API_KEY);
+  if (geminiKey) {
+    configs.push({
+      name: "gemini",
+      endpoint: (
+        env(process.env.GEMINI_BASE_URL) || "https://generativelanguage.googleapis.com/v1beta/openai"
+      ).replace(/\/+$/, ""),
+      apiKey: geminiKey,
+      model: env(process.env.GEMINI_MODEL) || "gemini-2.0-flash",
+      style: "openai",
+    });
+  }
 
   const cloudEndpoint = env(process.env.AI_API_URL);
   if (cloudEndpoint) {
@@ -66,10 +79,31 @@ function isConfigured() {
   return getConfigs().length > 0;
 }
 
+/**
+ * Build the chat-completions URL from an OpenAI-style base. Bases may already
+ * carry a version path (/v1 for OpenAI, /v1beta/openai for Gemini) or be a bare
+ * host (Ollama); appending /v1 blindly would double it and 404.
+ */
+function openaiUrl(base: string) {
+  const b = base.replace(/\/+$/, "");
+  if (/\/chat\/completions$/.test(b)) return b;
+  if (b.includes("/api/method/")) return b;
+  if (/\/(v1|openai)$/.test(b)) return `${b}/chat/completions`;
+  return `${b}/v1/chat/completions`;
+}
+
 async function callProvider(config: AiConfig, prompt: string, system: string, maxTokens: number) {
+  const url =
+    config.style === "openai" ? openaiUrl(config.endpoint) : config.endpoint;
+
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (config.apiKey) {
-    headers.Authorization = `Bearer ${config.apiKey}`;
+    // Frappe intercepts Authorization: Bearer for its own auth; use a dedicated header.
+    if (url.includes("/api/method/")) {
+      headers["X-AI-Proxy-Token"] = config.apiKey;
+    } else {
+      headers.Authorization = `Bearer ${config.apiKey}`;
+    }
   }
 
   const body =
@@ -91,11 +125,6 @@ async function callProvider(config: AiConfig, prompt: string, system: string, ma
           max_tokens: maxTokens,
         };
 
-  const url =
-    config.style === "openai"
-      ? `${config.endpoint}/v1/chat/completions`
-      : config.endpoint;
-
   const response = await fetch(url, {
     method: "POST",
     headers,
@@ -108,13 +137,18 @@ async function callProvider(config: AiConfig, prompt: string, system: string, ma
     throw new Error(`AI request failed (${response.status}): ${text.slice(0, 200)}`);
   }
 
-  const data = await response.json();
+  const raw = await response.json();
+  // Frappe wraps whitelisted-method results in {"message": ...}; unwrap it.
+  const data =
+    raw && typeof raw === "object" && "message" in raw && !("choices" in raw)
+      ? raw.message
+      : raw;
   if (config.style === "workers_ai") {
     const result = data?.result;
-    if (typeof result === "string") return result;
-    return result?.response || "";
+    if (typeof result === "string") return { content: result, model: "" };
+    return { content: result?.response || "", model: "" };
   }
-  return data?.choices?.[0]?.message?.content || "";
+  return { content: data?.choices?.[0]?.message?.content || "", model: data?.model || "" };
 }
 
 /**
@@ -136,9 +170,14 @@ export async function callCompletionsWithFallback(
   const errors: string[] = [];
   for (const config of configs) {
     try {
-      const content = await callProvider(config, prompt, system, maxTokens);
-      if (content) {
-        return { content, provider: config.name, model: config.model, errors };
+      const reply = await callProvider(config, prompt, system, maxTokens);
+      if (reply.content) {
+        return {
+          content: reply.content,
+          provider: config.name,
+          model: reply.model || config.model,
+          errors,
+        };
       }
       errors.push(`${config.name}: empty response`);
     } catch (error) {
@@ -149,11 +188,6 @@ export async function callCompletionsWithFallback(
   }
 
   throw new Error(errors.join(" | ") || "All AI providers failed.");
-}
-
-async function callCompletions(prompt: string, system: string, maxTokens = 1800) {
-  const result = await callCompletionsWithFallback(prompt, system, maxTokens);
-  return result.content;
 }
 
 const TRANSLATE_SYSTEM =
@@ -184,15 +218,16 @@ export async function translateArticle(payload: {
   const body = String(text || "").slice(0, 24000);
 
   try {
-    const result = await callCompletions(
+    const result = await callCompletionsWithFallback(
       `Translate the following article into ${targetLanguage}.\n\nTITLE:\n${source}\n\nBODY:\n${body}`,
       TRANSLATE_SYSTEM,
       4000
     );
     return NextResponse.json({
       ok: true,
-      provider: process.env.AI_PROVIDER || "OpenGuideHub AI",
-      content: result || "",
+      provider: result.provider,
+      model: result.model,
+      content: result.content || "",
       targetLanguage,
     });
   } catch (error) {
@@ -229,12 +264,17 @@ export async function explainArticle(payload: {
   const lang = language || "English";
 
   try {
-    const answer = await callCompletions(
+    const result = await callCompletionsWithFallback(
       `Article title: ${source}\n\nArticle content:\n${body}\n\nQuestion: ${question}\n\nAnswer in ${lang}.`,
       EXPLAIN_SYSTEM,
       1500
     );
-    return NextResponse.json({ ok: true, answer: answer || "" });
+    return NextResponse.json({
+      ok: true,
+      answer: result.content || "",
+      provider: result.provider,
+      model: result.model,
+    });
   } catch (error) {
     return NextResponse.json(
       {
