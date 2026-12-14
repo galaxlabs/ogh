@@ -19,7 +19,7 @@ export function StoryDetailClient({ story }: StoryDetailClientProps) {
 
       {story.cover_image && (
         <div className="relative mb-8 aspect-[21/9] overflow-hidden rounded-lg">
-          <Image src={story.cover_image} alt={story.title} fill className="object-cover" priority />
+          <Image src={story.cover_image} alt={story.title} fill className="object-cover" priority fetchPriority="high" />
         </div>
       )}
 

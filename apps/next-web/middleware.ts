@@ -31,8 +31,8 @@ export function middleware(request: NextRequest) {
       "frame-ancestors 'self'",
       "form-action 'self'",
       "img-src 'self' data: blob: https: https://www.cloudflareinsights.com",
-      "font-src 'self' data:",
-      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com",
       "connect-src 'self' https: https://cloudflareinsights.com",
     ].join("; ")

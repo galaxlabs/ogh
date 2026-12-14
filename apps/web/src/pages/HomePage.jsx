@@ -17,8 +17,9 @@ import ReviewCard from '@/components/ReviewCard.jsx';
 import NewsletterSignup from '@/components/NewsletterSignup.jsx';
 import { articles, categories } from '@/data/articles.js';
 import { getTranslation } from '@/data/i18n.js';
-import { fetchPublicPosts, mergeArticles } from '@/lib/publicContentService.js';
+import { fetchPublicPosts } from '@/lib/publicContentService.js';
 import { buildCategoryStats, slugifyCategory } from '@/lib/categoryUtils.js';
+import { getCurrentPublicationConfig, getPublicationSiteUrl, mergePublicationArticles } from '@/lib/publicationContext.js';
 
 function HomePage() {
   const [currentLanguage, setCurrentLanguage] = useState('en');
@@ -26,14 +27,15 @@ function HomePage() {
   const [discoverQuery, setDiscoverQuery] = useState('');
   const [activeLane, setActiveLane] = useState('all');
   const translations = getTranslation(currentLanguage);
+  const publication = getCurrentPublicationConfig();
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') || 'en';
     setCurrentLanguage(savedLanguage);
 
     fetchPublicPosts()
-      .then((remoteArticles) => setAllArticles(mergeArticles(articles, remoteArticles)))
-      .catch(() => setAllArticles(articles));
+      .then((remoteArticles) => setAllArticles(mergePublicationArticles(articles, remoteArticles, publication)))
+      .catch(() => setAllArticles(mergePublicationArticles(articles, [], publication)));
   }, []);
 
   const handleLanguageChange = (lang) => {
@@ -50,15 +52,11 @@ function HomePage() {
   const categoryStats = buildCategoryStats(categories, allArticles);
   const discoveryLanes = [
     { label: 'All', value: 'all' },
-    { label: 'AI', value: 'artificial-intelligence' },
-    { label: 'AI Tools', value: 'ai-tools' },
-    { label: 'FOSS', value: 'foss-updates' },
-    { label: 'Tutorials', value: 'tutorials' },
-    { label: 'Security', value: 'cybersecurity' },
+    ...publication.lanes.map((lane) => ({ label: lane, value: slugifyCategory(lane) })),
   ];
   const quickDiscovery = allArticles
     .filter((article) => {
-      const matchesLane = activeLane === 'all' || slugifyCategory(article.category) === activeLane;
+      const matchesLane = activeLane === 'all' || slugifyCategory(article.category) === activeLane || `${article.title} ${article.excerpt}`.toLowerCase().includes(activeLane.replace(/-/g, ' '));
       const haystack = `${article.title} ${article.excerpt} ${article.category} ${(article.tags || []).join(' ')}`.toLowerCase();
       const matchesQuery = !discoverQuery.trim() || haystack.includes(discoverQuery.trim().toLowerCase());
       return matchesLane && matchesQuery;
@@ -97,7 +95,7 @@ function HomePage() {
       text: 'Each article can now be translated on demand into Urdu, Arabic, and other languages.',
     },
   ];
-  const siteUrl = 'https://openguidehub.org';
+  const siteUrl = getPublicationSiteUrl(publication);
   const seoKeywords = ['OpenGuideHub', 'AI guides', 'AI tools', 'FOSS updates', 'science tutorials', 'technology articles', 'multilingual learning', 'article translator', 'Urdu translation', 'Arabic translation', 'research search'].join(', ');
   const websiteSchema = {
     '@context': 'https://schema.org',
@@ -116,11 +114,11 @@ function HomePage() {
   return (
     <>
       <Helmet>
-        <title>{`OpenGuideHub - ${translations.home.heroTitle}`}</title>
-        <meta name="description" content={translations.home.heroSubtitle} />
+        <title>{`${publication.brandName} - ${publication.heroTitle}`}</title>
+        <meta name="description" content={publication.heroSubtitle} />
         <link rel="canonical" href={siteUrl} />
-        <meta property="og:title" content={`OpenGuideHub - ${translations.home.heroTitle}`} />
-        <meta property="og:description" content={translations.home.heroSubtitle} />
+        <meta property="og:title" content={`${publication.brandName} - ${publication.heroTitle}`} />
+        <meta property="og:description" content={publication.heroSubtitle} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={siteUrl} />
         <meta name="twitter:card" content="summary_large_image" />
@@ -134,17 +132,18 @@ function HomePage() {
           currentLanguage={currentLanguage}
           onLanguageChange={handleLanguageChange}
           translations={translations}
+          publication={publication}
         />
 
         <main className="flex-1">
           <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
             <div className="absolute inset-0">
               <img
-                src="https://images.unsplash.com/photo-1699100329878-7f28bb780787"
+                src={publication.heroImage}
                 alt="Hero background"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-black/70" />
+              <div className={`absolute inset-0 bg-gradient-to-br ${publication.heroOverlay}`} />
             </div>
             
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
@@ -155,13 +154,13 @@ function HomePage() {
               >
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 backdrop-blur-sm text-primary text-sm font-medium mb-6">
                   <Sparkles className="h-4 w-4" />
-                  <span>Your Knowledge Hub</span>
+                  <span>{publication.badge}</span>
                 </div>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-white">
-                  {translations.home.heroTitle}
+                  {publication.heroTitle}
                 </h1>
                 <p className="text-xl text-white/90 max-w-3xl mx-auto mb-8 leading-relaxed">
-                  {translations.home.heroSubtitle}
+                  {publication.heroSubtitle}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link to="/articles">

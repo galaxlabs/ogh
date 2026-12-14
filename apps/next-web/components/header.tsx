@@ -12,6 +12,7 @@ import { FontSwitcher } from "@/components/font-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchBar, SearchButton } from "@/components/search-bar";
 import { usePublication } from "@/components/publication-provider";
+import { publicationVisualTheme } from "@/lib/publications";
 
 function slugify(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -21,6 +22,7 @@ export function Header() {
   const pathname = usePathname();
   const { translations } = useLanguage();
   const { publication } = usePublication();
+  const theme = publicationVisualTheme(publication);
   const [isOpen, setIsOpen] = useState(false);
 
   const nav = translations?.nav || {};
@@ -30,6 +32,7 @@ export function Header() {
         { label: nav.home || "Home", path: "/" },
         { label: nav.categories || "Categories", path: "/categories" },
         { label: nav.articles || "Articles", path: "/articles" },
+        { label: "Directory", path: "/directory" },
         ...publication.categories.slice(0, 4).map((category) => ({
           label: category,
           path: `/articles?category=${encodeURIComponent(slugify(category))}`,
@@ -40,6 +43,7 @@ export function Header() {
         { label: nav.home || "Home", path: "/" },
         { label: nav.categories || "Categories", path: "/categories" },
         { label: nav.articles || "Articles", path: "/articles" },
+        { label: "Directory", path: "/directory" },
         { label: nav.downloads || "Downloads", path: "/downloads" },
         { label: nav.tutorials || "Tutorials", path: "/tutorials" },
         { label: nav.reviews || "Reviews", path: "/reviews" },
@@ -58,8 +62,8 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary">
-                <span className="text-lg font-bold text-white">O</span>
+              <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${theme.brandAccent}`}>
+                <span className="text-sm font-bold tracking-tight text-white">{theme.brandInitial}</span>
               </div>
               <span className="hidden text-xl font-bold md:inline">{publication?.name || "OpenGuideHub"}</span>
             </Link>

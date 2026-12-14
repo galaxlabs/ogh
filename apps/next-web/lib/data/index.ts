@@ -29,11 +29,15 @@ export interface CategoryStats extends Category {
 	count: number;
 }
 
+// A CMS article keeps its content type in `category` and its topic in `topic`,
+// so matching only on `category` leaves every real topic counted at zero.
+function topicSlugOf(article: Article): string {
+	return slugifyCategoryName(article.topic || article.category || "");
+}
+
 export function buildCategoryStats(baseCategories: Category[], articleList: Article[]): CategoryStats[] {
 	return baseCategories.map((cat) => ({
 		...cat,
-		count: articleList.filter(
-			(a) => slugifyCategoryName(a.category) === cat.slug
-		).length,
+		count: articleList.filter((a) => topicSlugOf(a) === cat.slug).length,
 	}));
 }

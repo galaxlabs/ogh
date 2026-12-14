@@ -7,7 +7,7 @@ import { Menu, Search } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import SearchBar from './SearchBar.jsx';
 
-function Header({ currentLanguage, onLanguageChange, translations }) {
+function Header({ currentLanguage, onLanguageChange, translations, publication }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
@@ -19,7 +19,7 @@ function Header({ currentLanguage, onLanguageChange, translations }) {
     document.documentElement.dir = ['ur', 'ar'].includes(currentLanguage) ? 'rtl' : 'ltr';
   }, [currentLanguage]);
 
-  const navigationItems = [
+  const navigationItems = publication?.nav || [
     { label: translations.nav.home, path: '/' },
     { label: translations.nav.categories, path: '/categories' },
     { label: translations.nav.articles, path: '/articles' },
@@ -50,7 +50,7 @@ function Header({ currentLanguage, onLanguageChange, translations }) {
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                 <span className="text-white font-bold text-lg">O</span>
               </div>
-              <span className="font-bold text-xl hidden md:inline">OpenGuideHub</span>
+              <span className="font-bold text-xl hidden md:inline">{publication?.brandName || 'OpenGuideHub'}</span>
             </Link>
 
             <nav className="hidden lg:flex items-center gap-1">

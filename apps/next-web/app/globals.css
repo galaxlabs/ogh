@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -81,6 +80,8 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --font-ubuntu: "Ubuntu", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-noto-naskh: "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
 .dark {
@@ -147,25 +148,25 @@
 
   /* Font family utility classes for the font picker preview + headings */
   .font-nastaliq {
-    font-family: var(--font-noto-nastaliq), var(--font-noto-naskh), sans-serif;
+    font-family: "Noto Nastaliq Urdu", var(--font-noto-naskh), sans-serif;
   }
   .font-gulzar {
-    font-family: var(--font-gulzar), var(--font-noto-nastaliq), sans-serif;
+    font-family: "Gulzar", "Noto Nastaliq Urdu", sans-serif;
   }
   .font-amiri {
-    font-family: var(--font-amiri), var(--font-noto-naskh), sans-serif;
+    font-family: "Amiri", var(--font-noto-naskh), sans-serif;
   }
   .font-scheherazade {
-    font-family: var(--font-scheherazade), var(--font-noto-naskh), sans-serif;
+    font-family: "Scheherazade New", var(--font-noto-naskh), sans-serif;
   }
   .font-lateef {
-    font-family: var(--font-lateef), var(--font-noto-naskh), sans-serif;
+    font-family: "Lateef", var(--font-noto-naskh), sans-serif;
   }
   .font-reem-kufi {
-    font-family: var(--font-reem-kufi), var(--font-noto-naskh), sans-serif;
+    font-family: "Reem Kufi", var(--font-noto-naskh), sans-serif;
   }
   .font-aref-ruqaa {
-    font-family: var(--font-aref-ruqaa), var(--font-noto-naskh), sans-serif;
+    font-family: "Aref Ruqaa", var(--font-noto-naskh), sans-serif;
   }
 }
 
@@ -222,17 +223,24 @@
 
 /* ---------------- script aware article typography ---------------- */
 
-/* Urdu articles use the Nastaliq script, with the extra leading it needs */
+/* Urdu articles use the Nastaliq script, with the extra leading it needs.
+   On English shells the web Naskh fallback is skipped so mixed-script card
+   titles never pull an Arabic font onto the critical path; Urdu/Arabic hubs
+   already load Naskh site-wide via the html[lang] rules above. */
 .ogh-urdu {
-  font-family: var(--font-noto-nastaliq), var(--font-noto-naskh), serif;
+  font-family: "Noto Nastaliq Urdu", serif;
   line-height: 2.1;
   letter-spacing: 0;
+}
+html[lang="ur"] .ogh-urdu,
+html[lang="ar"] .ogh-urdu {
+  font-family: "Noto Nastaliq Urdu", var(--font-noto-naskh), serif;
 }
 .ogh-urdu h1,
 .ogh-urdu h2,
 .ogh-urdu h3,
 .ogh-urdu h4 {
-  font-family: var(--font-noto-nastaliq), var(--font-noto-naskh), serif;
+  font-family: "Noto Nastaliq Urdu", var(--font-noto-naskh), serif;
   line-height: 1.9;
 }
 .ogh-urdu p,
@@ -257,4 +265,37 @@
   font-family: ui-monospace, SFMono-Regular, monospace;
   direction: ltr;
   text-align: left;
+}
+
+/* Headline ticker (magazine/financial hubs): track is duplicated, so -50% loops seamlessly */
+@keyframes ogh-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Radix overlay enter/exit animations. Replaces the tw-animate-css import
+   (it only existed for sheet.tsx + dropdown-menu.tsx animate-in/out classes). */
+@keyframes ogh-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes ogh-fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes ogh-pop-in { from { opacity: 0; scale: 0.95 } to { opacity: 1; scale: 1 } }
+@keyframes ogh-pop-out { from { opacity: 1; scale: 1 } to { opacity: 0; scale: 0.95 } }
+@keyframes ogh-panel-in {
+  from { opacity: 0; translate: var(--ogh-panel-x, 0) var(--ogh-panel-y, 0) }
+  to { opacity: 1; translate: 0 0 }
+}
+@keyframes ogh-panel-out {
+  from { opacity: 1 }
+  to { opacity: 0; translate: var(--ogh-panel-x, 0) var(--ogh-panel-y, 0) }
+}
+[data-slot="sheet-content"][data-side="right"] { --ogh-panel-x: 40px; }
+[data-slot="sheet-content"][data-side="left"] { --ogh-panel-x: -40px; }
+[data-slot="sheet-content"][data-side="top"] { --ogh-panel-y: -40px; }
+[data-slot="sheet-content"][data-side="bottom"] { --ogh-panel-y: 40px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="sheet-content"],
+  [data-slot="sheet-overlay"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"] {
+    animation: none;
+  }
 }

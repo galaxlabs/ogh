@@ -14,6 +14,7 @@ import { TrendingCard } from "@/components/trending-card";
 import { TutorialCard } from "@/components/tutorial-card";
 import { ReviewCard } from "@/components/review-card";
 import { CategoryCard } from "@/components/category-card";
+import { HeadlineTicker } from "@/components/headline-ticker";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 import { useLanguage } from "@/components/language-provider";
 import { categoryHref } from "@/lib/cms";
@@ -45,6 +46,7 @@ export function HomeClient({
   articles,
   categoryStats,
   categoryTree = [],
+  contentTypes,
   currentSubdomain = null,
   publication = null,
   heroImage,
@@ -53,6 +55,7 @@ export function HomeClient({
   articles: Article[];
   categoryStats: CategoryStats[];
   categoryTree?: CategoryNode[];
+  contentTypes?: string[];
   currentSubdomain?: string | null;
   publication?: Publication | null;
   heroImage?: string;
@@ -62,6 +65,7 @@ export function HomeClient({
   const home = translations?.home || {};
   const common = translations?.common || {};
   const theme = publicationVisualTheme(publication);
+  const layout = theme.layout || "classic";
 
   const [discoverQuery, setDiscoverQuery] = useState("");
   const [activeLane, setActiveLane] = useState("all");
@@ -69,16 +73,21 @@ export function HomeClient({
   const slugify = (value: string) =>
     value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-  const featuredArticles = articles.filter((a) => a.featured);
-  const latestArticles = articles.slice(0, 4);
-  const trendingArticles = articles.slice(0, 4);
-  const tutorialArticles = articles
-    .filter((a) => a.category.includes("Tutorial") || a.category === "Programming")
-    .slice(0, 2);
-  const reviewArticles = articles.filter((a) => a.category.includes("Review")).slice(0, 2);
-  const scienceArticles = articles
-    .filter((a) => ["Physics", "Chemistry", "Biology"].includes(a.category))
-    .slice(0, 2);
+  // A reader meets these sections top to bottom, so each one takes from what the
+  // sections above have not shown yet. Without this the newest posts appear in the
+  // discovery grid, the latest block and the trending block on the same page.
+  const shown = new Set<string>();
+  const take = (list: Article[], count: number) => {
+    const picked: Article[] = [];
+    for (const article of list) {
+      if (picked.length >= count) break;
+      if (shown.has(article.slug)) continue;
+      shown.add(article.slug);
+      picked.push(article);
+    }
+    return picked;
+  };
+
   const discoveryLanes = [
     { label: "All", value: "all" },
     ...(publication
@@ -92,30 +101,70 @@ export function HomeClient({
         ]),
   ];
 
+  const quickDiscovery = take(
+    articles.filter((article) => {
+      const matchesLane =
+        activeLane === "all" || slugify(article.category) === activeLane;
+      const haystack =
+        `${article.title} ${article.excerpt} ${article.category} ${(article.tags || []).join(" ")}`.toLowerCase();
+      const matchesQuery =
+        !discoverQuery.trim() || haystack.includes(discoverQuery.trim().toLowerCase());
+      return matchesLane && matchesQuery;
+    }),
+    4
+  );
+
   const spotlightRows = [
     {
       title: "For AI builders",
-      items: articles
-        .filter((article) => ["Artificial Intelligence", "AI Tools", "AI Agents"].includes(article.category))
-        .slice(0, 3),
+      items: take(
+        articles.filter((article) =>
+          ["Artificial Intelligence", "AI Tools", "AI Agents"].includes(article.category)
+        ),
+        3
+      ),
     },
     {
       title: "For learners",
-      items: articles
-        .filter((article) => ["Tutorials", "Programming", "Science"].includes(article.category))
-        .slice(0, 3),
+      items: take(
+        articles.filter((article) =>
+          ["Tutorials", "Programming", "Science"].includes(article.category)
+        ),
+        3
+      ),
     },
     {
       title: "Open source radar",
-      items: articles
-        .filter((article) => ["FOSS Updates", "Open Source", "Technology"].includes(article.category))
-        .slice(0, 3),
+      items: take(
+        articles.filter((article) =>
+          ["FOSS Updates", "Open Source", "Technology"].includes(article.category)
+        ),
+        3
+      ),
     },
   ].filter((row) => row.items.length > 0);
 
+  const featuredArticles = take(
+    articles.filter((a) => a.featured),
+    5
+  );
+  const latestArticles = take(articles, 4);
+  const trendingArticles = take(articles, 4);
+  const tutorialArticles = take(
+    articles.filter((a) => a.category.includes("Tutorial") || a.category === "Programming"),
+    2
+  );
+  const reviewArticles = take(articles.filter((a) => a.category.includes("Review")), 2);
+  const scienceArticles = take(
+    articles.filter((a) => ["Physics", "Chemistry", "Biology"].includes(a.category)),
+    2
+  );
+
   // Content-type gating: Downloads section only renders when the category tree
-  // for this publication supports that content type.
+  // for this publication supports that content type. The server precomputes the
+  // full-tree type set so the client never receives the nested tree itself.
   const hasContentType = (type: string) => {
+    if (contentTypes) return contentTypes.includes(type);
     const walk = (list: CategoryNode[]): boolean =>
       list.some((n) => (n.content_types || []).includes(type) || walk(n.children || []));
     return categoryTree.length > 0 ? walk(categoryTree) : true;
@@ -124,20 +173,14 @@ export function HomeClient({
   const showAiFocus = !publication || publication.key === "ai";
   const showScienceSection = !publication || publication.key === "science";
 
-  const quickDiscovery = articles
-    .filter((article) => {
-      const matchesLane =
-        activeLane === "all" || slugify(article.category) === activeLane;
-      const haystack =
-        `${article.title} ${article.excerpt} ${article.category} ${(article.tags || []).join(" ")}`.toLowerCase();
-      const matchesQuery =
-        !discoverQuery.trim() || haystack.includes(discoverQuery.trim().toLowerCase());
-      return matchesLane && matchesQuery;
-    })
-    .slice(0, 4);
-
   return (
     <>
+      {layout === "magazine" && (
+        <HeadlineTicker items={articles.slice(0, 8)} label="Breaking" accent="bg-slate-950" />
+      )}
+      {layout === "financial" && (
+        <HeadlineTicker items={articles.slice(0, 10)} label="Market Pulse" accent="bg-[#0b1220]" />
+      )}
       <section className={`relative flex min-h-[90vh] items-center justify-center overflow-hidden border-b ${theme.hero}`}>
         <div className="absolute inset-0">
           <Image
@@ -148,13 +191,13 @@ export function HomeClient({
             alt={heroImageAlt || "Hero background"}
             fill
             priority
+            fetchPriority="high"
+            quality={55}
             sizes="100vw"
             className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/55 to-black/70" />
-          {publication?.key === "science" && <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(45,212,191,0.28),transparent_28%)]" />}
-          {publication?.key === "tech" && <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(59,130,246,0.22)_1px,transparent_1px),linear-gradient(rgba(59,130,246,0.16)_1px,transparent_1px)] bg-[size:56px_56px]" />}
-          {publication?.key === "ai" && <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(217,70,239,0.32),transparent_30%)]" />}
+          {theme.heroGlow && <div className={`absolute inset-0 ${theme.heroGlow}`} />}
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
@@ -167,13 +210,7 @@ export function HomeClient({
               {publication ? publication.tagline : home.heroTitle}
             </h1>
             <p className="mx-auto mb-8 max-w-3xl text-xl leading-relaxed text-white/90">
-              {publication?.key === "science"
-                ? "A focused science reading desk for physics, chemistry, biology, earth science, astronomy, and environmental learning."
-                : publication?.key === "tech"
-                  ? "A developer publication for programming, cloud infrastructure, security, data, and modern web engineering."
-                  : publication?.key === "ai"
-                    ? "An AI publication for tools, agents, automation, and practical artificial intelligence guides."
-                    : home.heroSubtitle}
+              {theme.heroBlurb || (publication ? publication.tagline : home.heroSubtitle)}
             </p>
             {publication && (
               <div className="mx-auto mb-8 flex max-w-4xl flex-wrap justify-center gap-2">
@@ -292,22 +329,51 @@ export function HomeClient({
             </p>
           </div>
 
-          <div className="mb-8 grid gap-8 lg:grid-cols-2">
-            <div className="lg:row-span-2">
-              {featuredArticles[0] && <FeaturedArticleCard article={featuredArticles[0]} large />}
+          {layout === "magazine" ? (
+            <div className="grid gap-8 lg:grid-cols-3">
+              <div className="lg:col-span-2">
+                {featuredArticles[0] && <FeaturedArticleCard article={featuredArticles[0]} large />}
+              </div>
+              <div className="divide-y overflow-hidden rounded-2xl border bg-background">
+                {featuredArticles.slice(1, 6).map((article) => (
+                  <Link key={article.id} href={`/articles/${article.slug}`} className="group block p-4 transition-colors hover:bg-muted/40">
+                    <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-red-700 dark:text-red-300">
+                      {article.category}
+                    </div>
+                    <div className="line-clamp-2 text-sm font-medium leading-6 transition-colors group-hover:text-primary">
+                      <span
+                        className={articleLanguageMeta(article.language).className || undefined}
+                        dir={articleLanguageMeta(article.language).direction}
+                        lang={article.language || undefined}
+                      >
+                        {article.title}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-xs text-muted-foreground">{article.readingTime} min read</div>
+                  </Link>
+                ))}
+              </div>
             </div>
-            <div className="grid gap-8">
-              {featuredArticles.slice(1, 3).map((article) => (
-                <FeaturedArticleCard key={article.id} article={article} />
-              ))}
-            </div>
-          </div>
+          ) : (
+            <>
+              <div className="mb-8 grid gap-8 lg:grid-cols-2">
+                <div className="lg:row-span-2">
+                  {featuredArticles[0] && <FeaturedArticleCard article={featuredArticles[0]} large />}
+                </div>
+                <div className="grid gap-8">
+                  {featuredArticles.slice(1, 3).map((article) => (
+                    <FeaturedArticleCard key={article.id} article={article} />
+                  ))}
+                </div>
+              </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            {featuredArticles.slice(3, 5).map((article) => (
-              <FeaturedArticleCard key={article.id} article={article} />
-            ))}
-          </div>
+              <div className="grid gap-8 md:grid-cols-2">
+                {featuredArticles.slice(3, 5).map((article) => (
+                  <FeaturedArticleCard key={article.id} article={article} />
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
 

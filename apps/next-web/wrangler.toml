@@ -1,9 +1,26 @@
 # Cloudflare Workers config for OpenGuideHub universal frontend (next-web)
 name = "openguidehub-frontend"
-main = ".open-next/worker.js"
+main = "gateway.js"
 compatibility_date = "2025-01-01"
-compatibility_flags = ["nodejs_compat"]
+compatibility_flags = ["nodejs_compat", "enable_ctx_exports"]
 workers_dev = true
+
+# Workers Cache (edge HTML caching). Zone-level Cache Rules do NOT apply to
+# Worker responses — the Worker controls its own cache. The gateway entrypoint
+# is uncached (hostname is not part of the default cache key); CachedApp is
+# cached and receives cf.cacheKey = hostname + path + search from the gateway.
+[cache]
+enabled = true
+
+[exports.default]
+type = "worker"
+[exports.default.cache]
+enabled = false
+
+[exports.CachedApp]
+type = "worker"
+[exports.CachedApp.cache]
+enabled = true
 
 # Assets (public/ + static files) served by the Worker
 [assets]
@@ -50,6 +67,10 @@ zone_name = "openguidehub.org"
 
 [[routes]]
 pattern = "news.openguidehub.org/*"
+zone_name = "openguidehub.org"
+
+[[routes]]
+pattern = "foss.openguidehub.org/*"
 zone_name = "openguidehub.org"
 
 [[routes]]

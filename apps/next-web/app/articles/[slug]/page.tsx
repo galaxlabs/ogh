@@ -4,10 +4,26 @@ import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/site-shell";
 import { ArticleDetailClient } from "@/components/article-detail-client";
 import { categories, buildCategoryStats, type Article } from "@/lib/data";
-import { publishedArticleToArticle } from "@/lib/cms";
+import {
+  publishedArticleToArticle,
+  loadCategoryTree,
+  topicCategoryStats,
+} from "@/lib/cms";
 import { fetchArticleBySlug, fetchPublishedArticles } from "@/lib/galaxy-ops-api";
-import { getPublicationBySubdomain } from "@/lib/publications";
+import {
+  getPublicationBySubdomain,
+  isPublicationActive,
+  isPublicationPaused,
+  publicationVisualTheme,
+  resolvePublicationForArticle,
+} from "@/lib/publications";
 import { extractFaq } from "@/lib/cms/article-template";
+import {
+  buildArticleJsonLd,
+  buildHreflangAlternates,
+  canonicalArticleUrl,
+  publicationOrigin,
+} from "@/lib/seo";
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -15,60 +31,6 @@ interface ArticleDetailPageProps {
 
 // Articles are API/CMS-driven; render dynamically rather than static export.
 export const dynamic = "force-dynamic";
-
-function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "https://openguidehub.org").replace(/\/+$/, "");
-}
-
-// Structured data so search engines and AI assistants can quote and rank the guide.
-function buildJsonLd(article: Article) {
-  const url = `${siteUrl()}/articles/${article.slug}`;
-  const faq = extractFaq(article.content || "");
-
-  const articleLd = {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: article.title,
-    description: article.excerpt,
-    url,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    datePublished: article.publishDate,
-    dateModified: article.publishDate,
-    author: { "@type": "Organization", name: "OpenGuideHub", url: siteUrl() },
-    publisher: {
-      "@type": "Organization",
-      name: "OpenGuideHub",
-      url: siteUrl(),
-      logo: { "@type": "ImageObject", url: `${siteUrl()}/icon.svg` },
-    },
-    image: article.image,
-    articleSection: article.category,
-    keywords: (article.tags || []).join(", "),
-    inLanguage: "en",
-    isAccessibleForFree: true,
-  };
-
-  const faqLd = faq.length
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faq.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
-      }
-    : null;
-
-  return [articleLd, faqLd].filter(Boolean);
-}
-
-async function loadArticle(slug: string) {
-  const headerStore = await headers();
-  const publication = getPublicationBySubdomain(headerStore.get("x-ogh-publication"));
-  const cmsArticle = await fetchArticleBySlug(slug, publication?.code);
-  return cmsArticle ? publishedArticleToArticle(cmsArticle) : null;
-}
 
 function buildSeoKeywords(article: Article) {
   const values = [
@@ -102,39 +64,59 @@ export async function generateMetadata({
   const headerStore = await headers();
   const publication = getPublicationBySubdomain(headerStore.get("x-ogh-publication"));
   const cmsArticle = await fetchArticleBySlug(slug, publication?.code);
-  const article = await loadArticle(slug);
+  const article = cmsArticle ? publishedArticleToArticle(cmsArticle) : null;
 
-  if (!article) return {};
+  if (!article || !cmsArticle) return {};
 
-  const articleUrl = `/articles/${article.slug}`;
+  const owningPub =
+    publication && isPublicationActive(publication)
+      ? publication
+      : resolvePublicationForArticle({
+          publication: cmsArticle.publication,
+          category: cmsArticle.category,
+          topic: article.topic,
+        });
+  const origin = publicationOrigin(owningPub);
+  const canonicalUrl = canonicalArticleUrl({ slug: article.slug, owningPub });
+  const hreflang = buildHreflangAlternates({
+    slug: article.slug,
+    language: article.language,
+    translations: article.translations,
+    origin,
+  });
   const seoKeywords = buildSeoKeywords(article);
+  const siteName = owningPub?.name || publication?.name || "OpenGuideHub";
+  const shouldNoIndex = cmsArticle.noindex === 1 || isPublicationPaused(publication);
 
   return {
-    title: article.title,
-    description: article.excerpt,
-    ...(cmsArticle?.noindex === 1 ? { robots: { index: false } } : {}),
+    title: cmsArticle.seo_title || article.title,
+    description: cmsArticle.meta_description || article.excerpt,
+    ...(shouldNoIndex ? { robots: { index: false, follow: true } } : {}),
     keywords: seoKeywords,
-    alternates: { canonical: articleUrl },
+    alternates: {
+      canonical: canonicalUrl,
+      ...(Object.keys(hreflang).length > 0 ? { languages: hreflang } : {}),
+    },
     openGraph: {
       type: "article",
-      url: articleUrl,
-      title: article.title,
-      description: article.excerpt,
+      url: canonicalUrl,
+      title: cmsArticle.seo_title || article.title,
+      description: cmsArticle.meta_description || article.excerpt,
       images: [article.image],
-      siteName: "OpenGuideHub",
+      siteName,
       publishedTime: article.publishDate,
-      modifiedTime: article.publishDate,
-      section: article.category,
-      authors: [article.author?.name || "OpenGuideHub"],
+      modifiedTime: cmsArticle.updated_at || article.publishDate,
+      section: article.topic || article.category,
+      authors: [article.author?.name || siteName],
       tags: article.tags || [],
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
-      description: article.excerpt,
+      title: cmsArticle.seo_title || article.title,
+      description: cmsArticle.meta_description || article.excerpt,
       images: [article.image],
     },
-    authors: [{ name: article.author?.name || "OpenGuideHub" }],
+    authors: [{ name: article.author?.name || siteName }],
   };
 }
 
@@ -145,16 +127,51 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
   const cmsArticle = await fetchArticleBySlug(slug, publication?.code);
   const article = cmsArticle ? publishedArticleToArticle(cmsArticle) : null;
 
-  if (!article) notFound();
+  if (!article || !cmsArticle) notFound();
 
-  const response = await fetchPublishedArticles({ publication: publication?.code });
+  const owningPub =
+    publication && isPublicationActive(publication)
+      ? publication
+      : resolvePublicationForArticle({
+          publication: cmsArticle.publication,
+          category: cmsArticle.category,
+          topic: article.topic,
+        });
+  const origin = publicationOrigin(owningPub);
+  const canonicalUrl = canonicalArticleUrl({ slug: article.slug, owningPub });
+  const theme = publicationVisualTheme(owningPub);
+  const publisherName = owningPub?.name || "OpenGuideHub";
+  const jsonLd = buildArticleJsonLd({
+    title: article.title,
+    excerpt: article.excerpt,
+    slug: article.slug,
+    publishDate: article.publishDate,
+    updatedDate: cmsArticle.updated_at,
+    image: article.image,
+    category: article.category,
+    topic: article.topic,
+    tags: article.tags,
+    language: article.language,
+    authorName: article.author?.name || publisherName,
+    origin,
+    canonicalUrl,
+    publisherName,
+    schemaType: theme.schemaType,
+    faq: extractFaq(article.content || ""),
+  });
+
+  const [response, tree] = await Promise.all([
+    fetchPublishedArticles({ publication: publication?.code }),
+    loadCategoryTree({}),
+  ]);
   const cmsArticles = (response?.items || []).map(publishedArticleToArticle);
   const allArticles = cmsArticles;
-  const categoryStats = buildCategoryStats(categories, allArticles);
+  const liveStats = topicCategoryStats(tree, allArticles);
+  const categoryStats = liveStats.length ? liveStats : buildCategoryStats(categories, allArticles);
 
   return (
     <SiteShell>
-      {buildJsonLd(article).map((data, index) => (
+      {jsonLd.map((data, index) => (
         <script
           key={`jsonld-${index}`}
           type="application/ld+json"

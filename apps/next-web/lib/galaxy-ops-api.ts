@@ -7,6 +7,7 @@ export interface PublicationConfig {
   hero_image_alt?: string;
   logo_image?: string;
   hero_overlay_color?: string;
+  theme_key?: string;
   default_language?: string;
   languages?: string[];
   categories?: string[];
@@ -109,7 +110,26 @@ function cacheSet<T>(key: string, data: T): void {
   }
 }
 
+// Server-side (per Worker isolate) cache so layout + page fetches of the same
+// endpoint collapse into one upstream call on force-dynamic renders.
+const SERVER_CACHE_TTL_MS = 60 * 1000;
+const serverCache = new Map<string, CacheEntry<unknown>>();
+
+function serverCacheGet<T>(key: string): T | undefined {
+  const hit = serverCache.get(key);
+  if (!hit) return undefined;
+  if (Date.now() - hit.ts > SERVER_CACHE_TTL_MS) {
+    serverCache.delete(key);
+    return undefined;
+  }
+  return hit.data as T;
+}
+
 async function getJson<T>(path: string, fresh = false): Promise<T | null> {
+  if (typeof window === "undefined") {
+    const hit = serverCacheGet<T>(path);
+    if (hit !== undefined) return hit;
+  }
   const cached = fresh ? null : cacheGet<T>(path);
   if (cached !== null) return cached;
 
@@ -124,7 +144,10 @@ async function getJson<T>(path: string, fresh = false): Promise<T | null> {
     if (!res.ok) return null;
     const data = await res.json();
     const result = data?.message ?? null;
-    if (result !== null && !fresh) cacheSet(path, result);
+    if (result !== null) {
+      if (!fresh) cacheSet(path, result);
+      if (typeof window === "undefined") serverCache.set(path, { data: result, ts: Date.now() });
+    }
     return result;
   } catch {
     return null;
@@ -161,10 +184,18 @@ export async function fetchAllPublishedArticles(opts: { publication?: string } =
   const first = await fetchPublishedArticles({ ...opts, page: 1 });
   if (!first) return null;
   const items = [...first.items];
-  for (let page = 2; items.length < first.total; page++) {
-    const next = await fetchPublishedArticles({ ...opts, page });
-    if (!next || !next.items.length) return null;
-    items.push(...next.items);
+  const pageSize = 48;
+  const lastPage = Math.ceil(first.total / pageSize);
+  if (lastPage > 1) {
+    const rest = await Promise.all(
+      Array.from({ length: lastPage - 1 }, (_, i) =>
+        fetchPublishedArticles({ ...opts, page: i + 2 })
+      )
+    );
+    for (const next of rest) {
+      if (!next || !next.items.length) return null;
+      items.push(...next.items);
+    }
   }
   return [...new Map(items.map((item) => [item.slug, item])).values()];
 }
@@ -175,7 +206,7 @@ export async function fetchArticleBySlug(
 ): Promise<PublishedArticleDetail | null> {
   const params = new URLSearchParams({ slug });
   if (publication) params.set("publication", publication);
-  return getJson<PublishedArticleDetail>(`get_by_slug?${params.toString()}`, true);
+  return getJson<PublishedArticleDetail>(`get_by_slug?${params.toString()}`);
 }
 
 export interface ContentCategoryNode {
@@ -197,22 +228,13 @@ export interface ContentCategoryNode {
 export async function fetchContentCategories(niche?: string): Promise<ContentCategoryNode[] | null> {
   const params = new URLSearchParams();
   if (niche) params.set("niche", niche);
-  try {
-    const response = await fetch(
-      `${apiBase()}/api/method/gop.api.list_content_categories?${params.toString()}`,
-      {
-        next: { revalidate: 300 },
-        headers: { Accept: "application/json" },
-      }
-    );
-    if (!response.ok) return null;
-    const data = await response.json();
-    const message = data?.message;
-    const categories = Array.isArray(message) ? message : message?.categories;
-    return Array.isArray(categories) ? categories : null;
-  } catch {
-    return null;
-  }
+  const qs = params.toString();
+  const message = await getJson<ContentCategoryNode[] | { categories?: ContentCategoryNode[] }>(
+    `list_content_categories${qs ? `?${qs}` : ""}`
+  );
+  if (!message) return null;
+  const categories = Array.isArray(message) ? message : message.categories;
+  return Array.isArray(categories) ? categories : null;
 }
 
 export async function fetchCategories(opts: {

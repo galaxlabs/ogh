@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArticleImage } from "@/components/article-image";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Clock, Calendar } from "lucide-react";
+import { Clock, Calendar, ShieldCheck } from "lucide-react";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { AuthorBox } from "@/components/author-box";
 import { RelatedPosts } from "@/components/related-posts";
@@ -13,8 +13,11 @@ import { Sidebar } from "@/components/sidebar";
 import { AiReader } from "@/components/ai-reader";
 import { MarkdownArticle, articleLanguageMeta, stripRepeatedTitleFromContent } from "@/components/markdown-article";
 import { useLanguage } from "@/components/language-provider";
+import { usePublication } from "@/components/publication-provider";
 import { useReadability, ReadabilityToggle, readabilityClasses } from "@/components/readability-toggle";
 import { formatFullDate } from "@/lib/date";
+import { findRelatedSoftwareForArticle } from "@/lib/directory";
+import { publicationVisualTheme } from "@/lib/publications";
 import type { Article, CategoryStats } from "@/lib/data";
 
 export function ArticleDetailClient({
@@ -27,6 +30,8 @@ export function ArticleDetailClient({
   categoryStats: CategoryStats[];
 }) {
   const { currentLanguage, translations } = useLanguage();
+  const { publication } = usePublication();
+  const theme = publicationVisualTheme(publication);
   const [readability, setReadability] = useReadability();
 
   // Count one read for the editorial statistics panel.
@@ -44,9 +49,15 @@ export function ArticleDetailClient({
   }, [article.slug]);
 
   const locale = currentLanguage === "ur" ? "ur-PK" : currentLanguage === "ar" ? "ar-SA" : "en-US";
-  const relatedArticles = allArticles
-    .filter((a) => a.category === article.category && a.id !== article.id)
-    .slice(0, 3);
+  const sameTopic = article.topic
+    ? allArticles.filter((a) => a.topic === article.topic && a.id !== article.id)
+    : [];
+  const sameTopicIds = new Set(sameTopic.map((a) => a.id));
+  const sameCategory = allArticles.filter(
+    (a) => a.category === article.category && a.id !== article.id && !sameTopicIds.has(a.id)
+  );
+  const relatedArticles = [...sameTopic, ...sameCategory].slice(0, 3);
+  const linkedSoftware = findRelatedSoftwareForArticle(article);
 
   const titleScript = articleLanguageMeta(article.language);
   const articleContent = stripRepeatedTitleFromContent(article.content, article.title);
@@ -114,11 +125,32 @@ export function ArticleDetailClient({
               width={1200}
               height={675}
               priority
+              fetchPriority="high"
               className="mb-8 aspect-video w-full rounded-2xl object-cover"
             />
 
-            <div className="mb-8">
+            <div className="mb-6">
               <AiReader article={article} />
+            </div>
+
+            <div className={`mb-8 flex flex-col gap-2 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${theme.card}`}>
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <div>
+                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${theme.badge}`}>
+                    {theme.articleBannerLabel}
+                  </span>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {theme.articleBannerNote}
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/editorial-policy"
+                className="shrink-0 text-xs font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Editorial Policy
+              </Link>
             </div>
 
             <div className={`prose-article mb-12 ${readabilityClasses(readability)}`}>
@@ -142,6 +174,45 @@ export function ArticleDetailClient({
                     </Badge>
                   </Link>
                 ))}
+              </div>
+            )}
+
+            {linkedSoftware.length > 0 && (
+              <div className="mb-10 rounded-2xl border bg-muted/30 p-6">
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <h2 className="text-lg font-bold">Related Software &amp; Hub</h2>
+                  <Link
+                    href="/directory"
+                    className="text-xs font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    Browse full directory →
+                  </Link>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {linkedSoftware.map((sw) => (
+                    <Link
+                      key={sw.slug}
+                      href={`/directory/${sw.slug}`}
+                      className="group flex flex-col overflow-hidden rounded-xl border bg-card transition hover:border-primary/60"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={sw.screenshotUrl}
+                        alt={`${sw.name} preview`}
+                        loading="lazy"
+                        className="aspect-[1200/630] w-full object-cover"
+                      />
+                      <div className="p-3">
+                        <div className="mb-1 flex flex-wrap gap-1">
+                          <Badge>{sw.category}</Badge>
+                          <Badge variant="outline">{sw.license}</Badge>
+                        </div>
+                        <div className="font-semibold group-hover:text-primary">{sw.name}</div>
+                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{sw.tagline}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
 

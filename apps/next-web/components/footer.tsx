@@ -4,6 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { usePublication } from "@/components/publication-provider";
+import {
+  ACTIVE_PUBLICATION_KEYS,
+  PUBLICATIONS,
+  isPublicationPaused,
+  publicationVisualTheme,
+  type PublicationKey,
+} from "@/lib/publications";
 import { Facebook, Github, Linkedin, Mail, Twitter } from "lucide-react";
 
 const socialLinks = [
@@ -26,6 +33,7 @@ interface GroupLink {
 export function Footer() {
   const { translations } = useLanguage();
   const { publication } = usePublication();
+  const theme = publicationVisualTheme(publication);
   const t = translations || {};
   const nav = t.nav || {};
   const footer = t.footer || {};
@@ -66,14 +74,23 @@ export function Footer() {
     };
   }, []);
 
-  const groupLinks = groups.length
-    ? groups
-    : [
-        { name: "Science", slug: "science", subdomain: "science", description: "", articleCount: 0, children: [] },
-        { name: "Technology", slug: "technology", subdomain: "tech", description: "", articleCount: 0, children: [] },
-        { name: "AI Tools", slug: "ai-tools", subdomain: "ai", description: "", articleCount: 0, children: [] },
-        { name: "Health", slug: "health", subdomain: "health", description: "", articleCount: 0, children: [] },
-      ];
+  const visibleGroups = groups.filter(
+    (group) => !isPublicationPaused((group.subdomain || "") as PublicationKey)
+  );
+
+  const fallbackGroups: GroupLink[] = ACTIVE_PUBLICATION_KEYS.map((key) => {
+    const pub = PUBLICATIONS[key];
+    return {
+      name: pub.name.replace(/^OpenGuideHub\s+/i, ""),
+      slug: pub.key,
+      subdomain: pub.subdomain,
+      description: pub.tagline,
+      articleCount: 0,
+      children: [],
+    };
+  });
+
+  const groupLinks = visibleGroups.length ? visibleGroups : fallbackGroups;
 
   const footerLinks = {
     categories: publication
@@ -93,12 +110,15 @@ export function Footer() {
         })),
     resources: [
       { label: nav.articles || "Articles", path: "/articles" },
+      { label: "FOSS & ERP Directory", path: "/directory" },
       ...(!publication ? [{ label: nav.downloads || "Downloads", path: "/downloads" }] : []),
       ...(!publication ? [{ label: nav.reviews || "Reviews", path: "/reviews" }] : []),
       { label: nav.categories || "Categories", path: "/categories" },
     ],
     company: [
       { label: nav.about || "About", path: "/about" },
+      { label: "Editorial Policy", path: "/editorial-policy" },
+      { label: "Partnerships", path: "/partnerships" },
       { label: nav.contact || "Contact", path: "/contact" },
     ],
     legal: [
@@ -114,10 +134,10 @@ export function Footer() {
         <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
             <Link href="/" className="mb-4 flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary">
-                <span className="text-xl font-bold text-white">O</span>
+              <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${theme.brandAccent}`}>
+                <span className="text-base font-bold tracking-tight text-white">{theme.brandInitial}</span>
               </div>
-              <span className="text-xl font-bold">OpenGuideHub</span>
+              <span className="text-xl font-bold">{publication?.name || "OpenGuideHub"}</span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed">{publication?.tagline || footer.description}</p>
           </div>
@@ -155,50 +175,61 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mb-8 rounded-2xl border bg-background/70 p-5">
-          <h3 className="mb-3 font-semibold">OpenGuideHub Publication Network</h3>
-          <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
-            Every main group lives on its own subdomain, and each one links back into the others.
-            Pick a group to browse it, then move sideways through the related topics.
-          </p>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {groupLinks.map((group) => (
-              <a
-                key={group.slug}
-                href={
-                  group.subdomain
-                    ? `https://${group.subdomain}.openguidehub.org/`
-                    : `/categories/${group.slug}`
-                }
-                className="rounded-xl border bg-muted/30 p-3 transition-colors hover:border-primary hover:bg-primary/10"
-              >
-                <div className="flex items-center justify-between gap-2 font-medium">
-                  {group.name}
-                  <span className="text-xs text-muted-foreground">
-                    {group.articleCount}
-                  </span>
-                </div>
-                {group.description && (
-                  <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-                    {group.description}
+        {!publication ? (
+          <div className="mb-8 rounded-2xl border bg-background/70 p-5">
+            <h3 className="mb-3 font-semibold">OpenGuideHub Publications</h3>
+            <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
+              Explore our specialized OpenGuideHub publications by discipline. Each desk runs with its
+              own editorial focus, schema, and topic library.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {groupLinks.map((group) => (
+                <a
+                  key={group.slug}
+                  href={
+                    group.subdomain
+                      ? `https://${group.subdomain}.openguidehub.org/`
+                      : `/categories/${group.slug}`
+                  }
+                  className="rounded-xl border bg-muted/30 p-3 transition-colors hover:border-primary hover:bg-primary/10"
+                >
+                  <div className="flex items-center justify-between gap-2 font-medium">
+                    {group.name}
+                    <span className="text-xs text-muted-foreground">
+                      {group.articleCount}
+                    </span>
                   </div>
-                )}
-                {group.children.length > 0 && (
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {group.children.slice(0, 4).map((child) => (
-                      <span
-                        key={child.slug}
-                        className="rounded-full bg-background/70 px-2 py-0.5 text-[11px] text-muted-foreground"
-                      >
-                        {child.name}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </a>
-            ))}
+                  {group.description && (
+                    <div className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                      {group.description}
+                    </div>
+                  )}
+                  {group.children.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {group.children.slice(0, 4).map((child) => (
+                        <span
+                          key={child.slug}
+                          className="rounded-full bg-background/70 px-2 py-0.5 text-[11px] text-muted-foreground"
+                        >
+                          {child.name}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="mb-8 flex flex-col justify-between gap-2 rounded-xl border bg-background/60 px-4 py-3 text-sm sm:flex-row sm:items-center">
+            <span className="text-muted-foreground">
+              Part of the <a href="https://openguidehub.org/" className="font-medium text-foreground underline-offset-4 hover:underline">OpenGuideHub</a> specialized publication network.
+            </span>
+            <Link href="/editorial-policy" className="text-xs font-medium text-primary underline-offset-4 hover:underline">
+              Verification &amp; Editorial Standards
+            </Link>
+          </div>
+        )}
 
         <div className="flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row">
           <p className="text-sm">

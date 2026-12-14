@@ -11,8 +11,9 @@ import CategoryFilter from '@/components/CategoryFilter.jsx';
 import Sidebar from '@/components/Sidebar.jsx';
 import { articles, categories } from '@/data/articles.js';
 import { getTranslation } from '@/data/i18n.js';
-import { fetchPublicPosts, mergeArticles } from '@/lib/publicContentService.js';
+import { fetchPublicPosts } from '@/lib/publicContentService.js';
 import { buildCategoryStats, slugifyCategory } from '@/lib/categoryUtils.js';
+import { getCurrentPublicationConfig, getPublicationSiteUrl, mergePublicationArticles } from '@/lib/publicationContext.js';
 
 function ArticlesPage() {
   const [currentLanguage, setCurrentLanguage] = useState('en');
@@ -21,14 +22,15 @@ function ArticlesPage() {
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'all');
   const [allArticles, setAllArticles] = useState(articles);
   const translations = getTranslation(currentLanguage);
+  const publication = getCurrentPublicationConfig();
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') || 'en';
     setCurrentLanguage(savedLanguage);
 
     fetchPublicPosts()
-      .then((remoteArticles) => setAllArticles(mergeArticles(articles, remoteArticles)))
-      .catch(() => setAllArticles(articles));
+      .then((remoteArticles) => setAllArticles(mergePublicationArticles(articles, remoteArticles, publication)))
+      .catch(() => setAllArticles(mergePublicationArticles(articles, [], publication)));
   }, []);
 
   const handleLanguageChange = (lang) => {
@@ -75,11 +77,11 @@ function ArticlesPage() {
   const sortedArticles = [...filteredArticles].sort((a, b) => 
     new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
   );
-  const pageUrl = 'https://openguidehub.org/articles';
+  const pageUrl = `${getPublicationSiteUrl(publication)}/articles`;
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'OpenGuideHub Articles',
+    name: `${publication.brandName} Articles`,
     url: pageUrl,
     description: 'Browse all articles and guides on OpenGuideHub',
     about: categoryStats.slice(0, 12).map((category) => category.name),
@@ -88,11 +90,11 @@ function ArticlesPage() {
   return (
     <>
       <Helmet>
-        <title>{`Articles - OpenGuideHub`}</title>
-        <meta name="description" content="Browse all articles and guides on OpenGuideHub" />
+        <title>{`Articles - ${publication.brandName}`}</title>
+        <meta name="description" content={`Browse ${publication.brandName} articles and guides`} />
         <link rel="canonical" href={pageUrl} />
-        <meta property="og:title" content="Articles - OpenGuideHub" />
-        <meta property="og:description" content="Browse all articles and guides on OpenGuideHub" />
+        <meta property="og:title" content={`Articles - ${publication.brandName}`} />
+        <meta property="og:description" content={`Browse ${publication.brandName} articles and guides`} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={pageUrl} />
         <meta name="keywords" content={categoryStats.map((category) => category.name).slice(0, 12).join(', ')} />
@@ -104,6 +106,7 @@ function ArticlesPage() {
           currentLanguage={currentLanguage}
           onLanguageChange={handleLanguageChange}
           translations={translations}
+          publication={publication}
         />
 
         <main className="flex-1 py-12">
@@ -111,10 +114,10 @@ function ArticlesPage() {
             <Breadcrumb items={[{ label: translations.nav.articles }]} />
 
             <div className="mb-8">
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">All Articles</h1>
-              <p className="text-lg text-muted-foreground max-w-2xl">
-                Discover in-depth articles, guides, and tutorials on science, technology, and more
-              </p>
+                <h1 className="text-4xl md:text-5xl font-bold mb-4">{publication.brandName} Articles</h1>
+                <p className="text-lg text-muted-foreground max-w-2xl">
+                  {publication.heroSubtitle}
+                </p>
             </div>
 
             <div className="grid lg:grid-cols-3 gap-12">

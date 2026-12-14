@@ -16,6 +16,7 @@ export function Sidebar({ popularPosts = [], categories = [] }: SidebarProps) {
   const { translations } = useLanguage();
   const t = translations?.sidebar || {};
   const common = translations?.common || {};
+  const topicCards = categories.filter((category) => category.count > 0);
 
   return (
     <div className="space-y-6">
@@ -40,26 +41,27 @@ export function Sidebar({ popularPosts = [], categories = [] }: SidebarProps) {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">{t.categories || "Categories"}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-2">
-            {categories.slice(0, 10).map((category) => (
-              <Link key={category.slug} href={`/categories/${category.slug}`}>
-                <Badge
-                  variant="secondary"
-                  className="transition-colors hover:bg-primary hover:text-primary-foreground"
-                >
-                  {category.name}
-                  {category.count > 0 ? ` (${category.count})` : ""}
-                </Badge>
-              </Link>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      {topicCards.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">{t.categories || "Categories"}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-2">
+              {topicCards.slice(0, 10).map((category) => (
+                <Link key={category.slug} href={`/categories/${category.slug}`}>
+                  <Badge
+                    variant="secondary"
+                    className="transition-colors hover:bg-primary hover:text-primary-foreground"
+                  >
+                    {category.name} ({category.count})
+                  </Badge>
+                </Link>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>

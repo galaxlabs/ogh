@@ -1,5 +1,8 @@
 import { Meilisearch } from "meilisearch";
 import { articles } from "@/lib/data";
+import { SOFTWARE_DIRECTORY, filterDirectory } from "@/lib/directory";
+import { fetchPublishedArticles } from "@/lib/galaxy-ops-api";
+import { cmsMediaUrl } from "@/lib/cms/media-url";
 
 export interface SearchResult {
   slug: string;
@@ -11,6 +14,11 @@ export interface SearchResult {
   publishDate: string;
   author: string;
   score?: number;
+  kind?: "article" | "software";
+  url?: string;
+  language?: string;
+  publication?: string;
+  license?: string;
 }
 
 const MEILI_HOST = process.env.MEILI_HOST || "";
@@ -88,6 +96,138 @@ export function fallbackSearch(query: string, limit = 20): SearchResult[] {
       publishDate: a.publishDate,
       author: a.author?.name || "OpenGuideHub",
     }));
+}
+
+export function searchDirectory(query: string, limit = 12): SearchResult[] {
+  return filterDirectory(SOFTWARE_DIRECTORY, { query })
+    .slice(0, limit)
+    .map((entry) => ({
+      slug: entry.slug,
+      title: entry.name,
+      excerpt: entry.tagline,
+      category: entry.category,
+      image: entry.screenshotUrl,
+      readingTime: 3,
+      publishDate: "",
+      author: entry.repo,
+      kind: "software",
+      url: `/directory/${entry.slug}`,
+      language: entry.language,
+      publication: entry.hub,
+      license: entry.license,
+    }));
+}
+
+async function searchLiveCms(query: string, limit = 20): Promise<SearchResult[]> {
+  const q = query.toLowerCase().trim();
+  if (!q) return [];
+  try {
+    const res = await fetchPublishedArticles({ page: 1 });
+    if (!res?.items?.length) return [];
+    return res.items
+      .filter((item) => {
+        const hay = [
+          item.title,
+          item.excerpt || "",
+          item.meta_description || "",
+          item.category || "",
+          item.primary_keyword || "",
+          item.language || "",
+        ]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, limit)
+      .map((item) => ({
+        slug: item.slug,
+        title: item.title,
+        excerpt: item.excerpt || item.meta_description || "",
+        category: item.category || item.content_type || "Guides",
+        image: item.featured_image
+          ? cmsMediaUrl(item.featured_image)
+          : "/images/article-placeholder.svg",
+        readingTime: 4,
+        publishDate: item.published_at || item.updated_at || "",
+        author: "OpenGuideHub",
+        kind: "article",
+        url: `/articles/${item.slug}`,
+        language: item.language || "English",
+        publication: item.publication,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+function matchesLanguageFilter(itemLang: string | undefined, wanted: string): boolean {
+  const cleanWanted = wanted.trim().toLowerCase();
+  if (!cleanWanted || cleanWanted === "all") return true;
+  const hay = (itemLang || "english").trim().toLowerCase();
+  if (cleanWanted === "ur" || cleanWanted === "urdu") {
+    return hay === "ur" || hay === "urdu";
+  }
+  if (cleanWanted === "en" || cleanWanted === "english") {
+    return hay === "en" || hay === "english";
+  }
+  return hay === cleanWanted;
+}
+
+export async function searchCombined(
+  query: string,
+  opts: {
+    type?: "all" | "articles" | "software";
+    category?: string;
+    language?: string;
+    limit?: number;
+  } = {}
+): Promise<{
+  source: string;
+  results: SearchResult[];
+  counts: { total: number; articles: number; software: number };
+}> {
+  const type = opts.type || "all";
+  const category = (opts.category || "").trim().toLowerCase();
+  const language = (opts.language || "all").trim().toLowerCase();
+  const limit = opts.limit || 24;
+
+  const softwareMatches = searchDirectory(query, limit).filter((item) =>
+    !category || item.category.toLowerCase() === category
+  );
+
+  let articleMatches = await searchMeili(query, limit);
+  const usedMeili = articleMatches.some((item) => typeof item.score === "number");
+  if (articleMatches.length === 0) {
+    articleMatches = await searchLiveCms(query, limit);
+  }
+  const normalizedArticles: SearchResult[] = articleMatches
+    .map((item) => ({
+      ...item,
+      kind: "article" as const,
+      url: item.url || `/articles/${item.slug}`,
+      language: item.language || "English",
+    }))
+    .filter((item) => {
+      if (category && item.category.toLowerCase() !== category) return false;
+      return matchesLanguageFilter(item.language, language);
+    });
+
+  const merged =
+    type === "software"
+      ? softwareMatches
+      : type === "articles"
+        ? normalizedArticles
+        : [...softwareMatches, ...normalizedArticles].slice(0, limit);
+
+  return {
+    source: usedMeili ? "meilisearch" : "local",
+    results: merged,
+    counts: {
+      total: softwareMatches.length + normalizedArticles.length,
+      articles: normalizedArticles.length,
+      software: softwareMatches.length,
+    },
+  };
 }
 
 export async function indexArticle(doc: Record<string, unknown>): Promise<boolean> {

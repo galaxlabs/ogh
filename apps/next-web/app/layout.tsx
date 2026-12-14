@@ -5,61 +5,92 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { FontProvider } from "@/components/font-provider";
 import { Toaster } from "@/components/ui/sonner";
-import { FONT_VARIABLES } from "@/lib/fonts";
-import { getPublicationBySubdomain } from "@/lib/publications";
+import { FONT_VARIABLES, GOOGLE_CORE_FONTS_HREF } from "@/lib/fonts";
+import {
+  getPublicationBySubdomain,
+  isPublicationPaused,
+  mergePublicationConfig,
+} from "@/lib/publications";
+import { fetchPublicationConfig } from "@/lib/galaxy-ops-api";
 import { PublicationProvider } from "@/components/publication-provider";
+import { publicationOrigin } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://openguidehub.org"),
-  title: {
-    default: "OpenGuideHub",
-    template: "%s - OpenGuideHub",
-  },
-  description:
-    "OpenGuideHub brings organized AI, FOSS, tutorials, and multilingual explainers into one searchable knowledge hub.",
-  keywords: [
-    "OpenGuideHub",
-    "open source",
-    "AI",
-    "tutorials",
-    "technology",
-    "science",
-    "open guide hub",
-    "Urdu tutorials",
-    "Arabic tutorials",
-  ],
-  authors: [{ name: "OpenGuideHub" }],
-  creator: "OpenGuideHub",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://openguidehub.org",
-    siteName: "OpenGuideHub",
-    title: "OpenGuideHub",
-    description:
-      "OpenGuideHub brings organized AI, FOSS, tutorials, and multilingual explainers into one searchable knowledge hub.",
-    images: [
-      {
-        url: "https://pf.digigalaxy.cloud/files/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "OpenGuideHub - guides, tutorials, and practical knowledge",
-      },
+export async function generateMetadata(): Promise<Metadata> {
+  const headerStore = await headers();
+  const staticPub = getPublicationBySubdomain(headerStore.get("x-ogh-publication"));
+  const paused = isPublicationPaused(staticPub);
+
+  let publication = staticPub;
+  let dynamicConfig = null;
+  if (staticPub && !paused) {
+    dynamicConfig = await fetchPublicationConfig(staticPub.code);
+    publication = mergePublicationConfig(staticPub, dynamicConfig);
+  }
+
+  const origin = publicationOrigin(publication);
+  const siteName = publication?.name || SITE.name;
+  const description = publication?.tagline || SITE.description;
+  const ogImage = dynamicConfig?.hero_image || "https://pf.digigalaxy.cloud/files/og-image.png";
+
+  if (paused) {
+    return {
+      metadataBase: new URL(origin),
+      title: siteName,
+      description,
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return {
+    metadataBase: new URL(origin),
+    title: {
+      default: siteName,
+      template: `%s - ${siteName}`,
+    },
+    description,
+    keywords: [
+      siteName,
+      "OpenGuideHub",
+      "open source",
+      "AI",
+      "tutorials",
+      "technology",
+      "science",
+      "Urdu tutorials",
+      "Arabic tutorials",
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "OpenGuideHub",
-    description:
-      "Organized AI, FOSS, tutorials, and multilingual explainers in one searchable knowledge hub.",
-    images: ["https://pf.digigalaxy.cloud/files/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    "max-image-preview": "large",
-  },
-};
+    authors: [{ name: siteName }],
+    creator: siteName,
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: origin,
+      siteName,
+      title: siteName,
+      description,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${siteName} - guides, tutorials, and practical knowledge`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteName,
+      description,
+      images: [ogImage],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -73,7 +104,15 @@ export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Publication subdomain from middleware header (server-side read).
   const headerStore = await headers();
-  const publication = getPublicationBySubdomain(headerStore.get("x-ogh-publication"));
+  const staticPublication = getPublicationBySubdomain(headerStore.get("x-ogh-publication"));
+
+  // Merge the DB publication config so theme_key/branding apply site-wide
+  // (shell colors, header) and not only on pages that fetch it themselves.
+  let publication = staticPublication;
+  if (staticPublication) {
+    const config = await fetchPublicationConfig(staticPublication.code);
+    publication = mergePublicationConfig(staticPublication, config);
+  }
 
   return (
     <html
@@ -82,6 +121,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${FONT_VARIABLES} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-ubuntu)]">
+        {/* Article covers live on the Frappe files host — warm TLS early. */}
+        <link
+          rel="preconnect"
+          href="https://pf.digigalaxy.cloud"
+          // React 19 hoists this into <head>.
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_CORE_FONTS_HREF} />
         <script
           dangerouslySetInnerHTML={{
             __html:

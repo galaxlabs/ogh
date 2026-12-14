@@ -1,3 +1,5 @@
+import { getCurrentPublicationConfig } from './publicationContext.js';
+
 function sanitizeCoverText(value = '', maxLength = 56) {
   return Array.from(String(value || '').replace(/[\uD800-\uDFFF]/g, ''))
     .join('')
@@ -34,7 +36,7 @@ function getCandidateBases() {
     if (/localhost|127\.0\.0\.1/.test(hostname)) {
       bases.push(normalizeBase(origin), 'http://127.0.0.1:3100', '');
     } else {
-      bases.push(normalizeBase(origin), 'https://api.openguidehub.org');
+      bases.push(normalizeBase(origin), 'https://pf.digigalaxy.cloud');
     }
   }
 
@@ -47,6 +49,7 @@ export function normalizePublicArticle(article) {
 
   return {
     id: article?.id || `remote-${article?.slug || Date.now()}`,
+    publication: article?.publication,
     slug: article?.slug,
     title: article?.title || 'Untitled Post',
     excerpt: article?.excerpt || 'Imported content from the publishing pipeline.',
@@ -71,39 +74,58 @@ export function normalizePublicArticle(article) {
 }
 
 export async function fetchPublicPosts() {
+  const publication = getCurrentPublicationConfig();
+  const publicationCodes = publication.code ? [publication.code] : ['TECH', 'AI_TOOLS', 'SCIENCE'];
+  const combined = [];
+
   for (const base of getCandidateBases()) {
-    try {
-      const response = await fetch(`${base}/api/public/posts`, {
-        headers: { Accept: 'application/json' },
-      });
-      if (!response.ok) {
-        continue;
+    for (const code of publicationCodes) {
+      const query = `?publication=${encodeURIComponent(code)}`;
+      for (const endpoint of [`${base}/api/method/gop.api.public_posts${query}`, `${base}/api/public/posts`]) {
+        try {
+          const response = await fetch(endpoint, {
+            headers: { Accept: 'application/json' },
+          });
+          if (!response.ok) {
+            continue;
+          }
+          const data = await response.json();
+          const posts = Array.isArray(data?.message) ? data.message : data;
+          if (Array.isArray(posts)) {
+            combined.push(...posts.map(normalizePublicArticle));
+            break;
+          }
+        } catch {
+          continue;
+        }
       }
-      const data = await response.json();
-      return Array.isArray(data) ? data.map(normalizePublicArticle) : [];
-    } catch {
-      continue;
     }
+    if (combined.length) return combined;
   }
 
-  return [];
+  return combined;
 }
 
 export async function fetchPublicPostBySlug(slug) {
   if (!slug) return null;
+  const publication = getCurrentPublicationConfig();
+  const publicationQuery = publication.code ? `&publication=${encodeURIComponent(publication.code)}` : '';
 
   for (const base of getCandidateBases()) {
-    try {
-      const response = await fetch(`${base}/api/public/posts/${encodeURIComponent(slug)}`, {
+    const encodedSlug = encodeURIComponent(slug);
+    for (const endpoint of [`${base}/api/method/gop.api.public_post?slug=${encodedSlug}${publicationQuery}`, `${base}/api/public/posts/${encodedSlug}`]) {
+      try {
+        const response = await fetch(endpoint, {
         headers: { Accept: 'application/json' },
       });
       if (!response.ok) {
         continue;
       }
       const data = await response.json();
-      return normalizePublicArticle(data);
-    } catch {
-      continue;
+        return normalizePublicArticle(data?.message || data);
+      } catch {
+        continue;
+      }
     }
   }
 

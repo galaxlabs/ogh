@@ -165,6 +165,32 @@ export function categoryNodeToStats(node: CategoryNode, count: number): Category
   };
 }
 
+// Categories a reader of this publication can actually browse: only the topics
+// its own articles carry, counted from them. The CMS tree reports site-wide
+// counts, so a tech hub would otherwise advertise the AI topics it never hosts.
+export function topicCategoryStats(tree: CategoryNode[], articles: Article[]): CategoryStats[] {
+  const nodes = new Map(flattenCategoryTree(tree).map((node) => [node.slug, node]));
+  const counts = new Map<string, number>();
+  for (const article of articles) {
+    const slug = slugifyCategoryName(article.topic || article.category || "");
+    if (slug) counts.set(slug, (counts.get(slug) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([slug, count]) => {
+      const node = nodes.get(slug);
+      if (node) return categoryNodeToStats(node, count);
+      return {
+        id: hashString(slug),
+        name: slug.replace(/-/g, " "),
+        slug,
+        description: "",
+        icon: "FileText",
+        count,
+      };
+    });
+}
+
 export function hashString(value: string): number {
   const text = typeof value === "string" ? value : String(value ?? "");
   let hash = 0;

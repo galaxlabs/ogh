@@ -1,0 +1,3565 @@
+[
+  {
+    "slug": "erpnext",
+    "name": "ERPNext",
+    "repo": "frappe/erpnext",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "100% open-source ERP for accounting, inventory, manufacturing, HR, and retail.",
+    "taglineUr": "اکاؤنٹنگ، انوینٹری، مینوفیکچرنگ اور ایچ آر کے لیے مکمل اوپن سورس ای آر پی سسٹم۔",
+    "description": "ERPNext is a full-featured business ERP built on Frappe Framework covering general ledger, stock, buying, selling, manufacturing, projects, assets, and regional tax compliance.",
+    "license": "GPL-3.0",
+    "language": "Python / JS",
+    "website": "https://erpnext.com",
+    "githubUrl": "https://github.com/frappe/erpnext",
+    "docsUrl": "https://docs.erpnext.com",
+    "forumUrl": "https://discuss.frappe.io",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/frappe/erpnext",
+    "bestFor": [
+      "Distribution & Trading",
+      "Manufacturing SMEs",
+      "Multi-branch Accounting"
+    ],
+    "keyFeatures": [
+      "Double-entry accounting & multi-currency ledgers",
+      "Real-time warehouse stock & batch/serial tracking",
+      "Built-in manufacturing BOM, work orders & HR/payroll"
+    ],
+    "installSummary": "bench get-app erpnext && bench --site site.local install-app erpnext",
+    "alternatives": [
+      "odoo",
+      "dolibarr",
+      "akaunting"
+    ],
+    "matchKeywords": [
+      "erpnext",
+      "frappe",
+      "bench",
+      "zatca",
+      "pos-awesome"
+    ]
+  },
+  {
+    "slug": "odoo",
+    "name": "Odoo Community",
+    "repo": "odoo/odoo",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Modular open-source suite covering CRM, sales, inventory, accounting, and POS.",
+    "taglineUr": "سی آر ایم، سیلز، انوینٹری اور پوائنٹ آف سیل کے لیے ماڈیولر اوپن سورس ای آر پی۔",
+    "description": "Odoo Community provides an extensible Python/PostgreSQL business app ecosystem with modular apps for sales, warehousing, e-commerce, and point of sale.",
+    "license": "LGPL-3.0",
+    "language": "Python / OWL JS",
+    "website": "https://www.odoo.com",
+    "githubUrl": "https://github.com/odoo/odoo",
+    "docsUrl": "https://www.odoo.com/documentation",
+    "forumUrl": "https://www.odoo.com/forum/help-1",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/odoo/odoo",
+    "bestFor": [
+      "Modular Retail & Wholesale",
+      "CRM-Driven Teams",
+      "Custom Python Addons"
+    ],
+    "keyFeatures": [
+      "Thousands of community modules across industries",
+      "Integrated CRM, inventory, and POS workflows",
+      "PostgreSQL backend with Docker deployment support"
+    ],
+    "installSummary": "docker compose up -d # official odoo + postgres containers",
+    "alternatives": [
+      "erpnext",
+      "dolibarr",
+      "akaunting"
+    ],
+    "matchKeywords": [
+      "odoo",
+      "erp",
+      "postgresql",
+      "crm"
+    ]
+  },
+  {
+    "slug": "dolibarr",
+    "name": "Dolibarr ERP & CRM",
+    "repo": "Dolibarr/dolibarr",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Lightweight PHP ERP & CRM designed for fast setup by small businesses and freelancers.",
+    "taglineUr": "چھوٹے کاروباروں کے لیے ہلکا پھلکا اور تیز ترین اوپن سورس ای آر پی اور سی آر ایم۔",
+    "description": "Dolibarr offers an approachable web-based ERP/CRM with invoicing, quotes, stock, POS (TakePOS), and expense management without heavy infrastructure overhead.",
+    "license": "GPL-3.0",
+    "language": "PHP",
+    "website": "https://www.dolibarr.org",
+    "githubUrl": "https://github.com/Dolibarr/dolibarr",
+    "docsUrl": "https://wiki.dolibarr.org",
+    "forumUrl": "https://www.dolibarr.org/forum",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/Dolibarr/dolibarr",
+    "bestFor": [
+      "Small Agencies & Shops",
+      "Low-RAM VPS Hosting",
+      "Quick Invoicing + POS"
+    ],
+    "keyFeatures": [
+      "Runs on standard LAMP/LEMP stack or shared VPS",
+      "Built-in TakePOS module for retail counters",
+      "REST API & modular feature toggles"
+    ],
+    "installSummary": "docker run -p 8080:80 -d tuxgasy/dolibarr",
+    "alternatives": [
+      "erpnext",
+      "odoo",
+      "akaunting"
+    ],
+    "matchKeywords": [
+      "dolibarr",
+      "takepos",
+      "php erp"
+    ]
+  },
+  {
+    "slug": "akaunting",
+    "name": "Akaunting",
+    "repo": "akaunting/akaunting",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Clean, browser-based open-source accounting and invoicing software built on Laravel.",
+    "taglineUr": "لاراویل پر مبنی سادہ اور خوبصورت اوپن سورس اکاؤنٹنگ اور انوائسنگ سافٹ ویئر۔",
+    "description": "Akaunting gives small businesses free double-entry accounting, cashflow dashboards, vendor bills, tax rates, and multi-company reporting.",
+    "license": "GPL-3.0",
+    "language": "PHP / Laravel",
+    "website": "https://akaunting.com",
+    "githubUrl": "https://github.com/akaunting/akaunting",
+    "docsUrl": "https://akaunting.com/docs",
+    "forumUrl": "https://akaunting.com/forum",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/akaunting/akaunting",
+    "bestFor": [
+      "Freelancers & Bookkeepers",
+      "Cashflow & Invoicing",
+      "Multi-Company Ledgers"
+    ],
+    "keyFeatures": [
+      "Client portal with online invoice payments",
+      "Bank reconciliation & multi-currency support",
+      "Extensible Laravel module marketplace"
+    ],
+    "installSummary": "git clone https://github.com/akaunting/akaunting && composer install",
+    "alternatives": [
+      "dolibarr",
+      "erpnext",
+      "odoo"
+    ],
+    "matchKeywords": [
+      "akaunting",
+      "accounting",
+      "invoicing",
+      "laravel"
+    ]
+  },
+  {
+    "slug": "opensourcepos",
+    "name": "OpenSourcePOS",
+    "repo": "opensourcepos/opensourcepos",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "Battle-tested web Point of Sale system with stock, suppliers, gift cards, and VAT.",
+    "taglineUr": "دکانوں اور ریٹیل کاؤنٹرز کے لیے آزمودہ ویب بیسڈ اوپن سورس پی او ایس سسٹم۔",
+    "description": "OpenSourcePOS (OSPOS) is a standalone CodeIgniter/MySQL point-of-sale system featuring barcode generation, multi-location stock, receipt printing, and tax reporting.",
+    "license": "MIT",
+    "language": "PHP",
+    "website": "https://opensourcepos.org",
+    "githubUrl": "https://github.com/opensourcepos/opensourcepos",
+    "docsUrl": "https://github.com/opensourcepos/opensourcepos/wiki",
+    "forumUrl": "https://github.com/opensourcepos/opensourcepos/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/opensourcepos/opensourcepos",
+    "bestFor": [
+      "Standalone Retail Shops",
+      "Low-Resource Local Servers",
+      "Multi-Register Counters"
+    ],
+    "keyFeatures": [
+      "Item kits, gift cards & suspended sales",
+      "Barcode & thermal receipt printer support",
+      "Role-based cashier permissions & Z-reports"
+    ],
+    "installSummary": "docker compose up -d # using official opensourcepos image",
+    "alternatives": [
+      "pos-awesome",
+      "dolibarr",
+      "vendure"
+    ],
+    "matchKeywords": [
+      "opensourcepos",
+      "ospos",
+      "point of sale",
+      "pos"
+    ]
+  },
+  {
+    "slug": "medusa",
+    "name": "Medusa",
+    "repo": "medusajs/medusa",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "Open-source headless commerce platform for custom storefronts, B2B, and omnichannel POS.",
+    "taglineUr": "کسٹم آن لائن اسٹورز، بی ٹو بی اور اومنی چینل سیلز کے لیے جدید ہیڈلیس کامرس پلیٹ فارم۔",
+    "description": "Medusa is a Node.js/TypeScript commerce engine giving teams full control over carts, multi-region pricing, inventory reservations, and fulfillment workflows.",
+    "license": "MIT",
+    "language": "TypeScript",
+    "website": "https://medusajs.com",
+    "githubUrl": "https://github.com/medusajs/medusa",
+    "docsUrl": "https://docs.medusajs.com",
+    "forumUrl": "https://github.com/medusajs/medusa/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/medusajs/medusa",
+    "bestFor": [
+      "Next.js Storefronts",
+      "Multi-Currency E-commerce",
+      "Custom POS Integrations"
+    ],
+    "keyFeatures": [
+      "Composable workflows & event-driven modules",
+      "Multi-warehouse inventory & region tax rules",
+      "Clean REST/JS SDK for web and mobile POS"
+    ],
+    "installSummary": "npx create-medusa-app@latest",
+    "alternatives": [
+      "vendure",
+      "pos-awesome",
+      "nextjs"
+    ],
+    "matchKeywords": [
+      "medusa",
+      "medusajs",
+      "headless commerce",
+      "ecommerce"
+    ]
+  },
+  {
+    "slug": "vendure",
+    "name": "Vendure",
+    "repo": "vendure-ecommerce/vendure",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "TypeScript/GraphQL headless e-commerce framework built on NestJS.",
+    "taglineUr": "ٹائپ اسکرپٹ اور گراف کیو ایل پر مبنی مضبوط ہیڈلیس ای کامرس فریم ورک۔",
+    "description": "Vendure provides a strongly typed commerce core with multi-channel support, promotions, asset management, and a built-in Angular/React admin UI.",
+    "license": "MIT",
+    "language": "TypeScript",
+    "website": "https://www.vendure.io",
+    "githubUrl": "https://github.com/vendure-ecommerce/vendure",
+    "docsUrl": "https://docs.vendure.io",
+    "forumUrl": "https://github.com/vendure-ecommerce/vendure/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/vendure-ecommerce/vendure",
+    "bestFor": [
+      "Enterprise TypeScript Teams",
+      "Multi-Vendor Marketplaces",
+      "GraphQL Storefronts"
+    ],
+    "keyFeatures": [
+      "End-to-end TypeScript & GraphQL APIs",
+      "Multi-channel pricing & order state machine",
+      "Plugin architecture for payment gateways & ERPs"
+    ],
+    "installSummary": "npx @vendure/create my-shop",
+    "alternatives": [
+      "medusa",
+      "opensourcepos",
+      "nextjs"
+    ],
+    "matchKeywords": [
+      "vendure",
+      "graphql commerce",
+      "nestjs"
+    ]
+  },
+  {
+    "slug": "twenty",
+    "name": "Twenty CRM",
+    "repo": "twentyhq/twenty",
+    "category": "CRM & Business Ops",
+    "hub": "foss",
+    "tagline": "Modern open-source CRM alternative to Salesforce with customizable data models.",
+    "taglineUr": "سیلز فورس کا جدید، تیز رفتار اور مکمل طور پر کسٹمائز ایبل اوپن سورس سی آر ایم متبادل۔",
+    "description": "Twenty is a TypeScript/React/NestJS CRM featuring Kanban pipelines, custom objects, email sync, and GraphQL/REST APIs.",
+    "license": "GPL-3.0",
+    "language": "TypeScript",
+    "website": "https://twenty.com",
+    "githubUrl": "https://github.com/twentyhq/twenty",
+    "docsUrl": "https://twenty.com/developers",
+    "forumUrl": "https://github.com/twentyhq/twenty/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/twentyhq/twenty",
+    "bestFor": [
+      "B2B Sales Pipelines",
+      "Custom Object Modeling",
+      "Self-Hosted CRM"
+    ],
+    "keyFeatures": [
+      "Custom objects, views & Kanban boards",
+      "Email & calendar sync with permissions",
+      "GraphQL & REST APIs for automation"
+    ],
+    "installSummary": "docker compose up -d # official twenty crm stack",
+    "alternatives": [
+      "chatwoot",
+      "erpnext",
+      "odoo"
+    ],
+    "matchKeywords": [
+      "twenty",
+      "twentyhq",
+      "crm",
+      "sales pipeline"
+    ]
+  },
+  {
+    "slug": "chatwoot",
+    "name": "Chatwoot",
+    "repo": "chatwoot/chatwoot",
+    "category": "CRM & Business Ops",
+    "hub": "foss",
+    "tagline": "Open-source omnichannel customer support platform for WhatsApp, web chat, and email.",
+    "taglineUr": "واٹس ایپ، ویب چیٹ اور ای میل سپورٹ کو ایک جگہ سنبھالنے والا اوپن سورس کسٹمر سپورٹ سسٹم۔",
+    "description": "Chatwoot centralizes live website chat, WhatsApp Business, Telegram, and email inboxes with agent routing, macros, and AI bot webhooks.",
+    "license": "MIT",
+    "language": "Ruby / Vue",
+    "website": "https://www.chatwoot.com",
+    "githubUrl": "https://github.com/chatwoot/chatwoot",
+    "docsUrl": "https://www.chatwoot.com/docs",
+    "forumUrl": "https://github.com/chatwoot/chatwoot/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/chatwoot/chatwoot",
+    "bestFor": [
+      "WhatsApp Support Desks",
+      "Omnichannel Shared Inboxes",
+      "AI Helpdesk Bots"
+    ],
+    "keyFeatures": [
+      "WhatsApp, Telegram, Email & Web Widget inboxes",
+      "Team assignments, labels & SLA tracking",
+      "Bot API & webhook automation"
+    ],
+    "installSummary": "docker compose up -d # chatwoot rails + sidekiq + postgres",
+    "alternatives": [
+      "twenty",
+      "n8n",
+      "cal-com"
+    ],
+    "matchKeywords": [
+      "chatwoot",
+      "omnichannel",
+      "helpdesk",
+      "whatsapp support"
+    ]
+  },
+  {
+    "slug": "cal-com",
+    "name": "Cal.com",
+    "repo": "calcom/cal.com",
+    "category": "CRM & Business Ops",
+    "hub": "foss",
+    "tagline": "Open-source scheduling infrastructure for consultations, teams, and SaaS apps.",
+    "taglineUr": "میٹنگز، اپائنٹمنٹس اور ٹیم شیڈولنگ کے لیے کیلنڈلی کا اوپن سورس متبادل۔",
+    "description": "Cal.com provides calendar syncing, round-robin team booking, payment-gated appointments, and embeddable scheduling widgets.",
+    "license": "AGPL-3.0",
+    "language": "TypeScript / Next.js",
+    "website": "https://cal.com",
+    "githubUrl": "https://github.com/calcom/cal.com",
+    "docsUrl": "https://cal.com/docs",
+    "forumUrl": "https://github.com/calcom/cal.com/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/calcom/cal.com",
+    "bestFor": [
+      "Client Consultations",
+      "Clinic & Service Bookings",
+      "Team Round-Robin"
+    ],
+    "keyFeatures": [
+      "Google, Outlook & CalDAV sync",
+      "Workflow reminders & Stripe booking payments",
+      "White-label embeddable React components"
+    ],
+    "installSummary": "git clone https://github.com/calcom/cal.com && yarn && yarn dev",
+    "alternatives": [
+      "twenty",
+      "documenso",
+      "nextjs"
+    ],
+    "matchKeywords": [
+      "cal.com",
+      "calcom",
+      "scheduling",
+      "booking"
+    ]
+  },
+  {
+    "slug": "documenso",
+    "name": "Documenso",
+    "repo": "documenso/documenso",
+    "category": "CRM & Business Ops",
+    "hub": "foss",
+    "tagline": "Open-source DocuSign alternative for legally verifiable PDF signing workflows.",
+    "taglineUr": "دستاویزات پر ڈیجیٹل دستخط اور معاہدوں کے لیے ڈاکیو سائن کا اوپن سورس متبادل۔",
+    "description": "Documenso enables self-hosted electronic signatures with signing certificates, audit trails, templates, and API-triggered document envelopes.",
+    "license": "AGPL-3.0",
+    "language": "TypeScript",
+    "website": "https://documenso.com",
+    "githubUrl": "https://github.com/documenso/documenso",
+    "docsUrl": "https://docs.documenso.com",
+    "forumUrl": "https://github.com/documenso/documenso/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/documenso/documenso",
+    "bestFor": [
+      "Client Contracts & NDAs",
+      "HR Onboarding Docs",
+      "API Document Signing"
+    ],
+    "keyFeatures": [
+      "Cryptographic PDF signing & audit logs",
+      "Reusable templates & multi-signer routing",
+      "Webhooks & REST API integration"
+    ],
+    "installSummary": "docker run -p 3000:3000 documenso/documenso",
+    "alternatives": [
+      "twenty",
+      "cal-com",
+      "nextcloud"
+    ],
+    "matchKeywords": [
+      "documenso",
+      "esignature",
+      "pdf signing",
+      "docusign"
+    ]
+  },
+  {
+    "slug": "frappe",
+    "name": "Frappe Framework",
+    "repo": "frappe/frappe",
+    "category": "Frameworks",
+    "hub": "foss",
+    "tagline": "Metadata-driven full-stack Python & JS web framework powering ERPNext.",
+    "taglineUr": "میٹا ڈیٹا پر مبنی مکمل پائتھون اور جاوا اسکرپٹ فریم ورک جو ای آر پی نیکسٹ کو چلاتا ہے۔",
+    "description": "Frappe lets engineers define DocTypes, workflows, permissions, REST APIs, background jobs, and Desk UI views from declarative schemas.",
+    "license": "MIT",
+    "language": "Python / JS",
+    "website": "https://frappeframework.com",
+    "githubUrl": "https://github.com/frappe/frappe",
+    "docsUrl": "https://frappeframework.com/docs",
+    "forumUrl": "https://discuss.frappe.io",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/frappe/frappe",
+    "bestFor": [
+      "Internal Business Portals",
+      "Custom ERP Modules",
+      "Schema-First SaaS Backends"
+    ],
+    "keyFeatures": [
+      "Auto-generated Desk UI, REST APIs & role permissions",
+      "Built-in Redis queues, scheduler & email/webhook engine",
+      "Multi-tenant sites via bench CLI"
+    ],
+    "installSummary": "pip install frappe-bench && bench init frappe-bench",
+    "alternatives": [
+      "django",
+      "fastapi",
+      "erpnext"
+    ],
+    "matchKeywords": [
+      "frappe",
+      "bench",
+      "doctype",
+      "erpnext"
+    ]
+  },
+  {
+    "slug": "nextjs",
+    "name": "Next.js",
+    "repo": "vercel/next.js",
+    "category": "Frameworks",
+    "hub": "tech",
+    "tagline": "Full-stack React framework with App Router, Server Components, and edge deployment.",
+    "taglineUr": "ایپ راؤٹر، سرور کمپوننٹس اور تیز SEO کے لیے مقبول ترین فل اسٹیک ری ایکٹ فریم ورک۔",
+    "description": "Next.js powers modern SEO-critical web applications with hybrid SSR/SSG rendering, server actions, image optimization, and Cloudflare/Vercel deployment.",
+    "license": "MIT",
+    "language": "TypeScript / React",
+    "website": "https://nextjs.org",
+    "githubUrl": "https://github.com/vercel/next.js",
+    "docsUrl": "https://nextjs.org/docs",
+    "forumUrl": "https://github.com/vercel/next.js/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/vercel/next.js",
+    "bestFor": [
+      "SEO Content Platforms",
+      "SaaS Dashboards",
+      "Storefronts"
+    ],
+    "keyFeatures": [
+      "App Router with React Server Components",
+      "Dynamic metadata, sitemaps & edge middleware",
+      "Deploys to Node, Docker, Vercel, or Cloudflare Workers"
+    ],
+    "installSummary": "npx create-next-app@latest",
+    "alternatives": [
+      "fastapi",
+      "django",
+      "frappe"
+    ],
+    "matchKeywords": [
+      "nextjs",
+      "next.js",
+      "react",
+      "opennext",
+      "cloudflare"
+    ]
+  },
+  {
+    "slug": "fastapi",
+    "name": "FastAPI",
+    "repo": "fastapi/fastapi",
+    "category": "Frameworks",
+    "hub": "tech",
+    "tagline": "High-performance Python API framework with automatic OpenAPI docs and Pydantic validation.",
+    "taglineUr": "تیز رفتار پائتھون APIs اور AI سروسز بنانے کے لیے مقبول ترین جدید فریم ورک۔",
+    "description": "FastAPI pairs Python type hints with async ASGI execution to build validated, self-documenting microservices, AI gateways, and backend hubs.",
+    "license": "MIT",
+    "language": "Python",
+    "website": "https://fastapi.tiangolo.com",
+    "githubUrl": "https://github.com/fastapi/fastapi",
+    "docsUrl": "https://fastapi.tiangolo.com",
+    "forumUrl": "https://github.com/fastapi/fastapi/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/fastapi/fastapi",
+    "bestFor": [
+      "AI Agent Backends",
+      "High-Speed Microservices",
+      "Typed REST APIs"
+    ],
+    "keyFeatures": [
+      "Automatic Swagger UI & OpenAPI schema generation",
+      "Strict request/response validation via Pydantic",
+      "Native async support with Uvicorn"
+    ],
+    "installSummary": "pip install 'fastapi[standard]' && fastapi dev main.py",
+    "alternatives": [
+      "django",
+      "frappe",
+      "nextjs"
+    ],
+    "matchKeywords": [
+      "fastapi",
+      "pydantic",
+      "uvicorn",
+      "python api"
+    ]
+  },
+  {
+    "slug": "django",
+    "name": "Django",
+    "repo": "django/django",
+    "category": "Frameworks",
+    "hub": "tech",
+    "tagline": "Batteries-included Python web framework with ORM, auth, security, and admin panel.",
+    "taglineUr": "بلٹ ان ایڈمن پینل، ORM اور مضبوط سیکیورٹی والا مکمل پائتھون ویب فریم ورک۔",
+    "description": "Django accelerates relational web applications with battle-tested migrations, authentication, CSRF/XSS defenses, and an extensible admin interface.",
+    "license": "BSD-3-Clause",
+    "language": "Python",
+    "website": "https://www.djangoproject.com",
+    "githubUrl": "https://github.com/django/django",
+    "docsUrl": "https://docs.djangoproject.com",
+    "forumUrl": "https://forum.djangoproject.com",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/django/django",
+    "bestFor": [
+      "Content & Business Backends",
+      "PostgreSQL Apps",
+      "Rapid Admin Portals"
+    ],
+    "keyFeatures": [
+      "Mature ORM with schema migrations",
+      "Automatic admin interface out of the box",
+      "Long-term security maintenance & LTS releases"
+    ],
+    "installSummary": "pip install django && django-admin startproject mysite",
+    "alternatives": [
+      "frappe",
+      "fastapi",
+      "nextjs"
+    ],
+    "matchKeywords": [
+      "django",
+      "python",
+      "postgresql",
+      "orm"
+    ]
+  },
+  {
+    "slug": "n8n",
+    "name": "n8n",
+    "repo": "n8n-io/n8n",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "Fair-code workflow automation platform with native AI agent nodes and 400+ integrations.",
+    "taglineUr": "ورک فلو آٹومیشن اور اے آئی ایجنٹس کو 400 سے زائد ایپس سے جوڑنے والا طاقتور پلیٹ فارم۔",
+    "description": "n8n lets developers and ops teams combine visual node workflows, custom JavaScript/Python steps, webhooks, and LLM chains self-hosted on Docker.",
+    "license": "Sustainable Use",
+    "language": "TypeScript",
+    "website": "https://n8n.io",
+    "githubUrl": "https://github.com/n8n-io/n8n",
+    "docsUrl": "https://docs.n8n.io",
+    "forumUrl": "https://community.n8n.io",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/n8n-io/n8n",
+    "bestFor": [
+      "AI Agent Workflows",
+      "Webhook & API Glue",
+      "Self-Hosted Zapier Alternative"
+    ],
+    "keyFeatures": [
+      "Visual workflow canvas + custom code nodes",
+      "Built-in AI agent, memory & vector store nodes",
+      "Self-hostable with Docker & Postgres"
+    ],
+    "installSummary": "docker run -it --rm -p 5678:5678 docker.n8n.io/n8nio/n8n",
+    "alternatives": [
+      "dify",
+      "home-assistant",
+      "fastapi"
+    ],
+    "matchKeywords": [
+      "n8n",
+      "workflow",
+      "ai agent",
+      "automation",
+      "mcp"
+    ]
+  },
+  {
+    "slug": "ollama",
+    "name": "Ollama",
+    "repo": "ollama/ollama",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "Run open-weights LLMs like Qwen, Llama, Gemma, and DeepSeek locally with one command.",
+    "taglineUr": "اپنے کمپیوٹر یا سرور پر لوکل اوپن سورس اے آئی ماڈلز چلانے کا سب سے آسان انجن۔",
+    "description": "Ollama packages model weights, quantization, GPU scheduling, and an OpenAI-compatible local REST API for running local AI agents offline.",
+    "license": "MIT",
+    "language": "Go / C++",
+    "website": "https://ollama.com",
+    "githubUrl": "https://github.com/ollama/ollama",
+    "docsUrl": "https://github.com/ollama/ollama/tree/main/docs",
+    "forumUrl": "https://github.com/ollama/ollama/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/ollama/ollama",
+    "bestFor": [
+      "Local AI Agents",
+      "Offline Privacy",
+      "OpenAI-Compatible Local APIs"
+    ],
+    "keyFeatures": [
+      "One-command pull & run for GGUF models",
+      "OpenAI-compatible `/v1/chat/completions` endpoint",
+      "NVIDIA CUDA, ROCm & Apple Metal acceleration"
+    ],
+    "installSummary": "ollama run qwen3.5:4b",
+    "alternatives": [
+      "open-webui",
+      "dify",
+      "n8n"
+    ],
+    "matchKeywords": [
+      "ollama",
+      "local llm",
+      "qwen",
+      "llama",
+      "gguf"
+    ]
+  },
+  {
+    "slug": "open-webui",
+    "name": "Open WebUI",
+    "repo": "open-webui/open-webui",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "Feature-rich self-hosted ChatGPT-style interface for Ollama and OpenAI-compatible APIs.",
+    "taglineUr": "اولاما اور لوکل ماڈلز کے لیے چیٹ جی پی ٹی جیسا خوبصورت سیلف ہوسٹڈ انٹرفیس۔",
+    "description": "Open WebUI gives teams a browser chat UI with local RAG document upload, web search, voice, role access control, and multi-model switching.",
+    "license": "MIT",
+    "language": "Python / Svelte",
+    "website": "https://openwebui.com",
+    "githubUrl": "https://github.com/open-webui/open-webui",
+    "docsUrl": "https://docs.openwebui.com",
+    "forumUrl": "https://github.com/open-webui/open-webui/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/open-webui/open-webui",
+    "bestFor": [
+      "Team Private ChatGPT",
+      "Local Document Q&A",
+      "Ollama Frontends"
+    ],
+    "keyFeatures": [
+      "Native Ollama & OpenAI-compatible backend support",
+      "Built-in RAG, markdown, artifacts & voice",
+      "Multi-user RBAC & workspace presets"
+    ],
+    "installSummary": "docker run -d -p 3000:8080 ghcr.io/open-webui/open-webui:main",
+    "alternatives": [
+      "ollama",
+      "dify",
+      "n8n"
+    ],
+    "matchKeywords": [
+      "open webui",
+      "open-webui",
+      "ollama ui",
+      "self-hosted chat"
+    ]
+  },
+  {
+    "slug": "postgresql",
+    "name": "PostgreSQL",
+    "repo": "postgres/postgres",
+    "category": "Databases & Search",
+    "hub": "tech",
+    "tagline": "The world's most advanced open-source object-relational database system.",
+    "taglineUr": "دنیا کا سب سے مضبوط اور قابلِ اعتماد اوپن سورس ریلیشنل ڈیٹابیس سسٹم۔",
+    "description": "PostgreSQL delivers ACID reliability, JSONB hybrid queries, full-text search, partitioning, and extensions like pgvector and PostGIS.",
+    "license": "PostgreSQL",
+    "language": "C",
+    "website": "https://www.postgresql.org",
+    "githubUrl": "https://github.com/postgres/postgres",
+    "docsUrl": "https://www.postgresql.org/docs/",
+    "forumUrl": "https://www.postgresql.org/list/",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/postgres/postgres",
+    "bestFor": [
+      "Production SaaS Databases",
+      "pgvector AI Embeddings",
+      "Financial Ledgers"
+    ],
+    "keyFeatures": [
+      "Strict ACID compliance & MVCC concurrency",
+      "Rich JSONB, CTEs, window functions & indexing",
+      "Ecosystem extensions: pgvector, PostGIS, Timescale"
+    ],
+    "installSummary": "docker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 postgres:17",
+    "alternatives": [
+      "supabase",
+      "pocketbase",
+      "meilisearch"
+    ],
+    "matchKeywords": [
+      "postgresql",
+      "postgres",
+      "pgbouncer",
+      "pgvector",
+      "sql"
+    ]
+  },
+  {
+    "slug": "supabase",
+    "name": "Supabase",
+    "repo": "supabase/supabase",
+    "category": "Databases & Search",
+    "hub": "tech",
+    "tagline": "Open-source Postgres developer platform with Auth, Storage, Realtime, and Edge Functions.",
+    "taglineUr": "پوسٹ گریس پر مبنی مکمل اوپن سورس بیک اینڈ پلیٹ فارم (Auth، Storage اور APIs سمیت)۔",
+    "description": "Supabase wraps PostgreSQL with instant REST/GraphQL APIs, Row-Level Security auth, S3-compatible file storage, and pgvector AI tooling.",
+    "license": "Apache-2.0",
+    "language": "TypeScript / PostgreSQL",
+    "website": "https://supabase.com",
+    "githubUrl": "https://github.com/supabase/supabase",
+    "docsUrl": "https://supabase.com/docs",
+    "forumUrl": "https://github.com/orgs/supabase/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/supabase/supabase",
+    "bestFor": [
+      "Next.js & Mobile Apps",
+      "Postgres RLS Backends",
+      "Firebase Alternative"
+    ],
+    "keyFeatures": [
+      "Full PostgreSQL with Studio table editor",
+      "Built-in Auth, Realtime websockets & Storage",
+      "Self-hostable via official Docker Compose"
+    ],
+    "installSummary": "npx supabase init && npx supabase start",
+    "alternatives": [
+      "pocketbase",
+      "postgresql",
+      "frappe"
+    ],
+    "matchKeywords": [
+      "supabase",
+      "postgres",
+      "rls",
+      "firebase alternative"
+    ]
+  },
+  {
+    "slug": "pocketbase",
+    "name": "PocketBase",
+    "repo": "pocketbase/pocketbase",
+    "category": "Databases & Search",
+    "hub": "foss",
+    "tagline": "Open-source Go backend in 1 single file with embedded SQLite, realtime APIs, and admin UI.",
+    "taglineUr": "صرف ایک فائل میں SQLite، اتھنٹیکیشن اور ایڈمن ڈیش بورڈ دینے والا ہلکا پھلکا اوپن سورس بیک اینڈ۔",
+    "description": "PocketBase compiles an entire backend—embedded SQLite WAL, user auth, file uploads, and Go/JS hooks—into a single standalone binary.",
+    "license": "MIT",
+    "language": "Go",
+    "website": "https://pocketbase.io",
+    "githubUrl": "https://github.com/pocketbase/pocketbase",
+    "docsUrl": "https://pocketbase.io/docs/",
+    "forumUrl": "https://github.com/pocketbase/pocketbase/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/pocketbase/pocketbase",
+    "bestFor": [
+      "Single-VPS Micro-SaaS",
+      "Lightweight Internal Tools",
+      "SQLite-Backed Apps"
+    ],
+    "keyFeatures": [
+      "Zero external database dependencies (SQLite WAL)",
+      "Realtime subscriptions & OAuth2 auth",
+      "Extensible via Go or JS event hooks"
+    ],
+    "installSummary": "./pocketbase serve",
+    "alternatives": [
+      "supabase",
+      "fastapi",
+      "frappe"
+    ],
+    "matchKeywords": [
+      "pocketbase",
+      "sqlite",
+      "go backend",
+      "baas"
+    ]
+  },
+  {
+    "slug": "meilisearch",
+    "name": "Meilisearch",
+    "repo": "meilisearch/meilisearch",
+    "category": "Databases & Search",
+    "hub": "tech",
+    "tagline": "Lightning-fast, typo-tolerant open-source search engine built in Rust.",
+    "taglineUr": "غلط املا برداشت کرنے والا بجلی کی رفتار جیسا اوپن سورس سرچ انجن۔",
+    "description": "Meilisearch provides sub-50ms search-as-you-type, faceted filtering, hybrid vector search, and multilingual tokenization out of the box.",
+    "license": "MIT",
+    "language": "Rust",
+    "website": "https://www.meilisearch.com",
+    "githubUrl": "https://github.com/meilisearch/meilisearch",
+    "docsUrl": "https://www.meilisearch.com/docs",
+    "forumUrl": "https://github.com/meilisearch/meilisearch/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/meilisearch/meilisearch",
+    "bestFor": [
+      "Instant Site Search",
+      "E-Commerce Faceted Filters",
+      "Hybrid Vector Search"
+    ],
+    "keyFeatures": [
+      "Typo tolerance & synonym rules",
+      "Faceted filtering & custom ranking rules",
+      "Simple REST API & JS/Python SDKs"
+    ],
+    "installSummary": "docker run -p 7700:7700 getmeili/meilisearch:latest",
+    "alternatives": [
+      "postgresql",
+      "supabase",
+      "pocketbase"
+    ],
+    "matchKeywords": [
+      "meilisearch",
+      "full-text search",
+      "search engine",
+      "rust"
+    ]
+  },
+  {
+    "slug": "docker-moby",
+    "name": "Docker (Moby)",
+    "repo": "moby/moby",
+    "category": "DevOps & Cloud",
+    "hub": "tech",
+    "tagline": "Standard container runtime and ecosystem for packaging and running reproducible apps.",
+    "taglineUr": "ایپس کو کنٹینرز میں پیک کرنے اور ہر سرور پر ایک جیسا چلانے کا عالمی معیار۔",
+    "description": "Moby is the open-source foundation behind Docker Engine, powering container images, overlay2 filesystems, BuildKit, and Compose stacks.",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "website": "https://www.docker.com",
+    "githubUrl": "https://github.com/moby/moby",
+    "docsUrl": "https://docs.docker.com",
+    "forumUrl": "https://forums.docker.com",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/moby/moby",
+    "bestFor": [
+      "Consistent Deployments",
+      "Local Dev Stacks",
+      "Microservices Isolation"
+    ],
+    "keyFeatures": [
+      "Portable OCI container builds with BuildKit",
+      "Multi-service orchestration via Compose",
+      "Isolated networking, volumes & resource limits"
+    ],
+    "installSummary": "curl -fsSL https://get.docker.com | sh",
+    "alternatives": [
+      "podman",
+      "kubernetes",
+      "coolify"
+    ],
+    "matchKeywords": [
+      "docker",
+      "moby",
+      "overlay2",
+      "container",
+      "compose"
+    ]
+  },
+  {
+    "slug": "kubernetes",
+    "name": "Kubernetes",
+    "repo": "kubernetes/kubernetes",
+    "category": "DevOps & Cloud",
+    "hub": "tech",
+    "tagline": "Production-grade container orchestration for automated scaling, healing, and rollouts.",
+    "taglineUr": "بڑے پیمانے پر کنٹینرز کی آٹو اسکیلنگ اور مینیجمنٹ کا اوپن سورس آرکیسٹریشن سسٹم۔",
+    "description": "Kubernetes automates scheduling, rolling updates, service discovery, secrets management, and self-healing across multi-node server clusters.",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "website": "https://kubernetes.io",
+    "githubUrl": "https://github.com/kubernetes/kubernetes",
+    "docsUrl": "https://kubernetes.io/docs/",
+    "forumUrl": "https://discuss.kubernetes.io",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/kubernetes/kubernetes",
+    "bestFor": [
+      "Multi-Node Clusters",
+      "Zero-Downtime Rollouts",
+      "Cloud-Native Infra"
+    ],
+    "keyFeatures": [
+      "Declarative deployments & horizontal autoscaling",
+      "Self-healing pods & ingress routing",
+      "Helm charts & GitOps compatibility"
+    ],
+    "installSummary": "kubectl apply -f deployment.yaml",
+    "alternatives": [
+      "docker-moby",
+      "coolify",
+      "proxmox-ve"
+    ],
+    "matchKeywords": [
+      "kubernetes",
+      "k8s",
+      "kubectl",
+      "helm",
+      "pod"
+    ]
+  },
+  {
+    "slug": "coolify",
+    "name": "Coolify",
+    "repo": "coollabsio/coolify",
+    "category": "DevOps & Cloud",
+    "hub": "foss",
+    "tagline": "Open-source self-hostable Heroku, Netlify, and Vercel alternative for any VPS.",
+    "taglineUr": "اپنے وی پی ایس پر ورسل اور ہیروکو جیسی آٹومیٹک ڈپلائمنٹ دینے والا اوپن سورس پلیٹ فارم۔",
+    "description": "Coolify deploys Next.js, Python, Go, Docker Compose apps, and managed databases onto your own VPS with automatic Let's Encrypt SSL.",
+    "license": "Apache-2.0",
+    "language": "PHP / Laravel",
+    "website": "https://coolify.io",
+    "githubUrl": "https://github.com/coollabsio/coolify",
+    "docsUrl": "https://coolify.io/docs",
+    "forumUrl": "https://github.com/coollabsio/coolify/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/coollabsio/coolify",
+    "bestFor": [
+      "Self-Hosted PaaS on VPS",
+      "Git Push Deployments",
+      "One-Click Databases"
+    ],
+    "keyFeatures": [
+      "GitHub auto-deploys with Traefik SSL proxies",
+      "Built-in Postgres, Redis & S3 backup schedules",
+      "Multi-server SSH management dashboard"
+    ],
+    "installSummary": "curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash",
+    "alternatives": [
+      "docker-moby",
+      "kubernetes",
+      "proxmox-ve"
+    ],
+    "matchKeywords": [
+      "coolify",
+      "self-hosted paas",
+      "vps deploy",
+      "traefik"
+    ]
+  },
+  {
+    "slug": "grafana",
+    "name": "Grafana",
+    "repo": "grafana/grafana",
+    "category": "DevOps & Cloud",
+    "hub": "tech",
+    "tagline": "Open-source observability platform for metrics, logs, traces, and real-time alerting.",
+    "taglineUr": "سرورز، ڈیٹابیس اور ایپس کی لائیو مانیٹرنگ اور الرٹس کے لیے اوپن سورس ڈیش بورڈ پلیٹ فارم۔",
+    "description": "Grafana visualizes time-series telemetry from Prometheus, Loki, PostgreSQL, and cloud APIs with unified alerting rules.",
+    "license": "AGPL-3.0",
+    "language": "Go / TypeScript",
+    "website": "https://grafana.com",
+    "githubUrl": "https://github.com/grafana/grafana",
+    "docsUrl": "https://grafana.com/docs/",
+    "forumUrl": "https://community.grafana.com",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/grafana/grafana",
+    "bestFor": [
+      "Server & API Monitoring",
+      "Prometheus Dashboards",
+      "Alerting Pipelines"
+    ],
+    "keyFeatures": [
+      "100+ native data source plugins",
+      "Unified alerting to Telegram, Slack & webhooks",
+      "Pairs with Prometheus & Grafana Loki"
+    ],
+    "installSummary": "docker run -d -p 3000:3000 grafana/grafana-oss",
+    "alternatives": [
+      "wazuh",
+      "kubernetes",
+      "docker-moby"
+    ],
+    "matchKeywords": [
+      "grafana",
+      "prometheus",
+      "monitoring",
+      "observability"
+    ]
+  },
+  {
+    "slug": "proxmox-ve",
+    "name": "Proxmox VE",
+    "repo": "proxmox/pve-manager",
+    "category": "Linux & Virtualization",
+    "hub": "foss",
+    "tagline": "Enterprise open-source virtualization platform combining KVM VMs and LXC containers.",
+    "taglineUr": "ایک ہی سرور پر ورچوئل مشینز اور کنٹینرز چلانے والا طاقتور اوپن سورس ہائپروائزر۔",
+    "description": "Proxmox Virtual Environment (PVE) delivers Debian-based KVM hypervisor management, LXC containers, ZFS storage, snapshots, and HA clustering.",
+    "license": "AGPL-3.0",
+    "language": "Perl / JS / Rust",
+    "website": "https://www.proxmox.com",
+    "githubUrl": "https://github.com/proxmox/pve-manager",
+    "docsUrl": "https://pve.proxmox.com/pve-docs/",
+    "forumUrl": "https://forum.proxmox.com",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/proxmox/pve-manager",
+    "bestFor": [
+      "Home Labs & Bare-Metal VPS",
+      "ZFS Snapshots & Backups",
+      "KVM + LXC Clusters"
+    ],
+    "keyFeatures": [
+      "Web console for KVM virtual machines & LXC",
+      "Built-in ZFS, Ceph & live backup snapshots",
+      "Software-defined networking & firewall"
+    ],
+    "installSummary": "Install via official Proxmox VE ISO on Debian-compatible x86_64 hardware",
+    "alternatives": [
+      "nixos",
+      "podman",
+      "docker-moby"
+    ],
+    "matchKeywords": [
+      "proxmox",
+      "kvm",
+      "lxc",
+      "virtualization",
+      "zfs"
+    ]
+  },
+  {
+    "slug": "nixos",
+    "name": "NixOS & Nixpkgs",
+    "repo": "NixOS/nixpkgs",
+    "category": "Linux & Virtualization",
+    "hub": "foss",
+    "tagline": "Declarative, reproducible Linux distribution and 100,000+ package ecosystem.",
+    "taglineUr": "مکمل طور پر قابلِ اعادہ اور رول بیک سپورٹ کے ساتھ جدید لینکس آپریٹنگ سسٹم۔",
+    "description": "NixOS configures the entire Linux kernel, services, and packages from declarative Nix expressions with atomic upgrades and instant rollbacks.",
+    "license": "MIT",
+    "language": "Nix",
+    "website": "https://nixos.org",
+    "githubUrl": "https://github.com/NixOS/nixpkgs",
+    "docsUrl": "https://nixos.org/learn/",
+    "forumUrl": "https://discourse.nixos.org",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/NixOS/nixpkgs",
+    "bestFor": [
+      "Reproducible Dev Shells",
+      "Atomic Server Rollbacks",
+      "Immutable Linux"
+    ],
+    "keyFeatures": [
+      "Atomic system upgrades & bootable rollbacks",
+      "Flakes for deterministic project environments",
+      "Largest open-source package collection"
+    ],
+    "installSummary": "sh <(curl -L https://nixos.org/nix/install) --daemon",
+    "alternatives": [
+      "proxmox-ve",
+      "ansible",
+      "podman"
+    ],
+    "matchKeywords": [
+      "nixos",
+      "nix",
+      "nixpkgs",
+      "linux",
+      "reproducible"
+    ]
+  },
+  {
+    "slug": "podman",
+    "name": "Podman",
+    "repo": "containers/podman",
+    "category": "Linux & Virtualization",
+    "hub": "foss",
+    "tagline": "Daemonless, rootless OCI container engine with drop-in Docker CLI compatibility.",
+    "taglineUr": "بغیر روٹ پرمیشن اور بغیر بیک گراؤنڈ ڈیمن کے محفوظ کنٹینرز چلانے والا انجن۔",
+    "description": "Podman runs OCI containers and Kubernetes-style pods rootlessly on Linux with systemd integration and familiar Docker commands.",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "website": "https://podman.io",
+    "githubUrl": "https://github.com/containers/podman",
+    "docsUrl": "https://docs.podman.io",
+    "forumUrl": "https://github.com/containers/podman/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/containers/podman",
+    "bestFor": [
+      "Rootless Linux Security",
+      "Systemd Quadlet Services",
+      "Drop-In Docker Alternative"
+    ],
+    "keyFeatures": [
+      "No root daemon required (fork/exec model)",
+      "Native systemd unit generation via Quadlet",
+      "Full OCI & Docker CLI compatibility"
+    ],
+    "installSummary": "sudo apt install -y podman && podman run --rm alpine echo ok",
+    "alternatives": [
+      "docker-moby",
+      "kubernetes",
+      "proxmox-ve"
+    ],
+    "matchKeywords": [
+      "podman",
+      "rootless container",
+      "oci",
+      "systemd"
+    ]
+  },
+  {
+    "slug": "ansible",
+    "name": "Ansible",
+    "repo": "ansible/ansible",
+    "category": "Linux & Virtualization",
+    "hub": "tech",
+    "tagline": "Agentless IT automation tool for provisioning Linux servers, apps, and security rules.",
+    "taglineUr": "بغیر کسی ایجنٹ کے سینکڑوں لینکس سرورز کو خودکار طریقے سے کنفیگر کرنے کا ٹول۔",
+    "description": "Ansible connects over standard SSH using idempotent YAML playbooks to configure packages, firewalls, Docker hosts, and ERP deployments.",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "website": "https://www.ansible.com",
+    "githubUrl": "https://github.com/ansible/ansible",
+    "docsUrl": "https://docs.ansible.com",
+    "forumUrl": "https://forum.ansible.com",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/ansible/ansible",
+    "bestFor": [
+      "Multi-VPS Provisioning",
+      "Idempotent Server Hardening",
+      "Zero-Agent SSH Ops"
+    ],
+    "keyFeatures": [
+      "Agentless execution over SSH/WinRM",
+      "Declarative YAML playbooks & Galaxy roles",
+      "Encrypted Ansible Vault for secrets"
+    ],
+    "installSummary": "pip install ansible && ansible-playbook site.yml",
+    "alternatives": [
+      "nixos",
+      "coolify",
+      "docker-moby"
+    ],
+    "matchKeywords": [
+      "ansible",
+      "playbook",
+      "ssh automation",
+      "linux provisioning"
+    ]
+  },
+  {
+    "slug": "nextcloud",
+    "name": "Nextcloud",
+    "repo": "nextcloud/server",
+    "category": "Self-Hosted & Productivity",
+    "hub": "foss",
+    "tagline": "Self-hosted cloud suite for files, sync, calendars, office collaboration, and chat.",
+    "taglineUr": "فائل اسٹوریج، کیلنڈر اور ٹیم ورک کے لیے گوگل ڈرائیو کا مکمل سیلف ہوسٹڈ متبادل۔",
+    "description": "Nextcloud puts file sync, team sharing, Talk video calls, and document editing on your own server with granular access controls.",
+    "license": "AGPL-3.0",
+    "language": "PHP / JS",
+    "website": "https://nextcloud.com",
+    "githubUrl": "https://github.com/nextcloud/server",
+    "docsUrl": "https://docs.nextcloud.com",
+    "forumUrl": "https://help.nextcloud.com",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/nextcloud/server",
+    "bestFor": [
+      "Private Team Drive",
+      "Office Collaboration",
+      "Self-Hosted Sovereignty"
+    ],
+    "keyFeatures": [
+      "Desktop, Android & iOS file sync clients",
+      "End-to-end encryption & external storage mounts",
+      "Hundreds of apps including Talk, Deck & Collabora"
+    ],
+    "installSummary": "docker run -d -p 8080:80 nextcloud",
+    "alternatives": [
+      "immich",
+      "appflowy",
+      "home-assistant"
+    ],
+    "matchKeywords": [
+      "nextcloud",
+      "self-hosted",
+      "webdav",
+      "docker"
+    ]
+  },
+  {
+    "slug": "home-assistant",
+    "name": "Home Assistant",
+    "repo": "home-assistant/core",
+    "category": "Self-Hosted & Productivity",
+    "hub": "foss",
+    "tagline": "Local-first open-source home & IoT automation hub supporting thousands of devices.",
+    "taglineUr": "گھر اور آئی او ٹی آلات کو بغیر کلاؤڈ کے کنٹرول کرنے والا مقامی آٹومیشن ہب۔",
+    "description": "Home Assistant unifies smart sensors, energy meters, Zigbee/Matter hardware, and local voice assistants under privacy-preserving automation rules.",
+    "license": "Apache-2.0",
+    "language": "Python",
+    "website": "https://www.home-assistant.io",
+    "githubUrl": "https://github.com/home-assistant/core",
+    "docsUrl": "https://www.home-assistant.io/docs",
+    "forumUrl": "https://community.home-assistant.io",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/home-assistant/core",
+    "bestFor": [
+      "Local Smart Home",
+      "Energy Monitoring",
+      "IoT Automation"
+    ],
+    "keyFeatures": [
+      "Works 100% locally without cloud lock-in",
+      "2,500+ device integrations & visual dashboards",
+      "YAML & UI automation blueprints"
+    ],
+    "installSummary": "docker run -d --name homeassistant --network=host ghcr.io/home-assistant/home-assistant:stable",
+    "alternatives": [
+      "n8n",
+      "nextcloud"
+    ],
+    "matchKeywords": [
+      "home assistant",
+      "home-assistant",
+      "iot",
+      "zigbee",
+      "mqtt"
+    ]
+  },
+  {
+    "slug": "immich",
+    "name": "Immich",
+    "repo": "immich-app/immich",
+    "category": "Self-Hosted & Productivity",
+    "hub": "foss",
+    "tagline": "High-performance self-hosted photo and video backup solution with AI face & object search.",
+    "taglineUr": "تصاویر اور ویڈیوز کے خودکار بیک اپ اور اے آئی سرچ کے لیے گوگل فوٹوز کا اوپن سورس متبادل۔",
+    "description": "Immich mirrors Google Photos ergonomics on your own hardware with mobile auto-upload, CLIP semantic search, hardware transcoding, and shared albums.",
+    "license": "AGPL-3.0",
+    "language": "TypeScript / Dart",
+    "website": "https://immich.app",
+    "githubUrl": "https://github.com/immich-app/immich",
+    "docsUrl": "https://immich.app/docs",
+    "forumUrl": "https://github.com/immich-app/immich/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/immich-app/immich",
+    "bestFor": [
+      "Private Phone Photo Backup",
+      "AI Image Search",
+      "Family Media Archives"
+    ],
+    "keyFeatures": [
+      "iOS & Android background photo/video sync",
+      "On-device & server-side CLIP smart search",
+      "External library mounts & multi-user storage"
+    ],
+    "installSummary": "wget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml && docker compose up -d",
+    "alternatives": [
+      "nextcloud",
+      "home-assistant"
+    ],
+    "matchKeywords": [
+      "immich",
+      "google photos alternative",
+      "photo backup",
+      "self-hosted"
+    ]
+  },
+  {
+    "slug": "appflowy",
+    "name": "AppFlowy",
+    "repo": "AppFlowy-IO/AppFlowy",
+    "category": "Self-Hosted & Productivity",
+    "hub": "foss",
+    "tagline": "Open-source AI workspace and Notion alternative built with Flutter and Rust.",
+    "taglineUr": "نوٹس، پروجیکٹس اور نالج بیس کے لیے نوشن (Notion) کا تیز رفتار اور پرائیویٹ اوپن سورس متبادل۔",
+    "description": "AppFlowy combines markdown documents, Kanban boards, grid databases, and local/cloud AI assistants with full data ownership.",
+    "license": "AGPL-3.0",
+    "language": "Dart / Rust",
+    "website": "https://appflowy.io",
+    "githubUrl": "https://github.com/AppFlowy-IO/AppFlowy",
+    "docsUrl": "https://docs.appflowy.io",
+    "forumUrl": "https://github.com/AppFlowy-IO/AppFlowy/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/AppFlowy-IO/AppFlowy",
+    "bestFor": [
+      "Team Wikis & Notes",
+      "Local-First Knowledge Bases",
+      "Notion Alternative"
+    ],
+    "keyFeatures": [
+      "Native desktop & mobile performance (Flutter + Rust)",
+      "Databases, calendars, Kanban & markdown docs",
+      "Local AI & self-hostable sync server"
+    ],
+    "installSummary": "winget install AppFlowy.AppFlowy",
+    "alternatives": [
+      "nextcloud",
+      "documenso"
+    ],
+    "matchKeywords": [
+      "appflowy",
+      "notion alternative",
+      "knowledge base",
+      "flutter"
+    ]
+  },
+  {
+    "slug": "blender",
+    "name": "Blender",
+    "repo": "blender/blender",
+    "category": "Creative, Media & 3D",
+    "hub": "foss",
+    "tagline": "Industry-grade open-source 3D creation suite for modeling, rigging, animation, and rendering.",
+    "taglineUr": "تھری ڈی ماڈلنگ، اینیمیشن اور کارٹون اسٹوڈیو پروڈکشن کے لیے دنیا کا بہترین اوپن سورس سافٹ ویئر۔",
+    "description": "Blender delivers Cycles/EEVEE rendering, Grease Pencil 2D/3D animation, geometry nodes, video editing, and a full Python scripting API.",
+    "license": "GPL-3.0",
+    "language": "C / C++ / Python",
+    "website": "https://www.blender.org",
+    "githubUrl": "https://github.com/blender/blender",
+    "docsUrl": "https://docs.blender.org",
+    "forumUrl": "https://devtalk.blender.org",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/blender/blender",
+    "bestFor": [
+      "3D Cartoon & Film Studios",
+      "Python Addon Automation",
+      "Asset Pipelines"
+    ],
+    "keyFeatures": [
+      "Cycles raytracing & EEVEE real-time viewport",
+      "Full `bpy` Python API for headless automation",
+      "Grease Pencil, sculpting & nonlinear video editor"
+    ],
+    "installSummary": "winget install BlenderFoundation.Blender",
+    "alternatives": [
+      "godot",
+      "ffmpeg",
+      "obs-studio"
+    ],
+    "matchKeywords": [
+      "blender",
+      "bpy",
+      "3d",
+      "animation",
+      "rendering",
+      "mcp"
+    ]
+  },
+  {
+    "slug": "ffmpeg",
+    "name": "FFmpeg",
+    "repo": "FFmpeg/FFmpeg",
+    "category": "Creative, Media & 3D",
+    "hub": "foss",
+    "tagline": "Universal open-source command-line engine for recording, converting, and streaming audio/video.",
+    "taglineUr": "ویڈیو اور آڈیو کو کنورٹ، ایڈٹ، کمپریس اور اسٹریم کرنے کا سب سے طاقتور اوپن سورس انجن۔",
+    "description": "FFmpeg powers video pipelines across YouTube, browsers, and studio automation tools with hardware encoding (NVENC/VAAPI) and filter graphs.",
+    "license": "LGPL-2.1 / GPL-2.0",
+    "language": "C",
+    "website": "https://ffmpeg.org",
+    "githubUrl": "https://github.com/FFmpeg/FFmpeg",
+    "docsUrl": "https://ffmpeg.org/documentation.html",
+    "forumUrl": "https://trac.ffmpeg.org",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/FFmpeg/FFmpeg",
+    "bestFor": [
+      "Automated Video Pipelines",
+      "Transcoding & Subtitles",
+      "Media Compression"
+    ],
+    "keyFeatures": [
+      "Supports virtually every video/audio codec",
+      "Complex filtergraphs for overlays, audio mix & HLS",
+      "GPU hardware acceleration (NVENC, QSV, Vulkan)"
+    ],
+    "installSummary": "winget install Gyan.FFmpeg",
+    "alternatives": [
+      "obs-studio",
+      "blender"
+    ],
+    "matchKeywords": [
+      "ffmpeg",
+      "video encoding",
+      "nvenc",
+      "transcoding"
+    ]
+  },
+  {
+    "slug": "obs-studio",
+    "name": "OBS Studio",
+    "repo": "obsproject/obs-studio",
+    "category": "Creative, Media & 3D",
+    "hub": "foss",
+    "tagline": "Free and open-source software for high-performance screen recording and live streaming.",
+    "taglineUr": "اسکرین ریکارڈنگ، ٹیوٹوریلز اور لائیو اسٹریمنگ کے لیے دنیا کا مقبول ترین اوپن سورس سافٹ ویئر۔",
+    "description": "OBS Studio gives creators multi-scene switching, audio mixing, virtual cameras, and hardware-accelerated recording with plugin support.",
+    "license": "GPL-2.0",
+    "language": "C / C++",
+    "website": "https://obsproject.com",
+    "githubUrl": "https://github.com/obsproject/obs-studio",
+    "docsUrl": "https://obsproject.com/kb",
+    "forumUrl": "https://obsproject.com/forum/",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/obsproject/obs-studio",
+    "bestFor": [
+      "YouTube Tutorials & Live Streams",
+      "Multi-Scene Studio Recording",
+      "Virtual Camera"
+    ],
+    "keyFeatures": [
+      "Real-time GPU compositing & scene collections",
+      "VST audio filters & noise suppression",
+      "WebSocket API for automated recording control"
+    ],
+    "installSummary": "winget install OBSProject.OBSStudio",
+    "alternatives": [
+      "ffmpeg",
+      "blender"
+    ],
+    "matchKeywords": [
+      "obs",
+      "obs-studio",
+      "screen recording",
+      "streaming"
+    ]
+  },
+  {
+    "slug": "godot",
+    "name": "Godot Engine",
+    "repo": "godotengine/godot",
+    "category": "Creative, Media & 3D",
+    "hub": "foss",
+    "tagline": "Lightweight MIT-licensed 2D & 3D cross-platform game and interactive visualization engine.",
+    "taglineUr": "ٹو ڈی اور تھری ڈی گیمز اور انٹرایکٹو ایپس بنانے کا ہلکا پھلکا اور مکمل مفت انجن۔",
+    "description": "Godot features a node-based scene architecture, GDScript/C# scripting, Vulkan rendering, and zero royalties for desktop, mobile, and WebAssembly.",
+    "license": "MIT",
+    "language": "C++ / GDScript / C#",
+    "website": "https://godotengine.org",
+    "githubUrl": "https://github.com/godotengine/godot",
+    "docsUrl": "https://docs.godotengine.org",
+    "forumUrl": "https://forum.godotengine.org",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/godotengine/godot",
+    "bestFor": [
+      "Indie 2D/3D Games",
+      "Interactive Simulations",
+      "WebGL / Mobile Exports"
+    ],
+    "keyFeatures": [
+      "True MIT ownership with zero royalties",
+      "Dedicated 2D pixel & 3D Vulkan renderers",
+      "Lightweight single-binary editor (~100 MB)"
+    ],
+    "installSummary": "winget install GodotEngine.GodotEngine",
+    "alternatives": [
+      "blender",
+      "ffmpeg"
+    ],
+    "matchKeywords": [
+      "godot",
+      "game engine",
+      "gdscript",
+      "3d"
+    ]
+  },
+  {
+    "slug": "vaultwarden",
+    "name": "Vaultwarden",
+    "repo": "dani-garcia/vaultwarden",
+    "category": "Security & Privacy",
+    "hub": "foss",
+    "tagline": "Lightweight Rust server implementation of the Bitwarden password manager API.",
+    "taglineUr": "پاس ورڈز اور خفیہ چابیاں محفوظ رکھنے کے لیے بٹ وارڈن کا ہلکا پھلکا سیلف ہوسٹڈ سرور۔",
+    "description": "Vaultwarden delivers full Bitwarden browser extension, mobile app, 2FA, and organization sharing compatibility using minimal RAM.",
+    "license": "GPL-3.0",
+    "language": "Rust",
+    "website": "https://github.com/dani-garcia/vaultwarden",
+    "githubUrl": "https://github.com/dani-garcia/vaultwarden",
+    "docsUrl": "https://github.com/dani-garcia/vaultwarden/wiki",
+    "forumUrl": "https://vaultwarden.discourse.group",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/dani-garcia/vaultwarden",
+    "bestFor": [
+      "Team Password Vaults",
+      "Low-Memory VPS Security",
+      "Zero-Knowledge Secrets"
+    ],
+    "keyFeatures": [
+      "Works with all official Bitwarden clients",
+      "Runs smoothly on <100 MB RAM with SQLite/Postgres",
+      "Supports TOTP, WebAuthn/Passkeys & team orgs"
+    ],
+    "installSummary": "docker run -d --name vaultwarden -p 8080:80 vaultwarden/server:latest",
+    "alternatives": [
+      "keycloak",
+      "trufflehog"
+    ],
+    "matchKeywords": [
+      "vaultwarden",
+      "bitwarden",
+      "password manager",
+      "secrets"
+    ]
+  },
+  {
+    "slug": "keycloak",
+    "name": "Keycloak",
+    "repo": "keycloak/keycloak",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "Open-source Identity and Access Management (IAM) with SSO, OIDC, OAuth2, and SAML.",
+    "taglineUr": "سنگل سائن آن (SSO)، OAuth2 اور یوزر سیکیورٹی کنٹرول کے لیے انٹرپرائز اوپن سورس سسٹم۔",
+    "description": "Keycloak adds centralized authentication, MFA, social login brokering, LDAP/AD sync, and role-based access control across microservices.",
+    "license": "Apache-2.0",
+    "language": "Java",
+    "website": "https://www.keycloak.org",
+    "githubUrl": "https://github.com/keycloak/keycloak",
+    "docsUrl": "https://www.keycloak.org/documentation",
+    "forumUrl": "https://github.com/keycloak/keycloak/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/keycloak/keycloak",
+    "bestFor": [
+      "Multi-App SSO",
+      "Enterprise OIDC/SAML",
+      "Centralized MFA"
+    ],
+    "keyFeatures": [
+      "Standard OpenID Connect, OAuth 2.0 & SAML 2.0",
+      "Fine-grained authorization & identity brokering",
+      "Customizable login themes & admin console"
+    ],
+    "installSummary": "docker run -p 8080:8080 quay.io/keycloak/keycloak:latest start-dev",
+    "alternatives": [
+      "vaultwarden",
+      "wazuh",
+      "supabase"
+    ],
+    "matchKeywords": [
+      "keycloak",
+      "sso",
+      "oauth2",
+      "oidc",
+      "iam"
+    ]
+  },
+  {
+    "slug": "wazuh",
+    "name": "Wazuh",
+    "repo": "wazuh/wazuh",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "Unified open-source XDR and SIEM platform for endpoint, cloud, and server security.",
+    "taglineUr": "سرورز اور کلاؤڈ پر حملوں کی نگرانی اور سیکیورٹی آڈٹ کے لیے اوپن سورس SIEM/XDR پلیٹ فارم۔",
+    "description": "Wazuh monitors log integrity, rootkits, vulnerabilities, and compliance across Linux, Windows, Docker, and cloud workloads in real time.",
+    "license": "GPL-2.0",
+    "language": "C / Python",
+    "website": "https://wazuh.com",
+    "githubUrl": "https://github.com/wazuh/wazuh",
+    "docsUrl": "https://documentation.wazuh.com",
+    "forumUrl": "https://github.com/wazuh/wazuh/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/wazuh/wazuh",
+    "bestFor": [
+      "VPS Intrusion Detection",
+      "CVE Vulnerability Audits",
+      "SIEM Compliance"
+    ],
+    "keyFeatures": [
+      "File integrity monitoring & rootkit detection",
+      "Real-time log analysis & active response rules",
+      "PCI-DSS, HIPAA & CIS benchmark checks"
+    ],
+    "installSummary": "curl -sO https://packages.wazuh.com/4.9/wazuh-install.sh && sudo bash ./wazuh-install.sh -a",
+    "alternatives": [
+      "grafana",
+      "trufflehog",
+      "keycloak"
+    ],
+    "matchKeywords": [
+      "wazuh",
+      "siem",
+      "xdr",
+      "cybersecurity",
+      "intrusion detection"
+    ]
+  },
+  {
+    "slug": "trufflehog",
+    "name": "TruffleHog",
+    "repo": "trufflesecurity/trufflehog",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "Find, verify, and rotate leaked API keys and credentials across Git repos, files, and S3.",
+    "taglineUr": "گٹ ہب ریپوز اور فائلوں میں غلطی سے لیک ہونے والی API کیز اور پاس ورڈز پکڑنے والا ٹول۔",
+    "description": "TruffleHog scans Git commit history, filesystems, Docker images, and buckets with live verification against 800+ credential detectors.",
+    "license": "AGPL-3.0",
+    "language": "Go",
+    "website": "https://trufflesecurity.com",
+    "githubUrl": "https://github.com/trufflesecurity/trufflehog",
+    "docsUrl": "https://github.com/trufflesecurity/trufflehog#readme",
+    "forumUrl": "https://github.com/trufflesecurity/trufflehog/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/trufflesecurity/trufflehog",
+    "bestFor": [
+      "Pre-Commit Secret Scans",
+      "CI/CD Security Gates",
+      "Repo Leak Audits"
+    ],
+    "keyFeatures": [
+      "800+ secret detectors with active verification",
+      "Scans full Git history, S3, GCS & Docker images",
+      "JSON output for automated CI blocking"
+    ],
+    "installSummary": "trufflehog git https://github.com/owner/repo --only-verified",
+    "alternatives": [
+      "vaultwarden",
+      "wazuh",
+      "git"
+    ],
+    "matchKeywords": [
+      "trufflehog",
+      "secret scan",
+      "leaked credentials",
+      "security"
+    ]
+  },
+  {
+    "slug": "git",
+    "name": "Git",
+    "repo": "git/git",
+    "category": "Developer Tools",
+    "hub": "tech",
+    "tagline": "Fast, distributed version control system powering modern software collaboration.",
+    "taglineUr": "کوڈ کے ورژنز، برانچز اور ٹیم کولیبوریشن کو سنبھالنے والا بنیادی اوپن سورس سسٹم۔",
+    "description": "Git tracks source history across branches, worktrees, rebases, and signed commits with full offline capability.",
+    "license": "GPL-2.0",
+    "language": "C",
+    "website": "https://git-scm.com",
+    "githubUrl": "https://github.com/git/git",
+    "docsUrl": "https://git-scm.com/doc",
+    "forumUrl": "https://lore.kernel.org/git/",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/git/git",
+    "bestFor": [
+      "Version Control",
+      "Multi-Agent Worktrees",
+      "Release Tagging"
+    ],
+    "keyFeatures": [
+      "Lightweight branching, merging & worktrees",
+      "Cryptographic commit/tag signing",
+      "Content-addressable SHA object database"
+    ],
+    "installSummary": "winget install Git.Git",
+    "alternatives": [
+      "gitea",
+      "vscodium",
+      "trufflehog"
+    ],
+    "matchKeywords": [
+      "git",
+      "worktree",
+      "rebase",
+      "merge conflict"
+    ]
+  },
+  {
+    "slug": "vscodium",
+    "name": "VSCodium",
+    "repo": "VSCodium/vscodium",
+    "category": "Developer Tools",
+    "hub": "foss",
+    "tagline": "Free, open-source MIT-licensed binaries of VS Code without Microsoft telemetry.",
+    "taglineUr": "بغیر ٹیلی میٹری اور مکمل اوپن سورس لائسنس کے ساتھ وی ایس کوڈ کا صاف متبادل۔",
+    "description": "VSCodium builds VS Code directly from upstream MIT-licensed source with telemetry stripped out and Open VSX extension marketplace support.",
+    "license": "MIT",
+    "language": "TypeScript",
+    "website": "https://vscodium.com",
+    "githubUrl": "https://github.com/VSCodium/vscodium",
+    "docsUrl": "https://github.com/VSCodium/vscodium/blob/master/docs/index.md",
+    "forumUrl": "https://github.com/VSCodium/vscodium/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/VSCodium/vscodium",
+    "bestFor": [
+      "Privacy-Focused IDEs",
+      "Linux & Windows Coding",
+      "Open VSX Extensions"
+    ],
+    "keyFeatures": [
+      "Zero proprietary telemetry or tracking",
+      "Compatible with most VS Code extensions via Open VSX",
+      "Cross-platform Windows, macOS & Linux builds"
+    ],
+    "installSummary": "winget install VSCodium.VSCodium",
+    "alternatives": [
+      "git",
+      "gitea",
+      "bruno"
+    ],
+    "matchKeywords": [
+      "vscodium",
+      "vscode",
+      "ide",
+      "code editor"
+    ]
+  },
+  {
+    "slug": "gitea",
+    "name": "Gitea",
+    "repo": "go-gitea/gitea",
+    "category": "Developer Tools",
+    "hub": "foss",
+    "tagline": "Lightweight self-hosted Git service with pull requests, issues, packages, and CI runners.",
+    "taglineUr": "اپنے سرور پر گٹ ہب جیسا مکمل کوڈ ہوسٹنگ اور سی آئی پلیٹ فارم چلانے کا ہلکا پھلکا حل۔",
+    "description": "Gitea runs a complete GitHub-like code forge—repositories, code review, Actions CI/CD, and container registry—inside a single Go binary.",
+    "license": "MIT",
+    "language": "Go",
+    "website": "https://about.gitea.com",
+    "githubUrl": "https://github.com/go-gitea/gitea",
+    "docsUrl": "https://docs.gitea.com",
+    "forumUrl": "https://discourse.gitea.io",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/go-gitea/gitea",
+    "bestFor": [
+      "Private Git Hosting",
+      "Self-Hosted CI/CD Actions",
+      "Low-RAM Team Forges"
+    ],
+    "keyFeatures": [
+      "Single binary / lightweight Docker deployment",
+      "GitHub Actions-compatible CI/CD workflows",
+      "Built-in Docker, npm, PyPI & Maven package registries"
+    ],
+    "installSummary": "docker run -d -p 3000:3000 -p 222:22 gitea/gitea:latest",
+    "alternatives": [
+      "git",
+      "coolify",
+      "vscodium"
+    ],
+    "matchKeywords": [
+      "gitea",
+      "self-hosted git",
+      "git forge",
+      "ci/cd"
+    ]
+  },
+  {
+    "slug": "bruno",
+    "name": "Bruno",
+    "repo": "usebruno/bruno",
+    "category": "Developer Tools",
+    "hub": "foss",
+    "tagline": "Fast, Git-friendly, offline-first open-source API client replacing Postman.",
+    "taglineUr": "پوسٹ مین کا تیز رفتار، آف لائن اور گٹ-فرینڈلی اوپن سورس اے پی آئی ٹیسٹنگ متبادل۔",
+    "description": "Bruno stores API collections directly as plain-text `.bru` files in your Git repository—zero cloud sync lock-in or account walls.",
+    "license": "MIT",
+    "language": "JavaScript / Electron",
+    "website": "https://www.usebruno.com",
+    "githubUrl": "https://github.com/usebruno/bruno",
+    "docsUrl": "https://docs.usebruno.com",
+    "forumUrl": "https://github.com/usebruno/bruno/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/usebruno/bruno",
+    "bestFor": [
+      "Git-Versioned API Collections",
+      "Offline API Testing",
+      "Postman Alternative"
+    ],
+    "keyFeatures": [
+      "Plain-text `.bru` markup stored alongside source code",
+      "CLI runner (`bru run`) for CI pipelines",
+      "100% offline with zero mandatory cloud login"
+    ],
+    "installSummary": "winget install Bruno.Bruno",
+    "alternatives": [
+      "fastapi",
+      "git",
+      "vscodium"
+    ],
+    "matchKeywords": [
+      "bruno",
+      "postman alternative",
+      "api client",
+      "rest testing"
+    ]
+  },
+  {
+    "slug": "tryton",
+    "name": "tryton",
+    "repo": "tryton/tryton",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Mirror of tryton",
+    "taglineUr": "کاروباری اکاؤنٹنگ، انوینٹری اور ای آر پی کے لیے اوپن سورس حل۔",
+    "description": "Mirror of tryton",
+    "license": "no licence file",
+    "language": "Python",
+    "website": "https://github.com/tryton/tryton",
+    "githubUrl": "https://github.com/tryton/tryton",
+    "docsUrl": "https://github.com/tryton/tryton#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/tryton/tryton",
+    "bestFor": [
+      "ERP & Accounting",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source ERP & Accounting repository (tryton/tryton)",
+      "Licensed under no licence file (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/tryton/tryton.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "tryton",
+      "tryton/tryton",
+      "business",
+      "erp",
+      "management",
+      "python"
+    ]
+  },
+  {
+    "slug": "aureuserp",
+    "name": "aureuserp",
+    "repo": "aureuserp/aureuserp",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Free and Open Source ERP software",
+    "taglineUr": "کاروباری اکاؤنٹنگ، انوینٹری اور ای آر پی کے لیے اوپن سورس حل۔",
+    "description": "Free and Open Source ERP software",
+    "license": "MIT",
+    "language": "PHP",
+    "website": "https://aureuserp.com",
+    "githubUrl": "https://github.com/aureuserp/aureuserp",
+    "docsUrl": "https://github.com/aureuserp/aureuserp#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/aureuserp/aureuserp",
+    "bestFor": [
+      "ERP & Accounting",
+      "PHP Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source ERP & Accounting repository (aureuserp/aureuserp)",
+      "Licensed under MIT (PHP)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/aureuserp/aureuserp.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "aureuserp",
+      "aureuserp/aureuserp",
+      "accounting",
+      "crm",
+      "erp",
+      "erp-software",
+      "filamentphp",
+      "hrm"
+    ]
+  },
+  {
+    "slug": "idurar-erp-crm",
+    "name": "idurar-erp-crm",
+    "repo": "idurar/idurar-erp-crm",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Free Open Source ERP CRM Software Accounting Invoicing | Node.Js React",
+    "taglineUr": "کاروباری اکاؤنٹنگ، انوینٹری اور ای آر پی کے لیے اوپن سورس حل۔",
+    "description": "Free Open Source ERP CRM Software Accounting Invoicing | Node.Js React",
+    "license": "AGPL-3.0",
+    "language": "TypeScript",
+    "website": "https://www.idurarapp.com",
+    "githubUrl": "https://github.com/idurar/idurar-erp-crm",
+    "docsUrl": "https://github.com/idurar/idurar-erp-crm#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/idurar/idurar-erp-crm",
+    "bestFor": [
+      "ERP & Accounting",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source ERP & Accounting repository (idurar/idurar-erp-crm)",
+      "Licensed under AGPL-3.0 (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/idurar/idurar-erp-crm.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "idurar-erp-crm",
+      "idurar/idurar-erp-crm",
+      "accounting",
+      "accounting-software",
+      "crm",
+      "crm-platform",
+      "crm-system",
+      "e-commerce"
+    ]
+  },
+  {
+    "slug": "gauzy",
+    "name": "gauzy",
+    "repo": "ever-co/gauzy",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Ever® Gauzy™ - Open Business Management Platform (ERP/CRM/HRM/ATS/PM) - https://gauzy.co",
+    "taglineUr": "کاروباری اکاؤنٹنگ، انوینٹری اور ای آر پی کے لیے اوپن سورس حل۔",
+    "description": "Ever® Gauzy™ - Open Business Management Platform (ERP/CRM/HRM/ATS/PM) - https://gauzy.co",
+    "license": "AGPL-3.0",
+    "language": "TypeScript",
+    "website": "https://gauzy.co",
+    "githubUrl": "https://github.com/ever-co/gauzy",
+    "docsUrl": "https://github.com/ever-co/gauzy#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/ever-co/gauzy",
+    "bestFor": [
+      "ERP & Accounting",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source ERP & Accounting repository (ever-co/gauzy)",
+      "Licensed under AGPL-3.0 (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/ever-co/gauzy.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "gauzy",
+      "ever-co/gauzy",
+      "accounting",
+      "billing",
+      "bookkeeping",
+      "crm",
+      "crm-platform",
+      "erp"
+    ]
+  },
+  {
+    "slug": "metasfresh",
+    "name": "metasfresh",
+    "repo": "metasfresh/metasfresh",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "We do Open Source ERP - Fast, Flexible & Free Software to scale your Business.",
+    "taglineUr": "کاروباری اکاؤنٹنگ، انوینٹری اور ای آر پی کے لیے اوپن سورس حل۔",
+    "description": "We do Open Source ERP - Fast, Flexible & Free Software to scale your Business.",
+    "license": "Open Source",
+    "language": "Java",
+    "website": "http://metasfresh.com/en",
+    "githubUrl": "https://github.com/metasfresh/metasfresh",
+    "docsUrl": "https://github.com/metasfresh/metasfresh#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/metasfresh/metasfresh",
+    "bestFor": [
+      "ERP & Accounting",
+      "Java Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source ERP & Accounting repository (metasfresh/metasfresh)",
+      "Licensed under Open Source (Java)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/metasfresh/metasfresh.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "metasfresh",
+      "metasfresh/metasfresh",
+      "accounting",
+      "business",
+      "crm",
+      "docker-image",
+      "erp",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "slug": "erpsaas",
+    "name": "erpsaas",
+    "repo": "andrewdwallo/erpsaas",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "A Laravel and Filament-powered accounting platform featuring full double-entry accrual accounting, delivering modern automation for professional financial manag",
+    "taglineUr": "کاروباری اکاؤنٹنگ، انوینٹری اور ای آر پی کے لیے اوپن سورس حل۔",
+    "description": "A Laravel and Filament-powered accounting platform featuring full double-entry accrual accounting, delivering modern automation for professional financial management.",
+    "license": "MIT",
+    "language": "PHP",
+    "website": "https://github.com/andrewdwallo/erpsaas",
+    "githubUrl": "https://github.com/andrewdwallo/erpsaas",
+    "docsUrl": "https://github.com/andrewdwallo/erpsaas#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/andrewdwallo/erpsaas",
+    "bestFor": [
+      "ERP & Accounting",
+      "PHP Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source ERP & Accounting repository (andrewdwallo/erpsaas)",
+      "Licensed under MIT (PHP)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/andrewdwallo/erpsaas.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "erpsaas",
+      "andrewdwallo/erpsaas",
+      "accounting",
+      "crm",
+      "erp",
+      "filament",
+      "finance",
+      "fintech"
+    ]
+  },
+  {
+    "slug": "ofbiz-framework",
+    "name": "ofbiz-framework",
+    "repo": "apache/ofbiz-framework",
+    "category": "ERP & Accounting",
+    "hub": "foss",
+    "tagline": "Apache OFBiz is an open source ERP. It includes business applications for accounting, orders, purchasing, inventory and warehouse management, manufacturing and ",
+    "taglineUr": "کاروباری اکاؤنٹنگ، انوینٹری اور ای آر پی کے لیے اوپن سورس حل۔",
+    "description": "Apache OFBiz is an open source ERP. It includes business applications for accounting, orders, purchasing, inventory and warehouse management, manufacturing and CRM, on a framework for building enterprise solutions.",
+    "license": "Apache-2.0",
+    "language": "Java",
+    "website": "https://ofbiz.apache.org/",
+    "githubUrl": "https://github.com/apache/ofbiz-framework",
+    "docsUrl": "https://github.com/apache/ofbiz-framework#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/apache/ofbiz-framework",
+    "bestFor": [
+      "ERP & Accounting",
+      "Java Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source ERP & Accounting repository (apache/ofbiz-framework)",
+      "Licensed under Apache-2.0 (Java)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/apache/ofbiz-framework.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "ofbiz-framework",
+      "apache/ofbiz-framework",
+      "accounting",
+      "crm",
+      "ecommerce",
+      "erp",
+      "groovy",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "slug": "scipio-erp",
+    "name": "scipio-erp",
+    "repo": "ilscipio/scipio-erp",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "A scalable large-scale eCommerce framework that is made for multinational omnichannel installations and is easy to customize.",
+    "taglineUr": "ریٹیل کاؤنٹر، پوائنٹ آف سیل اور آن لائن کامرس کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "A scalable large-scale eCommerce framework that is made for multinational omnichannel installations and is easy to customize.",
+    "license": "NOASSERTION",
+    "language": "Java",
+    "website": "https://www.scipioerp.com",
+    "githubUrl": "https://github.com/ilscipio/scipio-erp",
+    "docsUrl": "https://github.com/ilscipio/scipio-erp#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/ilscipio/scipio-erp",
+    "bestFor": [
+      "POS & E-Commerce",
+      "Java Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source POS & E-Commerce repository (ilscipio/scipio-erp)",
+      "Licensed under NOASSERTION (Java)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/ilscipio/scipio-erp.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "scipio-erp",
+      "ilscipio/scipio-erp",
+      "bootstrap",
+      "bulma",
+      "cms",
+      "crm",
+      "ecommerce",
+      "ecommerce-framework"
+    ]
+  },
+  {
+    "slug": "shopcube",
+    "name": "shopcube",
+    "repo": "Abdur-rahmaanJ/shopcube",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "🛒 POS & ecommerce solution for Shops. (Woo-commerce for Python) Complete with cart and wishlist.",
+    "taglineUr": "ریٹیل کاؤنٹر، پوائنٹ آف سیل اور آن لائن کامرس کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "🛒 POS & ecommerce solution for Shops. (Woo-commerce for Python) Complete with cart and wishlist.",
+    "license": "NOASSERTION",
+    "language": "HTML",
+    "website": "https://github.com/Abdur-rahmaanJ/shopcube",
+    "githubUrl": "https://github.com/Abdur-rahmaanJ/shopcube",
+    "docsUrl": "https://github.com/Abdur-rahmaanJ/shopcube#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/Abdur-rahmaanJ/shopcube",
+    "bestFor": [
+      "POS & E-Commerce",
+      "HTML Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source POS & E-Commerce repository (Abdur-rahmaanJ/shopcube)",
+      "Licensed under NOASSERTION (HTML)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/Abdur-rahmaanJ/shopcube.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "shopcube",
+      "abdur-rahmaanj/shopcube",
+      "e-commerce",
+      "ecommerce",
+      "erp",
+      "flask",
+      "hacktoberfest",
+      "inventory"
+    ]
+  },
+  {
+    "slug": "shop-script",
+    "name": "shop-script",
+    "repo": "webasyst/shop-script",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "PHP/JS ecommerce framework: shopping cart, orders, inventory, analytics, mobile POS, headless API, REST API, plugins, themes.",
+    "taglineUr": "ریٹیل کاؤنٹر، پوائنٹ آف سیل اور آن لائن کامرس کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "PHP/JS ecommerce framework: shopping cart, orders, inventory, analytics, mobile POS, headless API, REST API, plugins, themes.",
+    "license": "NOASSERTION",
+    "language": "PHP",
+    "website": "https://www.shop-script.com",
+    "githubUrl": "https://github.com/webasyst/shop-script",
+    "docsUrl": "https://github.com/webasyst/shop-script#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/webasyst/shop-script",
+    "bestFor": [
+      "POS & E-Commerce",
+      "PHP Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source POS & E-Commerce repository (webasyst/shop-script)",
+      "Licensed under NOASSERTION (PHP)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/webasyst/shop-script.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "shop-script",
+      "webasyst/shop-script",
+      "cms-framework",
+      "ecommerce",
+      "ecommerce-platform",
+      "php",
+      "shopping-cart"
+    ]
+  },
+  {
+    "slug": "filament-pos",
+    "name": "filament-pos",
+    "repo": "tomatophp/filament-pos",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "POS working with Ecommerce System for FilamentPHP",
+    "taglineUr": "ریٹیل کاؤنٹر، پوائنٹ آف سیل اور آن لائن کامرس کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "POS working with Ecommerce System for FilamentPHP",
+    "license": "MIT",
+    "language": "PHP",
+    "website": "https://tomatophp.com/en/plugins/filament-pos",
+    "githubUrl": "https://github.com/tomatophp/filament-pos",
+    "docsUrl": "https://github.com/tomatophp/filament-pos#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/tomatophp/filament-pos",
+    "bestFor": [
+      "POS & E-Commerce",
+      "PHP Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source POS & E-Commerce repository (tomatophp/filament-pos)",
+      "Licensed under MIT (PHP)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/tomatophp/filament-pos.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "filament-pos",
+      "tomatophp/filament-pos",
+      "ecommerce",
+      "erp",
+      "filament",
+      "filament-plugin",
+      "filamentphp",
+      "laravel"
+    ]
+  },
+  {
+    "slug": "quantum-stash-inventory-management-saas-nextjs-typescript-nextauth-v5-postgres-drizzle-tailwind",
+    "name": "QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind",
+    "repo": "pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "Quantum Stash is an open-source, modern, full-stack SaaS web application, designed for efficient inventory management. Tailored mainly for e-commerce, it is ver",
+    "taglineUr": "ریٹیل کاؤنٹر، پوائنٹ آف سیل اور آن لائن کامرس کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "Quantum Stash is an open-source, modern, full-stack SaaS web application, designed for efficient inventory management. Tailored mainly for e-commerce, it is versatile enough to meet the needs of any business requiring maticulous stock control.",
+    "license": "MIT",
+    "language": "TypeScript",
+    "website": "https://github.com/pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind",
+    "githubUrl": "https://github.com/pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind",
+    "docsUrl": "https://github.com/pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind",
+    "bestFor": [
+      "POS & E-Commerce",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source POS & E-Commerce repository (pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind)",
+      "Licensed under MIT (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "quantum-stash-inventory-management-saas-nextjs-typescript-nextauth-v5-postgres-drizzle-tailwind",
+      "pjborowiecki/quantum-stash-inventory-management-saas-nextjs-typescript-nextauth-v5-postgres-drizzle-tailwind",
+      "ecommerce",
+      "full-stack",
+      "inventory-management",
+      "inventory-management-system",
+      "javascript",
+      "neondb"
+    ]
+  },
+  {
+    "slug": "nocobase",
+    "name": "nocobase",
+    "repo": "nocobase/nocobase",
+    "category": "CRM & Business Ops",
+    "hub": "foss",
+    "tagline": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the ",
+    "taglineUr": "کسٹمر سپورٹ، سی آر ایم اور بزنس آپریشنز کا اوپن سورس پلیٹ فارم۔",
+    "description": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.",
+    "license": "NOASSERTION",
+    "language": "TypeScript",
+    "website": "https://www.nocobase.com",
+    "githubUrl": "https://github.com/nocobase/nocobase",
+    "docsUrl": "https://github.com/nocobase/nocobase#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/nocobase/nocobase",
+    "bestFor": [
+      "CRM & Business Ops",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source CRM & Business Ops repository (nocobase/nocobase)",
+      "Licensed under NOASSERTION (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/nocobase/nocobase.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "nocobase",
+      "nocobase/nocobase",
+      "admin-dashboard",
+      "agent-harness",
+      "agent-orchestration",
+      "ai-governance",
+      "ai-tools",
+      "coding-agent"
+    ]
+  },
+  {
+    "slug": "laravel-crm",
+    "name": "laravel-crm",
+    "repo": "krayin/laravel-crm",
+    "category": "CRM & Business Ops",
+    "hub": "foss",
+    "tagline": "Krayin CRM is Free & Open Source CRM Built with Laravel for Customer, Lead, and Sales Management.",
+    "taglineUr": "کسٹمر سپورٹ، سی آر ایم اور بزنس آپریشنز کا اوپن سورس پلیٹ فارم۔",
+    "description": "Krayin CRM is Free & Open Source CRM Built with Laravel for Customer, Lead, and Sales Management.",
+    "license": "MIT",
+    "language": "PHP",
+    "website": "https://krayincrm.com",
+    "githubUrl": "https://github.com/krayin/laravel-crm",
+    "docsUrl": "https://github.com/krayin/laravel-crm#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/krayin/laravel-crm",
+    "bestFor": [
+      "CRM & Business Ops",
+      "PHP Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source CRM & Business Ops repository (krayin/laravel-crm)",
+      "Licensed under MIT (PHP)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/krayin/laravel-crm.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "laravel-crm",
+      "krayin/laravel-crm",
+      "cloud",
+      "cloudhosting",
+      "crm",
+      "crm-multi-tenant-saas",
+      "crm-platform",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "slug": "crm",
+    "name": "crm",
+    "repo": "trycompai/crm",
+    "category": "CRM & Business Ops",
+    "hub": "foss",
+    "tagline": "Comp AI CRM is an open source, CRM designed for AI agents. Agentic-first CRM.",
+    "taglineUr": "کسٹمر سپورٹ، سی آر ایم اور بزنس آپریشنز کا اوپن سورس پلیٹ فارم۔",
+    "description": "Comp AI CRM is an open source, CRM designed for AI agents. Agentic-first CRM.",
+    "license": "MIT",
+    "language": "TypeScript",
+    "website": "https://trycrm.ai",
+    "githubUrl": "https://github.com/trycompai/crm",
+    "docsUrl": "https://github.com/trycompai/crm#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/trycompai/crm",
+    "bestFor": [
+      "CRM & Business Ops",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source CRM & Business Ops repository (trycompai/crm)",
+      "Licensed under MIT (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/trycompai/crm.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "crm",
+      "trycompai/crm"
+    ]
+  },
+  {
+    "slug": "bootstrap",
+    "name": "bootstrap",
+    "repo": "twbs/bootstrap",
+    "category": "Frameworks",
+    "hub": "tech",
+    "tagline": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+    "taglineUr": "جدید ویب ایپلیکیشنز اور APIs کی تیز تعمیر کے لیے اوپن سورس فریم ورک۔",
+    "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+    "license": "MIT",
+    "language": "JavaScript",
+    "website": "https://getbootstrap.com",
+    "githubUrl": "https://github.com/twbs/bootstrap",
+    "docsUrl": "https://github.com/twbs/bootstrap#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/twbs/bootstrap",
+    "bestFor": [
+      "Frameworks",
+      "JavaScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Frameworks repository (twbs/bootstrap)",
+      "Licensed under MIT (JavaScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/twbs/bootstrap.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "bootstrap",
+      "twbs/bootstrap",
+      "css",
+      "css-framework",
+      "html",
+      "javascript",
+      "sass"
+    ]
+  },
+  {
+    "slug": "scrapling",
+    "name": "Scrapling",
+    "repo": "D4Vinci/Scrapling",
+    "category": "Frameworks",
+    "hub": "tech",
+    "tagline": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ a",
+    "taglineUr": "جدید ویب ایپلیکیشنز اور APIs کی تیز تعمیر کے لیے اوپن سورس فریم ورک۔",
+    "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+    "license": "BSD-3-Clause",
+    "language": "Python",
+    "website": "https://scrapling.readthedocs.io/en/latest/",
+    "githubUrl": "https://github.com/D4Vinci/Scrapling",
+    "docsUrl": "https://github.com/D4Vinci/Scrapling#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/D4Vinci/Scrapling",
+    "bestFor": [
+      "Frameworks",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Frameworks repository (D4Vinci/Scrapling)",
+      "Licensed under BSD-3-Clause (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/D4Vinci/Scrapling.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "scrapling",
+      "d4vinci/scrapling",
+      "ai",
+      "ai-scraping",
+      "automation",
+      "crawler",
+      "crawling",
+      "crawling-python"
+    ]
+  },
+  {
+    "slug": "playwright",
+    "name": "playwright",
+    "repo": "microsoft/playwright",
+    "category": "Frameworks",
+    "hub": "tech",
+    "tagline": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API.",
+    "taglineUr": "جدید ویب ایپلیکیشنز اور APIs کی تیز تعمیر کے لیے اوپن سورس فریم ورک۔",
+    "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API.",
+    "license": "Apache-2.0",
+    "language": "TypeScript",
+    "website": "https://playwright.dev",
+    "githubUrl": "https://github.com/microsoft/playwright",
+    "docsUrl": "https://github.com/microsoft/playwright#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/microsoft/playwright",
+    "bestFor": [
+      "Frameworks",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Frameworks repository (microsoft/playwright)",
+      "Licensed under Apache-2.0 (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/microsoft/playwright.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "playwright",
+      "microsoft/playwright",
+      "automation",
+      "chrome",
+      "chromium",
+      "e2e-testing",
+      "electron",
+      "end-to-end-testing"
+    ]
+  },
+  {
+    "slug": "mineru",
+    "name": "MinerU",
+    "repo": "opendatalab/MinerU",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+    "taglineUr": "لوکل اے آئی ماڈلز، ایجنٹس اور ورک فلو آٹومیشن کا اوپن سورس ٹول۔",
+    "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+    "license": "NOASSERTION",
+    "language": "Python",
+    "website": "https://opendatalab.github.io/MinerU/",
+    "githubUrl": "https://github.com/opendatalab/MinerU",
+    "docsUrl": "https://github.com/opendatalab/MinerU#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/opendatalab/MinerU",
+    "bestFor": [
+      "AI & Automation",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source AI & Automation repository (opendatalab/MinerU)",
+      "Licensed under NOASSERTION (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/opendatalab/MinerU.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "mineru",
+      "opendatalab/mineru",
+      "ai4science",
+      "document-analysis",
+      "docx",
+      "extract-data",
+      "layout-analysis",
+      "ocr"
+    ]
+  },
+  {
+    "slug": "hypit",
+    "name": "hypit",
+    "repo": "hypit-ai/hypit",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get you",
+    "taglineUr": "لوکل اے آئی ماڈلز، ایجنٹس اور ورک فلو آٹومیشن کا اوپن سورس ٹول۔",
+    "description": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
+    "license": "NOASSERTION",
+    "language": "TypeScript",
+    "website": "https://hypit.ai",
+    "githubUrl": "https://github.com/hypit-ai/hypit",
+    "docsUrl": "https://github.com/hypit-ai/hypit#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/hypit-ai/hypit",
+    "bestFor": [
+      "AI & Automation",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source AI & Automation repository (hypit-ai/hypit)",
+      "Licensed under NOASSERTION (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/hypit-ai/hypit.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "hypit",
+      "hypit-ai/hypit",
+      "agentic-ai",
+      "ai",
+      "ai-agents",
+      "ai-video",
+      "compiler",
+      "dsl"
+    ]
+  },
+  {
+    "slug": "openai-agents-python",
+    "name": "openai-agents-python",
+    "repo": "openai/openai-agents-python",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "A lightweight, powerful framework for multi-agent workflows",
+    "taglineUr": "لوکل اے آئی ماڈلز، ایجنٹس اور ورک فلو آٹومیشن کا اوپن سورس ٹول۔",
+    "description": "A lightweight, powerful framework for multi-agent workflows",
+    "license": "MIT",
+    "language": "Python",
+    "website": "https://openai.github.io/openai-agents-python/",
+    "githubUrl": "https://github.com/openai/openai-agents-python",
+    "docsUrl": "https://github.com/openai/openai-agents-python#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/openai/openai-agents-python",
+    "bestFor": [
+      "AI & Automation",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source AI & Automation repository (openai/openai-agents-python)",
+      "Licensed under MIT (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/openai/openai-agents-python.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "openai-agents-python",
+      "openai/openai-agents-python",
+      "agents",
+      "ai",
+      "framework",
+      "harness",
+      "llm",
+      "openai"
+    ]
+  },
+  {
+    "slug": "fastgpt",
+    "name": "FastGPT",
+    "repo": "labring/FastGPT",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and",
+    "taglineUr": "لوکل اے آئی ماڈلز، ایجنٹس اور ورک فلو آٹومیشن کا اوپن سورس ٹول۔",
+    "description": "FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration, letting you easily develop and deploy complex question-answering systems without the need for extensive setup or configuration.",
+    "license": "NOASSERTION",
+    "language": "TypeScript",
+    "website": "https://fastgpt.cn",
+    "githubUrl": "https://github.com/labring/FastGPT",
+    "docsUrl": "https://github.com/labring/FastGPT#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/labring/FastGPT",
+    "bestFor": [
+      "AI & Automation",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source AI & Automation repository (labring/FastGPT)",
+      "Licensed under NOASSERTION (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/labring/FastGPT.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "fastgpt",
+      "labring/fastgpt",
+      "agent",
+      "claude",
+      "deepseek",
+      "llm",
+      "mcp",
+      "nextjs"
+    ]
+  },
+  {
+    "slug": "searxng",
+    "name": "searxng",
+    "repo": "searxng/searxng",
+    "category": "Databases & Search",
+    "hub": "tech",
+    "tagline": "SearXNG is a free internet metasearch engine which aggregates results from various search services and databases. Users are neither tracked nor profiled.",
+    "taglineUr": "تیز رفتار ڈیٹابیس اور سرچ سسٹمز کے لیے اوپن سورس بنیاد۔",
+    "description": "SearXNG is a free internet metasearch engine which aggregates results from various search services and databases. Users are neither tracked nor profiled.",
+    "license": "AGPL-3.0",
+    "language": "Python",
+    "website": "https://docs.searxng.org",
+    "githubUrl": "https://github.com/searxng/searxng",
+    "docsUrl": "https://github.com/searxng/searxng#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/searxng/searxng",
+    "bestFor": [
+      "Databases & Search",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Databases & Search repository (searxng/searxng)",
+      "Licensed under AGPL-3.0 (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/searxng/searxng.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "searxng",
+      "searxng/searxng",
+      "bing",
+      "brave",
+      "degoogle",
+      "duckduckgo",
+      "google",
+      "metasearch"
+    ]
+  },
+  {
+    "slug": "quivr",
+    "name": "quivr",
+    "repo": "The-Vibe-Company/quivr",
+    "category": "Databases & Search",
+    "hub": "tech",
+    "tagline": "An open-source engine that turns continuous content streams into search and monitoring. Durable ingestion, hybrid search, alerts, and plugins for formats, model",
+    "taglineUr": "تیز رفتار ڈیٹابیس اور سرچ سسٹمز کے لیے اوپن سورس بنیاد۔",
+    "description": "An open-source engine that turns continuous content streams into search and monitoring. Durable ingestion, hybrid search, alerts, and plugins for formats, models and business rules.",
+    "license": "MIT",
+    "language": "Go",
+    "website": "https://www.thevibecompany.co/en/portfolio/quivr",
+    "githubUrl": "https://github.com/The-Vibe-Company/quivr",
+    "docsUrl": "https://github.com/The-Vibe-Company/quivr#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/The-Vibe-Company/quivr",
+    "bestFor": [
+      "Databases & Search",
+      "Go Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Databases & Search repository (The-Vibe-Company/quivr)",
+      "Licensed under MIT (Go)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/The-Vibe-Company/quivr.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "quivr",
+      "the-vibe-company/quivr",
+      "ai",
+      "api",
+      "chatbot",
+      "chatgpt",
+      "database",
+      "docker"
+    ]
+  },
+  {
+    "slug": "qdrant",
+    "name": "qdrant",
+    "repo": "qdrant/qdrant",
+    "category": "Databases & Search",
+    "hub": "tech",
+    "tagline": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdran",
+    "taglineUr": "تیز رفتار ڈیٹابیس اور سرچ سسٹمز کے لیے اوپن سورس بنیاد۔",
+    "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "website": "https://qdrant.tech",
+    "githubUrl": "https://github.com/qdrant/qdrant",
+    "docsUrl": "https://github.com/qdrant/qdrant#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/qdrant/qdrant",
+    "bestFor": [
+      "Databases & Search",
+      "Rust Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Databases & Search repository (qdrant/qdrant)",
+      "Licensed under Apache-2.0 (Rust)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/qdrant/qdrant.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "qdrant",
+      "qdrant/qdrant",
+      "ai-search",
+      "ai-search-engine",
+      "embeddings-similarity",
+      "hnsw",
+      "hybrid-search",
+      "image-search"
+    ]
+  },
+  {
+    "slug": "xerj",
+    "name": "xerj",
+    "repo": "xerj-org/xerj",
+    "category": "Databases & Search",
+    "hub": "tech",
+    "tagline": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, ",
+    "taglineUr": "تیز رفتار ڈیٹابیس اور سرچ سسٹمز کے لیے اوپن سورس بنیاد۔",
+    "description": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+    "license": "Apache-2.0",
+    "language": "Rust",
+    "website": "https://xerj.org",
+    "githubUrl": "https://github.com/xerj-org/xerj",
+    "docsUrl": "https://github.com/xerj-org/xerj#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/xerj-org/xerj",
+    "bestFor": [
+      "Databases & Search",
+      "Rust Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Databases & Search repository (xerj-org/xerj)",
+      "Licensed under Apache-2.0 (Rust)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/xerj-org/xerj.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "xerj",
+      "xerj-org/xerj",
+      "agent-memory",
+      "ai-agents",
+      "bm25",
+      "claude-code",
+      "cli",
+      "code-search"
+    ]
+  },
+  {
+    "slug": "netdata",
+    "name": "netdata",
+    "repo": "netdata/netdata",
+    "category": "DevOps & Cloud",
+    "hub": "tech",
+    "tagline": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · S",
+    "taglineUr": "سرورز، کنٹینرز اور کلاؤڈ مانیٹرنگ کے لیے اوپن سورس ڈیوآپس سسٹم۔",
+    "description": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations",
+    "license": "GPL-3.0",
+    "language": "Go",
+    "website": "https://www.netdata.cloud",
+    "githubUrl": "https://github.com/netdata/netdata",
+    "docsUrl": "https://github.com/netdata/netdata#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/netdata/netdata",
+    "bestFor": [
+      "DevOps & Cloud",
+      "Go Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source DevOps & Cloud repository (netdata/netdata)",
+      "Licensed under GPL-3.0 (Go)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/netdata/netdata.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "netdata",
+      "netdata/netdata",
+      "ai",
+      "anomaly-detection",
+      "dashboard",
+      "data-visualization",
+      "database",
+      "devops"
+    ]
+  },
+  {
+    "slug": "traefik",
+    "name": "traefik",
+    "repo": "traefik/traefik",
+    "category": "DevOps & Cloud",
+    "hub": "tech",
+    "tagline": "The Cloud Native Application Proxy",
+    "taglineUr": "سرورز، کنٹینرز اور کلاؤڈ مانیٹرنگ کے لیے اوپن سورس ڈیوآپس سسٹم۔",
+    "description": "The Cloud Native Application Proxy",
+    "license": "MIT",
+    "language": "Go",
+    "website": "https://traefik.io",
+    "githubUrl": "https://github.com/traefik/traefik",
+    "docsUrl": "https://github.com/traefik/traefik#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/traefik/traefik",
+    "bestFor": [
+      "DevOps & Cloud",
+      "Go Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source DevOps & Cloud repository (traefik/traefik)",
+      "Licensed under MIT (Go)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/traefik/traefik.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "traefik",
+      "traefik/traefik",
+      "consul",
+      "docker",
+      "gateway",
+      "gatewayapi",
+      "go",
+      "golang"
+    ]
+  },
+  {
+    "slug": "gogs",
+    "name": "gogs",
+    "repo": "gogs/gogs",
+    "category": "DevOps & Cloud",
+    "hub": "tech",
+    "tagline": "The painless way to host your own Git service",
+    "taglineUr": "سرورز، کنٹینرز اور کلاؤڈ مانیٹرنگ کے لیے اوپن سورس ڈیوآپس سسٹم۔",
+    "description": "The painless way to host your own Git service",
+    "license": "MIT",
+    "language": "Go",
+    "website": "https://gogs.io",
+    "githubUrl": "https://github.com/gogs/gogs",
+    "docsUrl": "https://github.com/gogs/gogs#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/gogs/gogs",
+    "bestFor": [
+      "DevOps & Cloud",
+      "Go Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source DevOps & Cloud repository (gogs/gogs)",
+      "Licensed under MIT (Go)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/gogs/gogs.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "gogs",
+      "gogs/gogs",
+      "agent-orchestration",
+      "agentic-ai",
+      "agentic-workflow",
+      "docker",
+      "git",
+      "go"
+    ]
+  },
+  {
+    "slug": "container",
+    "name": "container",
+    "repo": "apple/container",
+    "category": "Linux & Virtualization",
+    "hub": "foss",
+    "tagline": "A tool for creating and running Linux containers using lightweight virtual machines on a Mac. It is written in Swift, and optimized for Apple silicon.",
+    "taglineUr": "لینکس، ورچوئل مشینز اور انفراسٹرکچر کنٹرول کے لیے اوپن سورس ٹول۔",
+    "description": "A tool for creating and running Linux containers using lightweight virtual machines on a Mac. It is written in Swift, and optimized for Apple silicon.",
+    "license": "Apache-2.0",
+    "language": "Swift",
+    "website": "https://apple.github.io/container/documentation/",
+    "githubUrl": "https://github.com/apple/container",
+    "docsUrl": "https://github.com/apple/container#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/apple/container",
+    "bestFor": [
+      "Linux & Virtualization",
+      "Swift Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Linux & Virtualization repository (apple/container)",
+      "Licensed under Apache-2.0 (Swift)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/apple/container.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "container",
+      "apple/container"
+    ]
+  },
+  {
+    "slug": "winboat",
+    "name": "winboat",
+    "repo": "winboat-org/winboat",
+    "category": "Linux & Virtualization",
+    "hub": "foss",
+    "tagline": "Run Windows apps on 🐧 Linux with ✨ seamless integration",
+    "taglineUr": "لینکس، ورچوئل مشینز اور انفراسٹرکچر کنٹرول کے لیے اوپن سورس ٹول۔",
+    "description": "Run Windows apps on 🐧 Linux with ✨ seamless integration",
+    "license": "MIT",
+    "language": "TypeScript",
+    "website": "https://www.winboat.app/",
+    "githubUrl": "https://github.com/winboat-org/winboat",
+    "docsUrl": "https://github.com/winboat-org/winboat#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/winboat-org/winboat",
+    "bestFor": [
+      "Linux & Virtualization",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Linux & Virtualization repository (winboat-org/winboat)",
+      "Licensed under MIT (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/winboat-org/winboat.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "winboat",
+      "winboat-org/winboat",
+      "docker",
+      "docker-compose",
+      "linux",
+      "rdp",
+      "virtualization",
+      "windows"
+    ]
+  },
+  {
+    "slug": "lima",
+    "name": "lima",
+    "repo": "lima-vm/lima",
+    "category": "Linux & Virtualization",
+    "hub": "foss",
+    "tagline": "Linux virtual machines, with a focus on running containers",
+    "taglineUr": "لینکس، ورچوئل مشینز اور انفراسٹرکچر کنٹرول کے لیے اوپن سورس ٹول۔",
+    "description": "Linux virtual machines, with a focus on running containers",
+    "license": "Apache-2.0",
+    "language": "Go",
+    "website": "https://lima-vm.io/",
+    "githubUrl": "https://github.com/lima-vm/lima",
+    "docsUrl": "https://github.com/lima-vm/lima#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/lima-vm/lima",
+    "bestFor": [
+      "Linux & Virtualization",
+      "Go Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Linux & Virtualization repository (lima-vm/lima)",
+      "Licensed under Apache-2.0 (Go)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/lima-vm/lima.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "lima",
+      "lima-vm/lima",
+      "containerd",
+      "lima-vm",
+      "macos",
+      "qemu",
+      "vm"
+    ]
+  },
+  {
+    "slug": "autogpt",
+    "name": "AutoGPT",
+    "repo": "Significant-Gravitas/AutoGPT",
+    "category": "Self-Hosted & Productivity",
+    "hub": "foss",
+    "tagline": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and mode",
+    "taglineUr": "اپنے سرور پر مکمل ڈیٹا کنٹرول کے ساتھ چلنے والی اوپن سورس ایپلیکیشن۔",
+    "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "license": "NOASSERTION",
+    "language": "Python",
+    "website": "https://agpt.co",
+    "githubUrl": "https://github.com/Significant-Gravitas/AutoGPT",
+    "docsUrl": "https://github.com/Significant-Gravitas/AutoGPT#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/Significant-Gravitas/AutoGPT",
+    "bestFor": [
+      "Self-Hosted & Productivity",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Self-Hosted & Productivity repository (Significant-Gravitas/AutoGPT)",
+      "Licensed under NOASSERTION (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/Significant-Gravitas/AutoGPT.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "autogpt",
+      "significant-gravitas/autogpt",
+      "agentic-ai",
+      "agentic-workflow",
+      "agents",
+      "ai",
+      "ai-agent-builder",
+      "ai-agents"
+    ]
+  },
+  {
+    "slug": "the-video-editors-render-script-for-blender",
+    "name": "the-video-editors-render-script-for-blender",
+    "repo": "mikeycal/the-video-editors-render-script-for-blender",
+    "category": "Creative, Media & 3D",
+    "hub": "foss",
+    "tagline": "A cross platform script that renders non-3D blender projects faster and gives access to additional FFmpeg features",
+    "taglineUr": "تھری ڈی، ویڈیو پروڈکشن، گیمنگ اور میڈیا تخلیق کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "A cross platform script that renders non-3D blender projects faster and gives access to additional FFmpeg features",
+    "license": "GPL-3.0",
+    "language": "Python",
+    "website": "https://github.com/mikeycal/the-video-editors-render-script-for-blender",
+    "githubUrl": "https://github.com/mikeycal/the-video-editors-render-script-for-blender",
+    "docsUrl": "https://github.com/mikeycal/the-video-editors-render-script-for-blender#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/mikeycal/the-video-editors-render-script-for-blender",
+    "bestFor": [
+      "Creative, Media & 3D",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Creative, Media & 3D repository (mikeycal/the-video-editors-render-script-for-blender)",
+      "Licensed under GPL-3.0 (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/mikeycal/the-video-editors-render-script-for-blender.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "the-video-editors-render-script-for-blender",
+      "mikeycal/the-video-editors-render-script-for-blender"
+    ]
+  },
+  {
+    "slug": "splatline",
+    "name": "Splatline",
+    "repo": "jaskirat1616/Splatline",
+    "category": "Creative, Media & 3D",
+    "hub": "foss",
+    "tagline": "Convert 2D videos and photos into interactive 3D scenes using Gaussian splatting backends (VGGT, LongSplat, DepthSplat, SHARP, TripoSplat), Rerun, and the Super",
+    "taglineUr": "تھری ڈی، ویڈیو پروڈکشن، گیمنگ اور میڈیا تخلیق کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "Convert 2D videos and photos into interactive 3D scenes using Gaussian splatting backends (VGGT, LongSplat, DepthSplat, SHARP, TripoSplat), Rerun, and the SuperSplat editor.",
+    "license": "MIT",
+    "language": "Python",
+    "website": "https://github.com/jaskirat1616/Splatline",
+    "githubUrl": "https://github.com/jaskirat1616/Splatline",
+    "docsUrl": "https://github.com/jaskirat1616/Splatline#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/jaskirat1616/Splatline",
+    "bestFor": [
+      "Creative, Media & 3D",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Creative, Media & 3D repository (jaskirat1616/Splatline)",
+      "Licensed under MIT (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/jaskirat1616/Splatline.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "splatline",
+      "jaskirat1616/splatline",
+      "3dgs",
+      "computer-vision",
+      "depth-estimation",
+      "electron",
+      "gaussian-splatting",
+      "rerun"
+    ]
+  },
+  {
+    "slug": "scene-strip-tools",
+    "name": "Scene_Strip_Tools",
+    "repo": "tin2tin/Scene_Strip_Tools",
+    "category": "Creative, Media & 3D",
+    "hub": "foss",
+    "tagline": "Scene Strip Tools - integrate the 3D View and the Sequencer in Blender. Blender Video Sequence Editor (VSE).",
+    "taglineUr": "تھری ڈی، ویڈیو پروڈکشن، گیمنگ اور میڈیا تخلیق کے لیے اوپن سورس سافٹ ویئر۔",
+    "description": "Scene Strip Tools - integrate the 3D View and the Sequencer in Blender. Blender Video Sequence Editor (VSE).",
+    "license": "Open Source",
+    "language": "Python",
+    "website": "https://github.com/tin2tin/Scene_Strip_Tools",
+    "githubUrl": "https://github.com/tin2tin/Scene_Strip_Tools",
+    "docsUrl": "https://github.com/tin2tin/Scene_Strip_Tools#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/tin2tin/Scene_Strip_Tools",
+    "bestFor": [
+      "Creative, Media & 3D",
+      "Python Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Creative, Media & 3D repository (tin2tin/Scene_Strip_Tools)",
+      "Licensed under Open Source (Python)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/tin2tin/Scene_Strip_Tools.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "scene_strip_tools",
+      "tin2tin/scene_strip_tools"
+    ]
+  },
+  {
+    "slug": "keeweb",
+    "name": "keeweb",
+    "repo": "keeweb/keeweb",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "Free cross-platform password manager compatible with KeePass",
+    "taglineUr": "سیکیورٹی آڈٹ، پاس ورڈز اور رازداری کی حفاظت کے لیے اوپن سورس ٹول۔",
+    "description": "Free cross-platform password manager compatible with KeePass",
+    "license": "NOASSERTION",
+    "language": "HTML",
+    "website": "https://keeweb.info",
+    "githubUrl": "https://github.com/keeweb/keeweb",
+    "docsUrl": "https://github.com/keeweb/keeweb#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/keeweb/keeweb",
+    "bestFor": [
+      "Security & Privacy",
+      "HTML Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Security & Privacy repository (keeweb/keeweb)",
+      "Licensed under NOASSERTION (HTML)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/keeweb/keeweb.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "keeweb",
+      "keeweb/keeweb",
+      "electron",
+      "javascript",
+      "keepass",
+      "password",
+      "password-manager"
+    ]
+  },
+  {
+    "slug": "passbolt-api",
+    "name": "passbolt_api",
+    "repo": "passbolt/passbolt_api",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
+    "taglineUr": "سیکیورٹی آڈٹ، پاس ورڈز اور رازداری کی حفاظت کے لیے اوپن سورس ٹول۔",
+    "description": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
+    "license": "AGPL-3.0",
+    "language": "PHP",
+    "website": "https://passbolt.com",
+    "githubUrl": "https://github.com/passbolt/passbolt_api",
+    "docsUrl": "https://github.com/passbolt/passbolt_api#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/passbolt/passbolt_api",
+    "bestFor": [
+      "Security & Privacy",
+      "PHP Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Security & Privacy repository (passbolt/passbolt_api)",
+      "Licensed under AGPL-3.0 (PHP)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/passbolt/passbolt_api.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "passbolt_api",
+      "passbolt/passbolt_api",
+      "cakephp",
+      "cakephp5",
+      "credentials",
+      "passbolt",
+      "password",
+      "password-manager"
+    ]
+  },
+  {
+    "slug": "authpass",
+    "name": "authpass",
+    "repo": "authpass/authpass",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "AuthPass - Password Manager based on Flutter for all platforms. Keepass 2.x (KDBX 3 and KDBX 4) compatible.",
+    "taglineUr": "سیکیورٹی آڈٹ، پاس ورڈز اور رازداری کی حفاظت کے لیے اوپن سورس ٹول۔",
+    "description": "AuthPass - Password Manager based on Flutter for all platforms. Keepass 2.x (KDBX 3 and KDBX 4) compatible.",
+    "license": "GPL-3.0",
+    "language": "Dart",
+    "website": "https://authpass.app/",
+    "githubUrl": "https://github.com/authpass/authpass",
+    "docsUrl": "https://github.com/authpass/authpass#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/authpass/authpass",
+    "bestFor": [
+      "Security & Privacy",
+      "Dart Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Security & Privacy repository (authpass/authpass)",
+      "Licensed under GPL-3.0 (Dart)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/authpass/authpass.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "authpass",
+      "authpass/authpass",
+      "android",
+      "contributions-welcome",
+      "dart",
+      "dartlang",
+      "debian",
+      "flutter"
+    ]
+  },
+  {
+    "slug": "rowel",
+    "name": "rowel",
+    "repo": "fwdai/rowel",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "An on-device encrypted vault for your sensitive data: a local-first secrets and password manager that AI agents can use without seeing your keys.",
+    "taglineUr": "سیکیورٹی آڈٹ، پاس ورڈز اور رازداری کی حفاظت کے لیے اوپن سورس ٹول۔",
+    "description": "An on-device encrypted vault for your sensitive data: a local-first secrets and password manager that AI agents can use without seeing your keys.",
+    "license": "GPL-3.0",
+    "language": "Rust",
+    "website": "https://rowel.app",
+    "githubUrl": "https://github.com/fwdai/rowel",
+    "docsUrl": "https://github.com/fwdai/rowel#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/fwdai/rowel",
+    "bestFor": [
+      "Security & Privacy",
+      "Rust Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Security & Privacy repository (fwdai/rowel)",
+      "Licensed under GPL-3.0 (Rust)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/fwdai/rowel.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "rowel",
+      "fwdai/rowel",
+      "ai-agents",
+      "claude-code",
+      "credentials",
+      "cryptography",
+      "dotenv",
+      "encryption"
+    ]
+  },
+  {
+    "slug": "cli",
+    "name": "cli",
+    "repo": "entireio/cli",
+    "category": "Developer Tools",
+    "hub": "foss",
+    "tagline": "📜 Entire CLI hooks into your Git workflow to capture AI agent sessions as you work. Sessions are indexed alongside commits, creating a searchable record of how ",
+    "taglineUr": "ڈویلپرز کی روزمرہ کوڈنگ اور ٹیسٹنگ آسان بنانے والا اوپن سورس ٹول۔",
+    "description": "📜 Entire CLI hooks into your Git workflow to capture AI agent sessions as you work. Sessions are indexed alongside commits, creating a searchable record of how code was written in your repo.",
+    "license": "MIT",
+    "language": "Go",
+    "website": "https://entire.io",
+    "githubUrl": "https://github.com/entireio/cli",
+    "docsUrl": "https://github.com/entireio/cli#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/entireio/cli",
+    "bestFor": [
+      "Developer Tools",
+      "Go Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Developer Tools repository (entireio/cli)",
+      "Licensed under MIT (Go)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/entireio/cli.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "cli",
+      "entireio/cli",
+      "agents",
+      "ai",
+      "claude",
+      "developer",
+      "developer-platform",
+      "gemini"
+    ]
+  },
+  {
+    "slug": "pane",
+    "name": "Pane",
+    "repo": "greenfield-inc/Pane",
+    "category": "Developer Tools",
+    "hub": "foss",
+    "tagline": "Terminal-first, open-source AI agent manager for any CLI agent (agent agnostic), any OS (mac, windows, linux). The Open-Source Agentic Development Environment f",
+    "taglineUr": "ڈویلپرز کی روزمرہ کوڈنگ اور ٹیسٹنگ آسان بنانے والا اوپن سورس ٹول۔",
+    "description": "Terminal-first, open-source AI agent manager for any CLI agent (agent agnostic), any OS (mac, windows, linux). The Open-Source Agentic Development Environment for running multiple coding agents in parallel. Run locally or self-host Remote Pane to manage agents from desktop or phone. Simplify multi-agent orchestration with the runpane CLI.",
+    "license": "NOASSERTION",
+    "language": "TypeScript",
+    "website": "https://runpane.com/",
+    "githubUrl": "https://github.com/greenfield-inc/Pane",
+    "docsUrl": "https://github.com/greenfield-inc/Pane#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/greenfield-inc/Pane",
+    "bestFor": [
+      "Developer Tools",
+      "TypeScript Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Developer Tools repository (greenfield-inc/Pane)",
+      "Licensed under NOASSERTION (TypeScript)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/greenfield-inc/Pane.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "pane",
+      "greenfield-inc/pane",
+      "agent-manager",
+      "agentic-ai",
+      "agents",
+      "ai",
+      "aider",
+      "claude-code"
+    ]
+  },
+  {
+    "slug": "memory-cpp",
+    "name": "memory.cpp",
+    "repo": "KirtiRamchandani/memory.cpp",
+    "category": "Developer Tools",
+    "hub": "foss",
+    "tagline": "Your repo remembers: local-first AI memory and context control plane for developers and coding agents.",
+    "taglineUr": "ڈویلپرز کی روزمرہ کوڈنگ اور ٹیسٹنگ آسان بنانے والا اوپن سورس ٹول۔",
+    "description": "Your repo remembers: local-first AI memory and context control plane for developers and coding agents.",
+    "license": "MIT",
+    "language": "Rust",
+    "website": "https://github.com/KirtiRamchandani/memory.cpp",
+    "githubUrl": "https://github.com/KirtiRamchandani/memory.cpp",
+    "docsUrl": "https://github.com/KirtiRamchandani/memory.cpp#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/KirtiRamchandani/memory.cpp",
+    "bestFor": [
+      "Developer Tools",
+      "Rust Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Developer Tools repository (KirtiRamchandani/memory.cpp)",
+      "Licensed under MIT (Rust)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/KirtiRamchandani/memory.cpp.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "memory.cpp",
+      "kirtiramchandani/memory.cpp",
+      "agent-memory",
+      "ai",
+      "ai-agents",
+      "ai-memory",
+      "ai-tools",
+      "cli"
+    ]
+  },
+  {
+    "slug": "pos-awesome",
+    "name": "POS Awesome",
+    "repo": "yrestom/POS-Awesome",
+    "category": "POS & E-Commerce",
+    "hub": "foss",
+    "tagline": "Modern Vue/Vuetify Point of Sale app tightly integrated with ERPNext.",
+    "taglineUr": "ای آر پی نیکسٹ کے ساتھ جڑا ہوا تیز رفتار اور جدید اوپن سورس پوائنٹ آف سیل (POS)۔",
+    "description": "POS Awesome upgrades ERPNext retail counters with barcode scanning, offline-resilient invoicing, batch/serial selection, loyalty points, and multi-payment methods.",
+    "license": "GPL-3.0",
+    "language": "JavaScript / Python",
+    "website": "https://github.com/yrestom/POS-Awesome",
+    "githubUrl": "https://github.com/yrestom/POS-Awesome",
+    "docsUrl": "https://github.com/yrestom/POS-Awesome/wiki",
+    "forumUrl": "https://discuss.frappe.io",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/yrestom/POS-Awesome",
+    "bestFor": [
+      "Supermarkets & Pharmacies",
+      "ERPNext Retail Stores",
+      "Barcode Counter Checkout"
+    ],
+    "keyFeatures": [
+      "Direct sync with ERPNext stock & accounting ledgers",
+      "Keyboard shortcuts, weighing scales & thermal printing",
+      "Customer credit, returns & split payments"
+    ],
+    "installSummary": "bench get-app https://github.com/yrestom/POS-Awesome && bench --site site.local install-app posawesome",
+    "alternatives": [
+      "opensourcepos",
+      "erpnext",
+      "medusa"
+    ],
+    "matchKeywords": [
+      "pos awesome",
+      "posawesome",
+      "erpnext pos",
+      "point of sale"
+    ]
+  },
+  {
+    "slug": "dify",
+    "name": "Dify",
+    "repo": "langgenius/dify",
+    "category": "AI & Automation",
+    "hub": "ai",
+    "tagline": "Open-source LLM app development platform with visual RAG pipelines and agent workflows.",
+    "taglineUr": "اے آئی ایجنٹس، آر اے جی اور کسٹم ایل ایل ایم ایپس بنانے کا بصری اوپن سورس پلیٹ فارم۔",
+    "description": "Dify combines prompt orchestration, document RAG indexing, tool-calling agents, model routing, and API publishing inside a self-hosted studio.",
+    "license": "Apache-2.0",
+    "language": "Python / TypeScript",
+    "website": "https://dify.ai",
+    "githubUrl": "https://github.com/langgenius/dify",
+    "docsUrl": "https://docs.dify.ai",
+    "forumUrl": "https://github.com/langgenius/dify/discussions",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/langgenius/dify",
+    "bestFor": [
+      "RAG Knowledge Bots",
+      "Visual Agent Pipelines",
+      "Model Observability"
+    ],
+    "keyFeatures": [
+      "Drag-and-drop workflow & agent builder",
+      "Built-in document chunking & vector retrieval",
+      "Supports OpenAI, DeepSeek, Gemini & Ollama"
+    ],
+    "installSummary": "cd dify/docker && docker compose up -d",
+    "alternatives": [
+      "n8n",
+      "open-webui",
+      "ollama"
+    ],
+    "matchKeywords": [
+      "dify",
+      "rag",
+      "llm workflow",
+      "ai agent"
+    ]
+  },
+  {
+    "slug": "gopass",
+    "name": "gopass",
+    "repo": "gopasspw/gopass",
+    "category": "Security & Privacy",
+    "hub": "tech",
+    "tagline": "The slightly more awesome standard unix password manager for teams",
+    "taglineUr": "سیکیورٹی آڈٹ، پاس ورڈز اور رازداری کی حفاظت کے لیے اوپن سورس ٹول۔",
+    "description": "The slightly more awesome standard unix password manager for teams",
+    "license": "MIT",
+    "language": "Go",
+    "website": "https://github.com/gopasspw/gopass",
+    "githubUrl": "https://github.com/gopasspw/gopass",
+    "docsUrl": "https://github.com/gopasspw/gopass#readme",
+    "forumUrl": "",
+    "screenshotUrl": "https://opengraph.githubassets.com/1/gopasspw/gopass",
+    "bestFor": [
+      "Security & Privacy",
+      "Go Stacks",
+      "Self-Hosted Teams"
+    ],
+    "keyFeatures": [
+      "Open-source Security & Privacy repository (gopasspw/gopass)",
+      "Licensed under MIT (Go)",
+      "Community-maintained on GitHub"
+    ],
+    "installSummary": "git clone https://github.com/gopasspw/gopass.git",
+    "alternatives": [],
+    "matchKeywords": [
+      "gopass",
+      "gopasspw/gopass",
+      "git",
+      "go",
+      "gpg",
+      "hacktoberfest",
+      "password-manager",
+      "security"
+    ]
+  }
+]

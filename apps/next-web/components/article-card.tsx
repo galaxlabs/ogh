@@ -139,6 +139,7 @@ export function ArticleCard({ article, index = 0, locale = "en-US", variant = "g
           <Link href={`/articles/${article.slug}`} className="w-full">
             <Button variant="ghost" className="w-full gap-2 group">
               Read More
+              <span className="sr-only">: {article.title}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
             </Button>
           </Link>

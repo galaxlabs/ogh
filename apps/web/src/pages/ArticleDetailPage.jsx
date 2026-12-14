@@ -18,6 +18,7 @@ import { getTranslation } from '@/data/i18n.js';
 import { fetchPublicPostBySlug, fetchPublicPosts, mergeArticles } from '@/lib/publicContentService.js';
 import { buildCategoryStats } from '@/lib/categoryUtils.js';
 import { explainArticle, translateArticle } from '@/lib/aiReaderService.js';
+import { filterArticlesForPublication, getCurrentPublicationConfig, getPublicationSiteUrl, mergePublicationArticles } from '@/lib/publicationContext.js';
 
 function renderStyledSegment(segment = '', keyPrefix = 'segment') {
   return String(segment || '')
@@ -272,6 +273,7 @@ function ArticleDetailPage() {
   const [aiAnswer, setAiAnswer] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
   const translations = getTranslation(currentLanguage);
+  const publication = getCurrentPublicationConfig();
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') || 'en';
@@ -282,9 +284,10 @@ function ArticleDetailPage() {
 
     Promise.all([fetchPublicPosts(), fetchPublicPostBySlug(slug)])
       .then(([remoteArticles, remoteArticle]) => {
-        const merged = mergeArticles(articles, remoteArticles);
+        const baseArticles = mergePublicationArticles(articles, remoteArticles, publication);
+        const merged = remoteArticle ? mergeArticles(baseArticles, [remoteArticle]) : baseArticles;
         if (remoteArticle) {
-          setAllArticles(mergeArticles(merged, [remoteArticle]));
+          setAllArticles(filterArticlesForPublication(merged, publication));
         } else {
           setAllArticles(merged);
         }
@@ -377,9 +380,13 @@ function ArticleDetailPage() {
     return <Navigate to="/articles" replace />;
   }
 
-  const relatedArticles = allArticles.filter(a => a.category === article.category && a.id !== article.id).slice(0, 3);
+  const relatedArticles = allArticles
+    .filter(a => a.publication === article.publication && a.id !== article.id)
+    .concat(allArticles.filter(a => a.category === article.category && a.id !== article.id))
+    .filter((item, index, list) => list.findIndex((candidate) => candidate.id === item.id) === index)
+    .slice(0, 3);
   const categoryStats = buildCategoryStats(categories, allArticles);
-  const articleUrl = `https://openguidehub.org/articles/${article.slug}`;
+  const articleUrl = `${getPublicationSiteUrl(publication)}/articles/${article.slug}`;
   const articleContent = stripRepeatedTitleFromContent(translatedContent || article.content, article.title);
   const seoKeywords = buildSeoKeywords(article);
   const articleSchema = {
@@ -396,8 +403,8 @@ function ArticleDetailPage() {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'OpenGuideHub',
-      url: 'https://openguidehub.org',
+      name: publication.brandName,
+      url: getPublicationSiteUrl(publication),
     },
     mainEntityOfPage: articleUrl,
     url: articleUrl,
@@ -409,7 +416,7 @@ function ArticleDetailPage() {
   return (
     <>
       <Helmet>
-        <title>{`${article.title} - OpenGuideHub`}</title>
+        <title>{`${article.title} - ${publication.brandName}`}</title>
         <meta name="description" content={article.excerpt} />
         <link rel="canonical" href={articleUrl} />
         <meta property="og:title" content={article.title} />
@@ -417,7 +424,7 @@ function ArticleDetailPage() {
         <meta property="og:type" content="article" />
         <meta property="og:url" content={articleUrl} />
         <meta property="og:image" content={article.image} />
-        <meta property="og:site_name" content="OpenGuideHub" />
+        <meta property="og:site_name" content={publication.brandName} />
         <meta property="article:section" content={article.category} />
         <meta property="article:published_time" content={article.publishDate} />
         <meta property="article:modified_time" content={article.publishDate} />
@@ -439,6 +446,7 @@ function ArticleDetailPage() {
           currentLanguage={currentLanguage}
           onLanguageChange={handleLanguageChange}
           translations={translations}
+          publication={publication}
         />
 
         <main className="flex-1 py-12">

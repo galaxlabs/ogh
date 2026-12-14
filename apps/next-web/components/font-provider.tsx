@@ -62,6 +62,18 @@ export function FontProvider({ children }: { children: ReactNode }) {
     } else {
       document.body.removeAttribute("data-ogh-font");
     }
+    // Decorative faces are not bundled eagerly (LCP cost); load the Google
+    // Fonts stylesheet only once the reader actually picks such a font.
+    if (font.googleCss) {
+      const linkId = "ogh-font-" + font.label.replace(/\W+/g, "-");
+      if (!document.getElementById(linkId)) {
+        const link = document.createElement("link");
+        link.id = linkId;
+        link.rel = "stylesheet";
+        link.href = font.googleCss;
+        document.head.appendChild(link);
+      }
+    }
   }, [font]);
 
   return (

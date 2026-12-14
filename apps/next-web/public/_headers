@@ -1,0 +1,6 @@
+# Workers Assets: content-hashed build files are safe to cache forever.
+# Without this the platform default (max-age=0, must-revalidate) forces every
+# repeat visit to revalidate the CSS/JS chunks. Build regenerates
+# .open-next/assets from public/ on every deploy.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
