@@ -37,6 +37,10 @@ const LANGUAGE_ISO: Record<string, string> = {
   es: "es",
   german: "de",
   de: "de",
+  indonesian: "id",
+  id: "id",
+  portuguese: "pt",
+  pt: "pt",
 };
 
 export function languageToIso(lang?: string | null): string {

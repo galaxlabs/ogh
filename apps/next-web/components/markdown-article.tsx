@@ -1,5 +1,15 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
+import { AlertTriangle, CheckCircle2, Info, Lightbulb, Sparkles } from "lucide-react";
+import { CodeBlock } from "@/components/code-block";
+import {
+  classifyCallout,
+  createHeadingSlugger,
+  normalizeStructuredContent,
+  parseMarkdownTable,
+  splitDenseParagraph,
+  type CalloutKind,
+} from "@/lib/article-format";
 
 function renderStyledSegment(segment = "", keyPrefix = "segment") {
   return String(segment || "")
@@ -16,7 +26,8 @@ function renderStyledSegment(segment = "", keyPrefix = "segment") {
         return (
           <code
             key={`${keyPrefix}-code-${index}`}
-            className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+            dir="ltr"
+            className="mx-0.5 inline-block rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
           >
             {part.slice(1, -1)}
           </code>
@@ -78,34 +89,6 @@ function renderInlineContent(text = ""): ReactNode[] {
   return nodes;
 }
 
-function normalizeStructuredContent(content = "") {
-  return String(content || "")
-    .replace(/\r\n/g, "\n")
-    .replace(/(^|\n)\s*##\s*(?=\n)/g, "$1")
-    .replace(/([.!?])\s+(TL;DR|What happened|What this AI update says|Steps to know|Risk to know|Project snapshot|Software snapshot|Research goal|Context to understand|How it works|Key points|Key findings|Why it matters|Why it matters for builders|Why it matters for safety|Why it matters for the community|Limits and caution|Continue exploring|Download section|Free tools and downloads|Sources and further reading|یہ ٹیوٹوریل کس بارے میں ہے|مرحلہ وار رہنمائی|اہم نکات|یہ کیوں اہم ہے|ڈاؤن لوڈ سیکشن|ماخذ اور مزید مطالعہ)\s*:?\s*/gi, "$1\n\n## $2\n")
-    .replace(/##\s*\n+\s*(TL;DR|What happened|What this AI update says|Steps to know|Risk to know|Project snapshot|Software snapshot|Research goal|Context to understand|How it works|Key points|Key findings|Why it matters|Why it matters for builders|Why it matters for safety|Why it matters for the community|Limits and caution|Continue exploring|Download section|Free tools and downloads|Sources and further reading|یہ ٹیوٹوریل کس بارے میں ہے|مرحلہ وار رہنمائی|اہم نکات|یہ کیوں اہم ہے|ڈاؤن لوڈ سیکشن|ماخذ اور مزید مطالعہ)\b/gi, "## $1")
-    .replace(/(^|\n)\s*(TL;DR)\s*:?\s*(?!\n)/gi, "$1## TL;DR\n")
-    .replace(/(^|\n)\s*(What happened|What this AI update says|Steps to know|Risk to know|Project snapshot|Software snapshot|Research goal|Context to understand|How it works|یہ ٹیوٹوریل کس بارے میں ہے|مرحلہ وار رہنمائی)\s*:?\s*(?!\n)/gi, "$1## $2\n")
-    .replace(/(^|\n)\s*(Key points|Key findings|اہم نکات)\s*[-:]?\s*/gi, "$1## $2\n- ")
-    .replace(/(^|\n)\s*(Why it matters|Why it matters for builders|Why it matters for safety|Why it matters for the community|Limits and caution|یہ کیوں اہم ہے)\s*:?\s*(?!\n)/gi, "$1## $2\n")
-    .replace(/(^|\n)\s*(Continue exploring|ڈاؤن لوڈ سیکشن|Download section)\s*:?\s*(?!\n)/gi, "$1## $2\n")
-    .replace(/(^|\n)\s*(Free tools and downloads)\s*[-:]?\s*/gi, "$1## Free tools and downloads\n- ")
-    .replace(/(^|\n)\s*(Sources and further reading|ماخذ اور مزید مطالعہ)\s*[-:]?\s*/gi, "$1## $2\n- ")
-    .replace(/\s+- \[/g, "\n- [")
-    .replace(/\s+- Source report:/g, "\n- Source report:")
-    .replace(/\n-\s*-\s+/g, "\n- ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
-
-function slugifyHeading(value = "") {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
-}
-
 export function stripRepeatedTitleFromContent(content = "", title = "") {
   const normalizedTitle = String(title || "").replace(/\s+/g, " ").trim().toLowerCase();
   if (!normalizedTitle) {
@@ -137,25 +120,66 @@ export function stripRepeatedTitleFromContent(content = "", title = "") {
   return cleanedLines.join("\n").replace(/^\s+/, "");
 }
 
-export function renderArticleBody(content = ""): ReactNode[] {
+const CALLOUT_STYLES: Record<
+  Exclude<CalloutKind, "quote">,
+  { wrapper: string; badge: string; Icon: typeof Info }
+> = {
+  "quick-answer": {
+    wrapper: "border-emerald-500/35 bg-emerald-500/5",
+    badge: "text-emerald-700 dark:text-emerald-300",
+    Icon: Sparkles,
+  },
+  tip: {
+    wrapper: "border-sky-500/35 bg-sky-500/5",
+    badge: "text-sky-700 dark:text-sky-300",
+    Icon: Lightbulb,
+  },
+  warning: {
+    wrapper: "border-amber-500/40 bg-amber-500/10",
+    badge: "text-amber-800 dark:text-amber-300",
+    Icon: AlertTriangle,
+  },
+  output: {
+    wrapper: "border-teal-500/35 bg-teal-500/5",
+    badge: "text-teal-700 dark:text-teal-300",
+    Icon: CheckCircle2,
+  },
+  note: {
+    wrapper: "border-slate-400/40 bg-muted/40",
+    badge: "text-foreground",
+    Icon: Info,
+  },
+};
+
+export function renderArticleBody(
+  content = "",
+  labels: { copy?: string; copied?: string } = {}
+): ReactNode[] {
   const lines = normalizeStructuredContent(content).split("\n");
   const elements: ReactNode[] = [];
+  const nextHeadingId = createHeadingSlugger();
+  let headingCounter = 0;
+
   let paragraphLines: string[] = [];
   let listType: "ul" | "ol" | null = null;
   let listItems: string[] = [];
   let quoteLines: string[] = [];
+  let tableLines: string[] = [];
   let codeLines: string[] = [];
   let codeLanguage = "";
+  let inCodeBlock = false;
 
   const flushParagraph = () => {
     if (!paragraphLines.length) return;
     const text = paragraphLines.join(" ").trim();
     if (text) {
-      elements.push(
-        <p key={`p-${elements.length}`} className="mb-4 leading-8 text-foreground/90">
-          {renderInlineContent(text)}
-        </p>
-      );
+      for (const chunk of splitDenseParagraph(text)) {
+        elements.push(
+          <p key={`p-${elements.length}`} className="mb-4 leading-8 text-foreground/90">
+            {renderInlineContent(chunk)}
+          </p>
+        );
+      }
     }
     paragraphLines = [];
   };
@@ -165,8 +189,8 @@ export function renderArticleBody(content = ""): ReactNode[] {
     const Tag = listType === "ol" ? "ol" : "ul";
     const className =
       listType === "ol"
-        ? "mb-5 ms-6 list-decimal space-y-2"
-        : "mb-5 ms-6 list-disc space-y-2";
+        ? "mb-5 ms-6 list-decimal space-y-2 leading-7"
+        : "mb-5 ms-6 list-disc space-y-2 leading-7";
 
     elements.push(
       <Tag key={`list-${elements.length}`} className={className}>
@@ -184,48 +208,120 @@ export function renderArticleBody(content = ""): ReactNode[] {
     if (!quoteLines.length) return;
     const text = quoteLines.join(" ").trim();
     if (text) {
-      elements.push(
-        <blockquote
-          key={`quote-${elements.length}`}
-          className="mb-5 border-s-4 border-primary/30 bg-muted/30 ps-4 py-2 text-muted-foreground"
-        >
-          {renderInlineContent(text)}
-        </blockquote>
-      );
+      const callout = classifyCallout(text);
+      if (callout.kind === "quote") {
+        elements.push(
+          <blockquote
+            key={`quote-${elements.length}`}
+            className="my-5 rounded-e-xl border-s-4 border-primary/40 bg-muted/35 px-4 py-3 text-muted-foreground leading-7"
+          >
+            {renderInlineContent(text)}
+          </blockquote>
+        );
+      } else {
+        const style = CALLOUT_STYLES[callout.kind];
+        const Icon = style.Icon;
+        elements.push(
+          <div
+            key={`callout-${elements.length}`}
+            className={`my-5 rounded-xl border p-4 shadow-xs ${style.wrapper}`}
+          >
+            {callout.label && (
+              <div className={`mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide ${style.badge}`}>
+                <Icon className="h-4 w-4 shrink-0" />
+                <span>{callout.label}</span>
+              </div>
+            )}
+            <div className="text-sm leading-7 text-foreground/90">
+              {renderInlineContent(callout.body)}
+            </div>
+          </div>
+        );
+      }
     }
     quoteLines = [];
   };
 
-  const flushCode = () => {
-    if (!codeLines.length && !codeLanguage) return;
-    const code = codeLines.join("\n");
+  const flushTable = () => {
+    if (!tableLines.length) return;
+    const parsed = parseMarkdownTable(tableLines);
+    if (!parsed) {
+      paragraphLines.push(...tableLines);
+      tableLines = [];
+      flushParagraph();
+      return;
+    }
+
     elements.push(
       <div
-        key={`code-${elements.length}`}
-        className="mb-5 overflow-hidden rounded-xl border border-black/10 bg-[#0f172a] dark:border-white/10"
+        key={`table-${elements.length}`}
+        className="my-6 overflow-x-auto rounded-xl border border-border/80 bg-card shadow-xs"
       >
-        {codeLanguage && (
-          <div className="border-b border-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-            {codeLanguage}
-          </div>
-        )}
-        <pre className="overflow-x-auto p-4 text-sm leading-7 text-slate-100">
-          <code className="font-mono">{code}</code>
-        </pre>
+        <table className="w-full border-collapse text-sm">
+          <thead className="bg-muted/60">
+            <tr>
+              {parsed.headers.map((header, idx) => (
+                <th
+                  key={`th-${idx}`}
+                  className="border-b border-border px-4 py-2.5 text-start font-semibold text-foreground"
+                >
+                  {renderInlineContent(header)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {parsed.rows.map((row, rowIdx) => (
+              <tr
+                key={`tr-${rowIdx}`}
+                className={rowIdx % 2 === 1 ? "bg-muted/25" : "bg-background"}
+              >
+                {row.map((cell, cellIdx) => (
+                  <td
+                    key={`td-${rowIdx}-${cellIdx}`}
+                    className="border-b border-border/60 px-4 py-2.5 align-top leading-6 text-foreground/90"
+                  >
+                    {renderInlineContent(cell)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+    );
+    tableLines = [];
+  };
+
+  const flushCode = () => {
+    if (!codeLines.length && !codeLanguage) {
+      inCodeBlock = false;
+      return;
+    }
+    const code = codeLines.join("\n").replace(/\n+$/, "");
+    elements.push(
+      <CodeBlock
+        key={`code-${elements.length}`}
+        code={code}
+        language={codeLanguage}
+        copyLabel={labels.copy}
+        copiedLabel={labels.copied}
+      />
     );
     codeLines = [];
     codeLanguage = "";
+    inCodeBlock = false;
   };
 
   lines.forEach((rawLine) => {
     const line = rawLine.trim();
 
-    if (!line) {
-      flushParagraph();
-      flushList();
-      flushQuote();
-      flushCode();
+    if (inCodeBlock) {
+      if (line.startsWith("```")) {
+        flushCode();
+      } else {
+        codeLines.push(rawLine.replace(/\r$/, ""));
+      }
       return;
     }
 
@@ -233,38 +329,75 @@ export function renderArticleBody(content = ""): ReactNode[] {
       flushParagraph();
       flushList();
       flushQuote();
-      if (codeLines.length || codeLanguage) {
-        flushCode();
-      } else {
-        codeLanguage = line.slice(3).trim();
-      }
+      flushTable();
+      inCodeBlock = true;
+      codeLanguage = line.slice(3).trim();
+      codeLines = [];
+      return;
+    }
+
+    if (!line) {
+      flushParagraph();
+      flushList();
+      flushQuote();
+      flushTable();
       return;
     }
 
     if (/^>\s?/.test(line)) {
       flushParagraph();
       flushList();
-      flushQuote();
+      flushTable();
       quoteLines.push(line.replace(/^>\s?/, "").trim());
       return;
     }
+    if (quoteLines.length) flushQuote();
+
+    if (line.startsWith("|") && line.includes("|")) {
+      flushParagraph();
+      flushList();
+      tableLines.push(line);
+      return;
+    }
+    if (tableLines.length) flushTable();
 
     const headingMatch = line.match(/^(#{2,4})\s+(.*)$/);
     if (headingMatch) {
       flushParagraph();
       flushList();
-      flushQuote();
-      flushCode();
       const level = headingMatch[1].length;
       const text = headingMatch[2].trim();
+      const stepMatch = level === 3 ? text.match(/^(\d+)\.\s+(.+)$/) : null;
+
+      let headingId: string | undefined;
+      if (level === 2 || level === 3) {
+        headingCounter += 1;
+        headingId = nextHeadingId(text, headingCounter);
+      }
+
+      if (stepMatch) {
+        elements.push(
+          <h3
+            key={`h-${elements.length}`}
+            id={headingId}
+            className="mt-8 mb-3 flex items-center gap-3 text-xl font-bold tracking-tight"
+          >
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+              {stepMatch[1]}
+            </span>
+            <span>{renderInlineContent(stepMatch[2])}</span>
+          </h3>
+        );
+        return;
+      }
+
       const headingClass =
         level === 2
-          ? "mt-10 mb-4 inline-flex rounded-full bg-primary/10 px-4 py-1.5 text-lg font-semibold text-primary"
+          ? "mt-10 mb-4 border-b border-border/70 pb-2 text-2xl font-bold tracking-tight text-foreground"
           : level === 3
-            ? "mt-8 mb-3 text-2xl font-semibold"
-            : "mt-6 mb-2 text-xl font-semibold";
+            ? "mt-7 mb-3 text-xl font-semibold text-foreground"
+            : "mt-5 mb-2 text-lg font-semibold text-foreground";
       const HeadingTag = level === 2 ? "h2" : level === 3 ? "h3" : "h4";
-      const headingId = slugifyHeading(text) || `section-${elements.length}`;
       elements.push(
         <HeadingTag key={`h-${elements.length}`} id={headingId} className={headingClass}>
           {renderInlineContent(text)}
@@ -275,7 +408,6 @@ export function renderArticleBody(content = ""): ReactNode[] {
 
     if (/^[-*]\s+/.test(line)) {
       flushParagraph();
-      flushQuote();
       if (listType && listType !== "ul") {
         flushList();
       }
@@ -286,7 +418,6 @@ export function renderArticleBody(content = ""): ReactNode[] {
 
     if (/^\d+\.\s+/.test(line)) {
       flushParagraph();
-      flushQuote();
       if (listType && listType !== "ol") {
         flushList();
       }
@@ -299,18 +430,16 @@ export function renderArticleBody(content = ""): ReactNode[] {
       flushList();
     }
 
-    if (codeLanguage || codeLines.length) {
-      codeLines.push(line);
-      return;
-    }
-
     paragraphLines.push(line);
   });
 
   flushParagraph();
   flushList();
   flushQuote();
-  flushCode();
+  flushTable();
+  if (inCodeBlock) {
+    flushCode();
+  }
 
   return elements;
 }
@@ -326,13 +455,32 @@ export function articleLanguageMeta(language?: string) {
   if (value === "ar" || value === "arabic" || value === "ar-sa" || value === "ar-eg") {
     return { isUrdu: false, isArabic: true, direction: "rtl" as const, className: "ogh-arabic", lang: "ar" };
   }
+  if (value === "fa" || value === "persian") {
+    return { isUrdu: false, isArabic: false, direction: "rtl" as const, className: "ogh-arabic", lang: "fa" };
+  }
+  if (value === "hi" || value === "hindi" || value === "hi-in") {
+    return { isUrdu: false, isArabic: false, direction: "ltr" as const, className: "", lang: "hi" };
+  }
+  if (value === "es" || value === "spanish" || value === "es-es" || value === "es-mx") {
+    return { isUrdu: false, isArabic: false, direction: "ltr" as const, className: "", lang: "es" };
+  }
   if (value === "en" || value === "english") {
     return { isUrdu: false, isArabic: false, direction: "ltr" as const, className: "", lang: "en" };
   }
   return { isUrdu: false, isArabic: false, direction: "ltr" as const, className: "", lang: value };
 }
 
-export function MarkdownArticle({ content, title, language }: { content: string; title?: string; language?: string }) {
+export function MarkdownArticle({
+  content,
+  title,
+  language,
+  copyLabels,
+}: {
+  content: string;
+  title?: string;
+  language?: string;
+  copyLabels?: { copy?: string; copied?: string };
+}) {
   const cleaned = title ? stripRepeatedTitleFromContent(content, title) : content;
   const meta = articleLanguageMeta(language);
   const scriptClass = meta.className;
@@ -342,7 +490,7 @@ export function MarkdownArticle({ content, title, language }: { content: string;
       dir={meta.direction}
       lang={meta.lang || undefined}
     >
-      {renderArticleBody(cleaned)}
+      {renderArticleBody(cleaned, copyLabels)}
     </div>
   );
 }

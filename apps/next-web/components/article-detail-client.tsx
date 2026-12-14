@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArticleImage } from "@/components/article-image";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Clock, Calendar, ShieldCheck } from "lucide-react";
+import { Clock, Calendar, ShieldCheck, Globe, ListTree, ArrowRight } from "lucide-react";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { AuthorBox } from "@/components/author-box";
 import { RelatedPosts } from "@/components/related-posts";
@@ -15,9 +15,11 @@ import { MarkdownArticle, articleLanguageMeta, stripRepeatedTitleFromContent } f
 import { useLanguage } from "@/components/language-provider";
 import { usePublication } from "@/components/publication-provider";
 import { useReadability, ReadabilityToggle, readabilityClasses } from "@/components/readability-toggle";
+import { extractTableOfContents, nativeLanguageLabel } from "@/lib/article-format";
 import { formatFullDate } from "@/lib/date";
 import { findRelatedSoftwareForArticle } from "@/lib/directory";
 import { publicationVisualTheme } from "@/lib/publications";
+import { languageToIso } from "@/lib/seo";
 import type { Article, CategoryStats } from "@/lib/data";
 
 export function ArticleDetailClient({
@@ -48,7 +50,14 @@ export function ArticleDetailClient({
     return () => clearTimeout(timer);
   }, [article.slug]);
 
-  const locale = currentLanguage === "ur" ? "ur-PK" : currentLanguage === "ar" ? "ar-SA" : "en-US";
+  const localeMap: Record<string, string> = {
+    en: "en-US",
+    ur: "ur-PK",
+    ar: "ar-SA",
+    hi: "hi-IN",
+    es: "es-ES",
+  };
+  const locale = localeMap[currentLanguage] || "en-US";
   const sameTopic = article.topic
     ? allArticles.filter((a) => a.topic === article.topic && a.id !== article.id)
     : [];
@@ -61,6 +70,14 @@ export function ArticleDetailClient({
 
   const titleScript = articleLanguageMeta(article.language);
   const articleContent = stripRepeatedTitleFromContent(article.content, article.title);
+  const toc = extractTableOfContents(articleContent);
+  const articleLangIso = languageToIso(article.language);
+  const matchingTranslation =
+    currentLanguage !== articleLangIso
+      ? (article.translations || []).find(
+          (t) => languageToIso(t.language) === currentLanguage && t.slug
+        )
+      : undefined;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -85,14 +102,20 @@ export function ArticleDetailClient({
                   </Link>
                 )}
                 <Badge>{article.category}</Badge>
-                {article.language && <Badge variant="outline">{article.language}</Badge>}
+                {article.language && (
+                  <Badge variant="outline" className="gap-1">
+                    <Globe className="h-3 w-3" />
+                    {nativeLanguageLabel(article.language)}
+                  </Badge>
+                )}
                 {(article.translations || []).map((translation) => (
                   <Link
                     key={translation.slug}
                     href={`/articles/${translation.slug}`}
-                    className="inline-flex items-center rounded-full border border-black/10 px-3 py-1 text-sm font-medium transition hover:border-primary hover:bg-primary/5 dark:border-white/10"
+                    className="inline-flex items-center gap-1 rounded-full border border-black/10 px-3 py-1 text-sm font-medium transition hover:border-primary hover:bg-primary/5 dark:border-white/10"
                   >
-                    {translation.language || translation.title}
+                    <Globe className="h-3 w-3 text-muted-foreground" />
+                    {nativeLanguageLabel(translation.language) || translation.title}
                   </Link>
                 ))}
               </div>
@@ -149,12 +172,63 @@ export function ArticleDetailClient({
                 href="/editorial-policy"
                 className="shrink-0 text-xs font-medium text-primary underline-offset-4 hover:underline"
               >
-                Editorial Policy
+                {translations?.article?.editorialPolicy || "Editorial Policy"}
               </Link>
             </div>
 
+            {matchingTranslation && (
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3">
+                <div className="flex items-center gap-2 text-sm font-medium">
+                  <Globe className="h-4 w-4 text-primary" />
+                  <span>
+                    {translations?.article?.readInYourLanguage || "Read this guide in"}{" "}
+                    <strong>{nativeLanguageLabel(currentLanguage)}</strong>
+                  </span>
+                </div>
+                <Link
+                  href={`/articles/${matchingTranslation.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90"
+                >
+                  <span>{nativeLanguageLabel(matchingTranslation.language)}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
+
+            {toc.length >= 2 && (
+              <nav
+                aria-label={translations?.article?.tableOfContents || "Table of Contents"}
+                dir={titleScript.direction}
+                className={`mb-8 rounded-xl border bg-muted/25 p-4${titleScript.className ? ` ${titleScript.className}` : ""}`}
+              >
+                <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <ListTree className="h-4 w-4 text-primary" />
+                  <span>{translations?.article?.tableOfContents || "Table of Contents"}</span>
+                </div>
+                <ol className="grid gap-1.5 text-sm sm:grid-cols-2">
+                  {toc.map((item) => (
+                    <li key={item.id} className={item.level === 3 ? "ps-4 text-muted-foreground" : "font-medium"}>
+                      <a
+                        href={`#${item.id}`}
+                        className="inline-block py-0.5 transition hover:text-primary hover:underline"
+                      >
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+
             <div className={`prose-article mb-12 ${readabilityClasses(readability)}`}>
-              <MarkdownArticle content={articleContent} language={article.language} />
+              <MarkdownArticle
+                content={articleContent}
+                language={article.language}
+                copyLabels={{
+                  copy: translations?.article?.copy,
+                  copied: translations?.article?.copied,
+                }}
+              />
             </div>
 
             {article.tags && article.tags.length > 0 && (
@@ -180,12 +254,14 @@ export function ArticleDetailClient({
             {linkedSoftware.length > 0 && (
               <div className="mb-10 rounded-2xl border bg-muted/30 p-6">
                 <div className="mb-4 flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-bold">Related Software &amp; Hub</h2>
+                  <h2 className="text-lg font-bold">
+                    {translations?.article?.relatedSoftware || "Related Software & Hub"}
+                  </h2>
                   <Link
                     href="/directory"
                     className="text-xs font-medium text-primary underline-offset-4 hover:underline"
                   >
-                    Browse full directory →
+                    {translations?.article?.browseDirectory || "Browse full directory →"}
                   </Link>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

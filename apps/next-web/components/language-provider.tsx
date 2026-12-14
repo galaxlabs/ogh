@@ -3,8 +3,13 @@
 import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { translations } from "@/lib/data";
+import {
+  SUPPORTED_UI_LANGUAGES,
+  detectPreferredLanguage,
+  type SupportedUiLanguage,
+} from "@/lib/article-format";
 
-export type Language = "en" | "ur" | "ar";
+export type Language = SupportedUiLanguage;
 
 type TranslationKey = typeof translations;
 
@@ -35,11 +40,12 @@ function subscribe(listener: () => void) {
 }
 
 function getSnapshot(): Language {
-  const saved = typeof window === "undefined" ? null : localStorage.getItem(LANGUAGE_KEY);
-  if (saved === "en" || saved === "ur" || saved === "ar") {
-    return saved;
+  if (typeof window === "undefined") return "en";
+  const saved = localStorage.getItem(LANGUAGE_KEY);
+  if (saved && (SUPPORTED_UI_LANGUAGES as readonly string[]).includes(saved)) {
+    return saved as Language;
   }
-  return "en";
+  return detectPreferredLanguage(typeof navigator !== "undefined" ? navigator.language : null);
 }
 
 function getServerSnapshot(): Language {
