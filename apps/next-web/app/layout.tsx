@@ -35,11 +35,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const brandIcons = {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
     ],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-icon.png?v=2",
   };
 
   if (paused) {
