@@ -712,6 +712,14 @@ export function ContentStudio() {
             >
               <Sparkles className="size-4 text-amber-300" /> Agent
             </Link>
+            <a
+              href="https://hub.openguidehub.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-sm text-emerald-300 transition hover:bg-white/10 hover:text-white sm:flex"
+            >
+              <ExternalLink className="size-3.5" /> Hub
+            </a>
             <Button variant="ghost" size="icon" onClick={refreshWorkspace} disabled={busy} className="text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Refresh">
               <RefreshCw className={busy ? "animate-spin" : ""} />
             </Button>
