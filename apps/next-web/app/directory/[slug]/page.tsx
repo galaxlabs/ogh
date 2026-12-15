@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ExternalLink, BookOpen, GitBranch, MessageSquare, Terminal, CheckCircle2 } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Breadcrumb } from "@/components/breadcrumb";
+import { SocialShareBar } from "@/components/social-share-bar";
 import { Badge } from "@/components/ui/badge";
 import { ArticleCard } from "@/components/article-card";
 import { publishedArticleToArticle } from "@/lib/cms";
@@ -43,10 +44,20 @@ export async function generateMetadata({ params }: DirectoryDetailProps): Promis
     description: entry.description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
+      type: "website",
       url: canonicalUrl,
+      siteName: "OpenGuideHub Directory",
+      locale: "en_US",
       title: `${entry.name} (${entry.category}) — OpenGuideHub Directory`,
-      description: entry.tagline,
-      images: [entry.screenshotUrl],
+      description: entry.description,
+      images: [
+        {
+          url: entry.screenshotUrl,
+          width: 1200,
+          height: 630,
+          alt: `${entry.name} preview`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -151,6 +162,14 @@ export default async function DirectoryDetailPage({ params }: DirectoryDetailPro
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
+
+            <SocialShareBar
+              title={`${entry.name} — ${entry.category} (Open Source)`}
+              excerpt={`${entry.tagline}\n${entry.taglineUr}`}
+              content={`${entry.description}\n${entry.keyFeatures.join("\n")}\nInstall: ${entry.installSummary}`}
+              path={`/directory/${entry.slug}`}
+              hashtags={["OpenSource", "FOSS", entry.category.replace(/[^A-Za-z0-9]/g, ""), "OpenGuideHub"]}
+            />
           </div>
 
           <div className="lg:col-span-2">

@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  absoluteOgImageUrl,
   buildArticleJsonLd,
+  buildFacebookShareText,
   buildHreflangAlternates,
   buildRobotsRules,
   canonicalArticleUrl,
   languageToIso,
+  openGraphLocale,
   publicationOrigin,
 } from "./seo.ts";
 
@@ -128,4 +131,33 @@ test("buildRobotsRules blocks paused hubs and points active hubs to per-subdomai
       sitemap: "https://ai.openguidehub.org/sitemap.xml",
     }
   );
+});
+
+test("openGraphLocale, absoluteOgImageUrl, and buildFacebookShareText prepare complete Facebook shares", () => {
+  assert.equal(openGraphLocale("Urdu"), "ur_PK");
+  assert.equal(openGraphLocale("ar"), "ar_AR");
+  assert.equal(openGraphLocale("hi"), "hi_IN");
+  assert.equal(openGraphLocale("es"), "es_ES");
+
+  assert.equal(
+    absoluteOgImageUrl("/images/guide.png", "https://tech.openguidehub.org"),
+    "https://tech.openguidehub.org/images/guide.png"
+  );
+  assert.equal(
+    absoluteOgImageUrl("", "https://tech.openguidehub.org"),
+    "https://pf.digigalaxy.cloud/files/og-image.png"
+  );
+
+  const post = buildFacebookShareText({
+    title: "Fix Docker OOM Kills",
+    excerpt: "Solve container memory crashes step by step.",
+    content: "## Quick Check\nInspect docker stats.\n\n- Raise mem_limit in compose",
+    url: "https://foss.openguidehub.org/articles/docker-oom",
+    hashtags: ["OpenSource", "Docker", "DevOps"],
+  });
+  assert.match(post, /^Fix Docker OOM Kills/);
+  assert.match(post, /Solve container memory crashes/);
+  assert.match(post, /• Quick Check/);
+  assert.match(post, /#OpenSource #Docker #DevOps/);
+  assert.ok(post.endsWith("https://foss.openguidehub.org/articles/docker-oom"));
 });

@@ -11,6 +11,7 @@ import { AuthorBox } from "@/components/author-box";
 import { RelatedPosts } from "@/components/related-posts";
 import { Sidebar } from "@/components/sidebar";
 import { AiReader } from "@/components/ai-reader";
+import { SocialShareBar } from "@/components/social-share-bar";
 import { MarkdownArticle, articleLanguageMeta, stripRepeatedTitleFromContent } from "@/components/markdown-article";
 import { useLanguage } from "@/components/language-provider";
 import { usePublication } from "@/components/publication-provider";
@@ -220,7 +221,7 @@ export function ArticleDetailClient({
               </nav>
             )}
 
-            <div className={`prose-article mb-12 ${readabilityClasses(readability)}`}>
+            <div className={`prose-article mb-8 ${readabilityClasses(readability)}`}>
               <MarkdownArticle
                 content={articleContent}
                 language={article.language}
@@ -230,6 +231,18 @@ export function ArticleDetailClient({
                 }}
               />
             </div>
+
+            <SocialShareBar
+              title={article.title}
+              excerpt={article.excerpt}
+              content={articleContent}
+              path={`/articles/${article.slug}`}
+              hashtags={[
+                article.topic || article.category || "Guide",
+                "OpenGuideHub",
+                ...(article.tags || []).slice(0, 2),
+              ]}
+            />
 
             {article.tags && article.tags.length > 0 && (
               <div className="mb-8 flex flex-wrap gap-2">

@@ -19,9 +19,11 @@ import {
 } from "@/lib/publications";
 import { extractFaq } from "@/lib/cms/article-template";
 import {
+  absoluteOgImageUrl,
   buildArticleJsonLd,
   buildHreflangAlternates,
   canonicalArticleUrl,
+  openGraphLocale,
   publicationOrigin,
 } from "@/lib/seo";
 
@@ -87,10 +89,12 @@ export async function generateMetadata({
   const seoKeywords = buildSeoKeywords(article);
   const siteName = owningPub?.name || publication?.name || "OpenGuideHub";
   const shouldNoIndex = cmsArticle.noindex === 1 || isPublicationPaused(publication);
+  const ogImageUrl = absoluteOgImageUrl(article.image, origin);
+  const ogDescription = String(cmsArticle.meta_description || article.excerpt || "").trim().slice(0, 300);
 
   return {
     title: cmsArticle.seo_title || article.title,
-    description: cmsArticle.meta_description || article.excerpt,
+    description: ogDescription,
     ...(shouldNoIndex ? { robots: { index: false, follow: true } } : {}),
     keywords: seoKeywords,
     alternates: {
@@ -101,8 +105,16 @@ export async function generateMetadata({
       type: "article",
       url: canonicalUrl,
       title: cmsArticle.seo_title || article.title,
-      description: cmsArticle.meta_description || article.excerpt,
-      images: [article.image],
+      description: ogDescription,
+      locale: openGraphLocale(article.language),
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
       siteName,
       publishedTime: article.publishDate,
       modifiedTime: cmsArticle.updated_at || article.publishDate,
@@ -113,9 +125,12 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: cmsArticle.seo_title || article.title,
-      description: cmsArticle.meta_description || article.excerpt,
-      images: [article.image],
+      description: ogDescription,
+      images: [ogImageUrl],
     },
+    ...(process.env.NEXT_PUBLIC_FB_APP_ID
+      ? { other: { "fb:app_id": process.env.NEXT_PUBLIC_FB_APP_ID } }
+      : {}),
     authors: [{ name: article.author?.name || siteName }],
   };
 }

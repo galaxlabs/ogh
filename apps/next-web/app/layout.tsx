@@ -33,11 +33,21 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = publication?.tagline || SITE.description;
   const ogImage = dynamicConfig?.hero_image || "https://pf.digigalaxy.cloud/files/og-image.png";
 
+  const brandIcons = {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  };
+
   if (paused) {
     return {
       metadataBase: new URL(origin),
       title: siteName,
       description,
+      icons: brandIcons,
       robots: { index: false, follow: false },
     };
   }
@@ -49,6 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s - ${siteName}`,
     },
     description,
+    icons: brandIcons,
     keywords: [
       siteName,
       "OpenGuideHub",
@@ -78,6 +89,9 @@ export async function generateMetadata(): Promise<Metadata> {
         },
       ],
     },
+    ...(process.env.NEXT_PUBLIC_FB_APP_ID
+      ? { other: { "fb:app_id": process.env.NEXT_PUBLIC_FB_APP_ID } }
+      : {}),
     twitter: {
       card: "summary_large_image",
       title: siteName,

@@ -221,3 +221,83 @@ export function buildRobotsRules(opts: {
     sitemap: `${origin}/sitemap.xml`,
   };
 }
+
+const OG_LOCALE_MAP: Record<string, string> = {
+  en: "en_US",
+  ur: "ur_PK",
+  ar: "ar_AR",
+  hi: "hi_IN",
+  es: "es_ES",
+  fr: "fr_FR",
+  de: "de_DE",
+  tr: "tr_TR",
+  id: "id_ID",
+  fa: "fa_IR",
+  pt: "pt_BR",
+};
+
+export const DEFAULT_OG_IMAGE = "https://pf.digigalaxy.cloud/files/og-image.png";
+
+export function openGraphLocale(lang?: string | null): string {
+  const iso = languageToIso(lang);
+  return OG_LOCALE_MAP[iso] || "en_US";
+}
+
+export function absoluteOgImageUrl(image: string | null | undefined, origin: string): string {
+  const raw = String(image || "").trim();
+  if (!raw) return DEFAULT_OG_IMAGE;
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const cleanOrigin = origin.replace(/\/+$/, "") || ROOT_SITE_URL;
+  return `${cleanOrigin}/${raw.replace(/^\/+/, "")}`;
+}
+
+export function buildFacebookShareText(opts: {
+  title: string;
+  excerpt?: string | null;
+  content?: string | null;
+  url: string;
+  hashtags?: string[];
+}): string {
+  const lines: string[] = [opts.title.trim()];
+  const cleanExcerpt = String(opts.excerpt || "").replace(/\s+/g, " ").trim();
+  if (cleanExcerpt) {
+    lines.push("", cleanExcerpt.slice(0, 320));
+  }
+
+  const rawBody = String(opts.content || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\r\n/g, "\n");
+  const highlights: string[] = [];
+  for (const rawLine of rawBody.split("\n")) {
+    const cleanLine = rawLine
+      .trim()
+      .replace(/^#{2,4}\s+/, "• ")
+      .replace(/^[-*]\s+/, "• ")
+      .replace(/^\d+\.\s+/, "• ")
+      .replace(/^>\s*/, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[*`]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleanLine || cleanLine.replace(/^•\s*/, "").length < 8) continue;
+    if (cleanLine.toLowerCase() === opts.title.trim().toLowerCase()) continue;
+    if (highlights.includes(cleanLine)) continue;
+    highlights.push(cleanLine.startsWith("• ") ? cleanLine : `• ${cleanLine}`);
+    if (highlights.length >= 4) break;
+  }
+
+  if (highlights.length > 0) {
+    lines.push("", highlights.join("\n").slice(0, 560));
+  }
+
+  const tags = (opts.hashtags || [])
+    .map((t) => `#${String(t || "").replace(/[^A-Za-z0-9\p{L}]/gu, "")}`)
+    .filter((t) => t.length > 1)
+    .slice(0, 4);
+  if (tags.length > 0) {
+    lines.push("", tags.join(" "));
+  }
+
+  lines.push("", opts.url.trim());
+  return lines.join("\n").trim();
+}
