@@ -11,14 +11,16 @@ import {
   publicationVisualTheme,
   type PublicationKey,
 } from "@/lib/publications";
-import { Facebook, Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Facebook, Globe, Linkedin, Mail } from "lucide-react";
+import { SOCIAL_PROFILES } from "@/lib/site";
 
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Mail, href: "#", label: "Email" },
+  { icon: Globe, href: SOCIAL_PROFILES.website, label: "GalaxyDigiLabs Website", external: true },
+  { icon: Linkedin, href: SOCIAL_PROFILES.linkedin, label: "LinkedIn", external: true },
+  ...(SOCIAL_PROFILES.facebook
+    ? [{ icon: Facebook, href: SOCIAL_PROFILES.facebook, label: "Facebook", external: true }]
+    : []),
+  { icon: Mail, href: "/contact", label: "Contact", external: false },
 ];
 
 interface GroupLink {
@@ -117,6 +119,7 @@ export function Footer() {
     ],
     company: [
       { label: nav.about || "About", path: "/about" },
+      { label: "GalaxyDigiLabs", path: SOCIAL_PROFILES.website },
       { label: "Editorial Policy", path: "/editorial-policy" },
       { label: "Partnerships", path: "/partnerships" },
       { label: nav.contact || "Contact", path: "/contact" },
@@ -236,16 +239,31 @@ export function Footer() {
             © {new Date().getFullYear()} OpenGuideHub.org. {footer.allRights || "All rights reserved."}
           </p>
           <div className="flex items-center gap-4">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                className="transition-colors hover:text-foreground"
-              >
-                <social.icon className="h-5 w-5" />
-              </a>
-            ))}
+            {socialLinks.map((social) =>
+              social.external ? (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="transition-colors hover:text-foreground"
+                >
+                  <social.icon className="h-5 w-5" />
+                </a>
+              ) : (
+                <Link
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  title={social.label}
+                  className="transition-colors hover:text-foreground"
+                >
+                  <social.icon className="h-5 w-5" />
+                </Link>
+              )
+            )}
           </div>
         </div>
       </div>

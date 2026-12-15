@@ -5,6 +5,7 @@ import {
   buildArticleJsonLd,
   buildFacebookShareText,
   buildHreflangAlternates,
+  buildOrganizationJsonLd,
   buildRobotsRules,
   canonicalArticleUrl,
   languageToIso,
@@ -160,4 +161,34 @@ test("openGraphLocale, absoluteOgImageUrl, and buildFacebookShareText prepare co
   assert.match(post, /• Quick Check/);
   assert.match(post, /#OpenSource #Docker #DevOps/);
   assert.ok(post.endsWith("https://foss.openguidehub.org/articles/docker-oom"));
+});
+
+test("buildOrganizationJsonLd and publisher.sameAs link GalaxyDigiLabs and LinkedIn", () => {
+  const orgLd = buildOrganizationJsonLd({
+    name: "OpenGuideHub",
+    origin: "https://openguidehub.org",
+  });
+  assert.equal(orgLd["@type"], "Organization");
+  assert.deepEqual(orgLd["sameAs"], [
+    "https://www.galaxydigilabs.com/",
+    "https://www.linkedin.com/company/galaxydigilabs/about/",
+  ]);
+
+  const articleLd = buildArticleJsonLd({
+    title: "ERPNext Guide",
+    excerpt: "Quick fix.",
+    slug: "erpnext-guide",
+    publishDate: "2026-12-15",
+    image: "https://pf.digigalaxy.cloud/files/a.png",
+    category: "Guide",
+    origin: "https://foss.openguidehub.org",
+    canonicalUrl: "https://foss.openguidehub.org/articles/erpnext-guide",
+    publisherName: "OpenGuideHub FOSS",
+    schemaType: "TechArticle",
+  });
+  const publisher = articleLd[0].publisher as { sameAs?: string[] };
+  assert.deepEqual(publisher.sameAs, [
+    "https://www.galaxydigilabs.com/",
+    "https://www.linkedin.com/company/galaxydigilabs/about/",
+  ]);
 });

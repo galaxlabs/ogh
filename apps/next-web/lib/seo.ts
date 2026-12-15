@@ -18,6 +18,28 @@ export const ROOT_SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://openguidehub.org"
 ).replace(/\/+$/, "");
 
+export const DEFAULT_ORGANIZATION_SAME_AS = [
+  "https://www.galaxydigilabs.com/",
+  "https://www.linkedin.com/company/galaxydigilabs/about/",
+] as const;
+
+export function buildOrganizationJsonLd(opts: {
+  name: string;
+  origin: string;
+  sameAs?: readonly string[];
+}): Record<string, unknown> {
+  const origin = opts.origin.replace(/\/+$/, "") || ROOT_SITE_URL;
+  const links = (opts.sameAs?.length ? [...opts.sameAs] : [...DEFAULT_ORGANIZATION_SAME_AS]).filter(Boolean);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: opts.name,
+    url: `${origin}/`,
+    logo: { "@type": "ImageObject", url: `${ROOT_SITE_URL}/icon.svg` },
+    sameAs: links,
+  };
+}
+
 const LANGUAGE_ISO: Record<string, string> = {
   english: "en",
   en: "en",
@@ -110,9 +132,11 @@ export function buildArticleJsonLd(opts: {
   publisherName: string;
   schemaType: ArticleSchemaType;
   faq?: FaqItemLike[];
+  sameAs?: readonly string[];
 }): Record<string, unknown>[] {
   const origin = opts.origin.replace(/\/+$/, "");
   const section = (opts.topic || opts.category || "Guides").trim();
+  const sameAsLinks = (opts.sameAs?.length ? [...opts.sameAs] : [...DEFAULT_ORGANIZATION_SAME_AS]).filter(Boolean);
 
   const articleLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -133,6 +157,7 @@ export function buildArticleJsonLd(opts: {
       name: opts.publisherName,
       url: origin,
       logo: { "@type": "ImageObject", url: `${ROOT_SITE_URL}/icon.svg` },
+      sameAs: sameAsLinks,
     },
     image: opts.image,
     articleSection: section,

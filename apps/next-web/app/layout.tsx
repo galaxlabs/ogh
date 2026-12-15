@@ -13,8 +13,8 @@ import {
 } from "@/lib/publications";
 import { fetchPublicationConfig } from "@/lib/galaxy-ops-api";
 import { PublicationProvider } from "@/components/publication-provider";
-import { publicationOrigin } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { buildOrganizationJsonLd, publicationOrigin } from "@/lib/seo";
+import { ORGANIZATION_SAME_AS, SITE } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const headerStore = await headers();
@@ -128,6 +128,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     publication = mergePublicationConfig(staticPublication, config);
   }
 
+  const paused = isPublicationPaused(staticPublication);
+  const organizationJsonLd = !paused
+    ? buildOrganizationJsonLd({
+        name: publication?.name || SITE.name,
+        origin: publicationOrigin(publication),
+        sameAs: ORGANIZATION_SAME_AS,
+      })
+    : null;
+
   return (
     <html
       lang={publication?.defaultLanguage || "en"}
@@ -135,6 +144,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${FONT_VARIABLES} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-ubuntu)]">
+        {organizationJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          />
+        )}
         {/* Article covers live on the Frappe files host — warm TLS early. */}
         <link
           rel="preconnect"

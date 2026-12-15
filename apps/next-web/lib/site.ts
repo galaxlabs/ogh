@@ -8,6 +8,18 @@ export const SITE = {
   databaseProvider: process.env.NEXT_PUBLIC_DATABASE_PROVIDER || "postgresql",
 } as const;
 
+export const SOCIAL_PROFILES = {
+  website: "https://www.galaxydigilabs.com/",
+  linkedin: "https://www.linkedin.com/company/galaxydigilabs/about/",
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",
+} as const;
+
+export const ORGANIZATION_SAME_AS: string[] = [
+  SOCIAL_PROFILES.website,
+  SOCIAL_PROFILES.linkedin,
+  SOCIAL_PROFILES.facebook,
+].filter((url) => Boolean(url && url.trim()));
+
 export const LANGUAGE_NAMES: Record<string, string> = {
   en: "English",
   ur: "Urdu",
