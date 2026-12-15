@@ -21,6 +21,7 @@ export const ROOT_SITE_URL = (
 export const DEFAULT_ORGANIZATION_SAME_AS = [
   "https://www.galaxydigilabs.com/",
   "https://www.linkedin.com/company/galaxydigilabs/about/",
+  "https://github.com/galaxidigilabs",
 ] as const;
 
 export function buildOrganizationJsonLd(opts: {

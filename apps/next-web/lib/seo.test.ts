@@ -172,6 +172,7 @@ test("buildOrganizationJsonLd and publisher.sameAs link GalaxyDigiLabs and Linke
   assert.deepEqual(orgLd["sameAs"], [
     "https://www.galaxydigilabs.com/",
     "https://www.linkedin.com/company/galaxydigilabs/about/",
+    "https://github.com/galaxidigilabs",
   ]);
 
   const articleLd = buildArticleJsonLd({
@@ -190,5 +191,6 @@ test("buildOrganizationJsonLd and publisher.sameAs link GalaxyDigiLabs and Linke
   assert.deepEqual(publisher.sameAs, [
     "https://www.galaxydigilabs.com/",
     "https://www.linkedin.com/company/galaxydigilabs/about/",
+    "https://github.com/galaxidigilabs",
   ]);
 });

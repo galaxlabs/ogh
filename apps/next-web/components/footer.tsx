@@ -11,12 +11,13 @@ import {
   publicationVisualTheme,
   type PublicationKey,
 } from "@/lib/publications";
-import { Facebook, Globe, Linkedin, Mail } from "lucide-react";
+import { Facebook, Github, Globe, Linkedin, Mail } from "lucide-react";
 import { SOCIAL_PROFILES } from "@/lib/site";
 
 const socialLinks = [
   { icon: Globe, href: SOCIAL_PROFILES.website, label: "GalaxyDigiLabs Website", external: true },
   { icon: Linkedin, href: SOCIAL_PROFILES.linkedin, label: "LinkedIn", external: true },
+  { icon: Github, href: SOCIAL_PROFILES.github, label: "GitHub", external: true },
   ...(SOCIAL_PROFILES.facebook
     ? [{ icon: Facebook, href: SOCIAL_PROFILES.facebook, label: "Facebook", external: true }]
     : []),

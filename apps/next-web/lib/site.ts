@@ -11,12 +11,14 @@ export const SITE = {
 export const SOCIAL_PROFILES = {
   website: "https://www.galaxydigilabs.com/",
   linkedin: "https://www.linkedin.com/company/galaxydigilabs/about/",
+  github: "https://github.com/galaxidigilabs",
   facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",
 } as const;
 
 export const ORGANIZATION_SAME_AS: string[] = [
   SOCIAL_PROFILES.website,
   SOCIAL_PROFILES.linkedin,
+  SOCIAL_PROFILES.github,
   SOCIAL_PROFILES.facebook,
 ].filter((url) => Boolean(url && url.trim()));
 
@@ -24,6 +26,8 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   en: "English",
   ur: "Urdu",
   ar: "Arabic",
+  hi: "Hindi",
+  es: "Spanish",
 };
 
 export const TRANSLATION_TARGETS = [
