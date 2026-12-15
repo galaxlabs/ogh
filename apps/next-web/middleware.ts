@@ -13,6 +13,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Route admin.openguidehub.org root (and /login) directly to /admin (Content Studio).
+  if (hostname === "admin.openguidehub.org" && (url.pathname === "/" || url.pathname === "/login")) {
+    url.pathname = "/admin";
+    return NextResponse.rewrite(url);
+  }
+
   const response = NextResponse.next();
   response.headers.set("x-ogh-host", hostname);
 
@@ -39,7 +45,9 @@ export function middleware(request: NextRequest) {
   );
 
   const isPublicationSubdomain =
-    hostname.endsWith(".openguidehub.org") && hostname !== "www.openguidehub.org";
+    hostname.endsWith(".openguidehub.org") &&
+    hostname !== "www.openguidehub.org" &&
+    hostname !== "admin.openguidehub.org";
 
   if (isPublicationSubdomain) {
     const sub = hostname.replace(/\.openguidehub\.org$/, "");
