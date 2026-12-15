@@ -51,6 +51,10 @@ CLOUDFLARE_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
 pattern = "openguidehub.org/*"
 zone_name = "openguidehub.org"
 
+[[routes]]
+pattern = "www.openguidehub.org/*"
+zone_name = "openguidehub.org"
+
 # Explicit publication subdomains. The wildcard was removed so other apps
 # (for example books.openguidehub.org) can own their own subdomains.
 [[routes]]
