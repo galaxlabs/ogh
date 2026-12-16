@@ -82,6 +82,8 @@
   --sidebar-ring: oklch(0.708 0 0);
   --font-ubuntu: "Ubuntu", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-noto-naskh: "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-urdu-reading: "Jameel Noori Nastaleeq", "Jameel Noori Nastaleeq Kasheeda", "Noto Nastaliq Urdu",
+    "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
 .dark {
@@ -150,8 +152,11 @@
   .font-nastaliq {
     font-family: "Noto Nastaliq Urdu", var(--font-noto-naskh), sans-serif;
   }
+  .font-jameel {
+    font-family: var(--font-urdu-reading);
+  }
   .font-gulzar {
-    font-family: "Gulzar", "Noto Nastaliq Urdu", sans-serif;
+    font-family: "Gulzar", "Noto Nastaliq Urdu", var(--font-noto-naskh), sans-serif;
   }
   .font-amiri {
     font-family: "Amiri", var(--font-noto-naskh), sans-serif;
@@ -227,20 +232,23 @@
    On English shells the web Naskh fallback is skipped so mixed-script card
    titles never pull an Arabic font onto the critical path; Urdu/Arabic hubs
    already load Naskh site-wide via the html[lang] rules above. */
+/* Never fall back to the generic `serif`: on Windows that picks a decorative (Diwani-like) Arabic face
+   that most readers cannot read. Order: Jameel Noori Nastaleeq when the reader has it installed (the
+   Urdu standard), then Noto Nastaliq Urdu (when loaded), then the web Naskh, which is always readable. */
 .ogh-urdu {
-  font-family: "Noto Nastaliq Urdu", serif;
+  font-family: var(--font-urdu-reading);
   line-height: 2.1;
   letter-spacing: 0;
 }
 html[lang="ur"] .ogh-urdu,
 html[lang="ar"] .ogh-urdu {
-  font-family: "Noto Nastaliq Urdu", var(--font-noto-naskh), serif;
+  font-family: var(--font-urdu-reading);
 }
 .ogh-urdu h1,
 .ogh-urdu h2,
 .ogh-urdu h3,
 .ogh-urdu h4 {
-  font-family: "Noto Nastaliq Urdu", var(--font-noto-naskh), serif;
+  font-family: var(--font-urdu-reading);
   line-height: 1.9;
 }
 .ogh-urdu p,

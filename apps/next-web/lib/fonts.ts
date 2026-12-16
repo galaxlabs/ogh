@@ -32,6 +32,8 @@ export const LANGUAGE_FONTS: Record<string, { default: FontChoice; options: Font
     default: { label: "Noto Naskh Urdu (Web Naskh)", variable: "--font-noto-naskh", family: "var(--font-noto-naskh)" },
     options: [
       { label: "Noto Naskh Urdu (Web Naskh)", variable: "--font-noto-naskh", family: "var(--font-noto-naskh)" },
+      // A local font: used when the reader has it installed (most Urdu readers do); otherwise Naskh.
+      { label: "Jameel Noori Nastaleeq (if installed)", variable: "--font-jameel", family: "var(--font-urdu-reading)" },
       { label: "Noto Nastaliq Urdu (Nastaliq)", variable: "--font-noto-nastaliq", family: '"Noto Nastaliq Urdu", var(--font-noto-naskh)', googleCss: gf("Noto+Nastaliq+Urdu", "400;700") },
       { label: "Gulzar (Nastaliq Display)", variable: "--font-gulzar", family: '"Gulzar", var(--font-noto-naskh)', googleCss: gf("Gulzar", "400") },
       { label: "Lateef (Naskh Long-form)", variable: "--font-lateef", family: '"Lateef", var(--font-noto-naskh)', googleCss: gf("Lateef", "400;700") },

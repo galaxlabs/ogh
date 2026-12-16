@@ -48,6 +48,10 @@ export interface DirectoryEntry {
   bestFor: string[];
   keyFeatures: string[];
   installSummary: string;
+  /** Short overview taken from the project's own README. */
+  overview?: string;
+  /** Link to the project's install guide when the README has no short command. */
+  installUrl?: string;
   alternatives: string[];
   matchKeywords: string[];
 }
@@ -133,13 +137,39 @@ function matchesKeyword(haystack: string, keyword: string): boolean {
   return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(haystack);
 }
 
+// Names too common to identify one project on their own ("cli", "crm"...): only the owner/repo form counts.
+const GENERIC_NAMES = new Set([
+  "cli", "crm", "app", "api", "web", "core", "server", "docs", "sdk", "ui", "container", "agent", "agents",
+]);
+
+/** Keywords that really name this project. Topic words ("ai", "database") never link on their own. */
+export function strongKeywords(entry: DirectoryEntry): string[] {
+  const repo = entry.repo.toLowerCase();
+  const names = [entry.name.toLowerCase(), entry.slug.toLowerCase(), repo.split("/")[1] || ""];
+  return Array.from(
+    new Set([repo, ...names.filter((n) => n.length >= 3 && !GENERIC_NAMES.has(n))])
+  );
+}
+
+function rankFor(entry: DirectoryEntry, titleText: string, fullText: string): number {
+  const strong = strongKeywords(entry);
+  let rank = 0;
+  for (const kw of strong) {
+    if (matchesKeyword(titleText, kw)) rank += 3;
+    else if (matchesKeyword(fullText, kw)) rank += 1;
+  }
+  if (rank === 0) return 0; // the article never names this project: topic words alone do not link it
+  for (const kw of entry.matchKeywords) {
+    if (strong.includes(kw.toLowerCase())) continue;
+    if (matchesKeyword(fullText, kw)) rank += 0.5;
+  }
+  return rank;
+}
+
 export function findLinkedArticlesForSoftware<T extends ArticleMatchable>(
   entry: DirectoryEntry,
   articles: T[]
 ): T[] {
-  const keywords = Array.from(
-    new Set([entry.name.toLowerCase(), entry.slug.toLowerCase(), ...entry.matchKeywords])
-  );
   const scored: { article: T; rank: number }[] = [];
 
   for (const article of articles) {
@@ -154,14 +184,7 @@ export function findLinkedArticlesForSoftware<T extends ArticleMatchable>(
       .join(" ")
       .toLowerCase();
 
-    let rank = 0;
-    for (const kw of keywords) {
-      if (matchesKeyword(titleText, kw)) {
-        rank += 3;
-      } else if (matchesKeyword(fullText, kw)) {
-        rank += 1;
-      }
-    }
+    const rank = rankFor(entry, titleText, fullText);
     if (rank > 0) {
       scored.push({ article, rank });
     }
@@ -191,17 +214,7 @@ export function findRelatedSoftwareForArticle(
 
   const ranked: { entry: DirectoryEntry; score: number }[] = [];
   for (const entry of SOFTWARE_DIRECTORY) {
-    const keywords = Array.from(
-      new Set([entry.name.toLowerCase(), entry.slug.toLowerCase(), ...entry.matchKeywords])
-    );
-    let score = 0;
-    for (const kw of keywords) {
-      if (matchesKeyword(titleText, kw)) {
-        score += 3;
-      } else if (matchesKeyword(fullText, kw)) {
-        score += 1;
-      }
-    }
+    const score = rankFor(entry, titleText, fullText);
     if (score > 0) {
       ranked.push({ entry, score });
     }

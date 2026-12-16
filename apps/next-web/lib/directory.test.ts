@@ -94,3 +94,26 @@ test("buildSoftwareJsonLd emits SoftwareApplication and BreadcrumbList", () => {
   assert.equal(nodes[0]["screenshot"], "https://opengraph.githubassets.com/1/frappe/erpnext");
   assert.equal(nodes[1]["@type"], "BreadcrumbList");
 });
+
+test("topic words alone never link an unrelated article (netdata had 37 unrelated AI guides)", () => {
+  const netdata = findDirectoryEntry("netdata");
+  assert.ok(netdata);
+  assert.ok(netdata.matchKeywords.includes("ai"), "fixture: netdata carries the generic 'ai' topic");
+  const articles = [
+    { slug: "openviking", title: "OpenViking Guide: AI agent memory", excerpt: "An AI database", tags: ["ai"] },
+    { slug: "netdata-alerts", title: "Set up Netdata alerts on Ubuntu", excerpt: "Monitoring", tags: ["devops"] },
+    { slug: "repo-mention", title: "Server monitoring", excerpt: "Install netdata/netdata with Docker" },
+  ];
+  assert.deepEqual(
+    findLinkedArticlesForSoftware(netdata, articles).map((a) => a.slug),
+    ["netdata-alerts", "repo-mention"]
+  );
+  assert.ok(!findRelatedSoftwareForArticle(articles[0]).some((e) => e.slug === "netdata"));
+});
+
+test("README details are present for most entries", () => {
+  const withOverview = SOFTWARE_DIRECTORY.filter((e) => (e.overview || "").length > 60);
+  assert.ok(withOverview.length >= 70, `only ${withOverview.length} entries have an overview`);
+  const netdata = findDirectoryEntry("netdata");
+  assert.ok(netdata && !netdata.keyFeatures.includes("Community-maintained on GitHub"));
+});

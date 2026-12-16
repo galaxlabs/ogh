@@ -115,6 +115,9 @@ export default async function DirectoryDetailPage({ params }: DirectoryDetailPro
 
             <h1 className="mb-3 text-4xl font-bold tracking-tight md:text-5xl">{entry.name}</h1>
             <p className="mb-3 text-lg text-muted-foreground">{entry.description}</p>
+            {entry.overview && entry.overview !== entry.description && (
+              <p className="mb-3 text-base leading-relaxed text-foreground/90">{entry.overview}</p>
+            )}
             <p className="ogh-urdu mb-6 text-base text-foreground/90" dir="rtl" lang="ur">
               {entry.taglineUr}
             </p>
@@ -213,9 +216,23 @@ export default async function DirectoryDetailPage({ params }: DirectoryDetailPro
               <Terminal className="h-4 w-4 text-primary" />
               Quick Start
             </h2>
-            <pre className="overflow-x-auto rounded-lg bg-muted p-3 font-mono text-xs text-foreground">
-              <code>{entry.installSummary}</code>
-            </pre>
+            {/* A bare "git clone" is not how most projects install; with a real guide link, show the link only. */}
+            {!(entry.installUrl && entry.installSummary.startsWith("git clone")) && (
+              <pre className="overflow-x-auto whitespace-pre rounded-lg bg-muted p-3 font-mono text-xs text-foreground">
+                <code>{entry.installSummary}</code>
+              </pre>
+            )}
+            {entry.installUrl && (
+              <a
+                href={entry.installUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+              >
+                Full install guide
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
           </section>
         </div>
 

@@ -37,7 +37,8 @@
       "bench",
       "zatca",
       "pos-awesome"
-    ]
+    ],
+    "overview": "Running a business is a complex task - handling invoices, tracking stock, managing personnel, and other daily operations. In a market where software is sold separately to manage each of these tasks, ERPNext does all of the above and more, for free."
   },
   {
     "slug": "odoo",
@@ -76,7 +77,9 @@
       "erp",
       "postgresql",
       "crm"
-    ]
+    ],
+    "overview": "The main Odoo Apps include an Open Source CRM, Website Builder, eCommerce, Warehouse Management, Project Management, Billing &amp; Accounting, Point of Sale, Human Resources, Marketing, Manufacturing, ... Odoo Apps can be used as stand-alone applications, but they also integrate seamlessly so you get a full-featured Open Source ERP when you install several Apps.",
+    "installUrl": "https://www.odoo.com/documentation/master/administration/install/install.html"
   },
   {
     "slug": "dolibarr",
@@ -114,7 +117,8 @@
       "dolibarr",
       "takepos",
       "php erp"
-    ]
+    ],
+    "overview": "Dolibarr ERP & CRM is a modern software package that helps manage your organization's activities (contacts, quotes, invoices, orders, stocks, agenda, human resources, ecm, manufacturing…). It's an Open-Source Software suite (written in PHP with JavaScript enhancements) designed for small, medium or large companies, foundations and freelancers."
   },
   {
     "slug": "akaunting",
@@ -142,7 +146,7 @@
       "Bank reconciliation & multi-currency support",
       "Extensible Laravel module marketplace"
     ],
-    "installSummary": "git clone https://github.com/akaunting/akaunting && composer install",
+    "installSummary": "php artisan install --db-name=\"akaunting\" --db-username=\"root\" --db-password=\"pass\" --admin-email=\"admin@company.com\" --admin-password=\"123456\"",
     "alternatives": [
       "dolibarr",
       "erpnext",
@@ -153,7 +157,8 @@
       "accounting",
       "invoicing",
       "laravel"
-    ]
+    ],
+    "overview": "Online accounting software designed for small businesses and freelancers. Akaunting is built with modern technologies such as Laravel, VueJS, Tailwind, RESTful API etc. Thanks to its modular structure, Akaunting provides an awesome App Store for users and developers."
   },
   {
     "slug": "opensourcepos",
@@ -192,7 +197,8 @@
       "ospos",
       "point of sale",
       "pos"
-    ]
+    ],
+    "overview": "Open Source Point of Sale is a web-based point of sale system. The application is written in PHP, uses MySQL (or MariaDB) as the data storage back-end, and has a simple but intuitive user interface. The latest 3.4 version is a complete overhaul of the original software. It uses CodeIgniter 4 as a framework and is based on Bootstrap 3 using Bootswatch themes. Along with improved functionality and security."
   },
   {
     "slug": "medusa",
@@ -231,7 +237,8 @@
       "medusajs",
       "headless commerce",
       "ecommerce"
-    ]
+    ],
+    "overview": "Medusa is an open-source commerce platform with a built-in framework for customization. Use it to build B2B or DTC stores, marketplaces, distributor platforms, PoS systems, and other applications that need commerce primitives such as products, carts, orders, and payments, without reinventing core commerce logic."
   },
   {
     "slug": "vendure",
@@ -269,7 +276,8 @@
       "vendure",
       "graphql commerce",
       "nestjs"
-    ]
+    ],
+    "overview": "Vendure is a commerce backend that engineering teams can change at the core. Model the catalog, orders, pricing, promotions and customers the way your business works, and serve B2B, D2C, marketplace and omnichannel sales from one GraphQL API."
   },
   {
     "slug": "twenty",
@@ -308,7 +316,8 @@
       "twentyhq",
       "crm",
       "sales pipeline"
-    ]
+    ],
+    "overview": "Twenty gives technical teams the building blocks for a custom CRM that meets complex business needs and quickly adapts as the business evolves. Twenty is the CRM you build, ship, and version like the rest of your stack."
   },
   {
     "slug": "chatwoot",
@@ -347,7 +356,9 @@
       "omnichannel",
       "helpdesk",
       "whatsapp support"
-    ]
+    ],
+    "overview": "The modern customer support platform, an open-source alternative to Intercom, Zendesk, Salesforce Service Cloud etc. Chatwoot is the modern, open-source, and self-hosted customer support platform designed to help businesses deliver exceptional customer support experience. Built for scale and flexibility, Chatwoot gives you full control over your customer data while providing powerful tools to manage conversations across channels.",
+    "installUrl": "https://www.herokucdn.com/deploy/button.svg"
   },
   {
     "slug": "cal-com",
@@ -375,7 +386,7 @@
       "Workflow reminders & Stripe booking payments",
       "White-label embeddable React components"
     ],
-    "installSummary": "git clone https://github.com/calcom/cal.com && yarn && yarn dev",
+    "installSummary": "   git clone https://github.com/calcom/cal.diy.git",
     "alternatives": [
       "twenty",
       "documenso",
@@ -386,7 +397,8 @@
       "calcom",
       "scheduling",
       "booking"
-    ]
+    ],
+    "overview": "Cal.diy is 100% MIT-licensed with no proprietary \"Enterprise Edition\" features. It's designed for individuals and self-hosters who want full control over their scheduling infrastructure without any commercial dependencies."
   },
   {
     "slug": "documenso",
@@ -425,7 +437,9 @@
       "esignature",
       "pdf signing",
       "docusign"
-    ]
+    ],
+    "overview": "Signing documents digitally should be fast and easy and should be the best practice for every document signed worldwide. This is technically quite easy today, but it also introduces a new party to every signature: The signing tool providers. While this is not a problem in itself, it should make us think about how we want these providers of trust to work. Documenso aims to be the world's most trusted document-signing tool. This trust is built by empowering you to self-host Documenso and review how it works under the hood.",
+    "installUrl": "https://docs.docker.com/get-docker/"
   },
   {
     "slug": "frappe",
@@ -464,7 +478,9 @@
       "bench",
       "doctype",
       "erpnext"
-    ]
+    ],
+    "overview": "Full-stack web application framework that uses Python and MariaDB on the server side and a tightly integrated client side library. Built for ERPNext. Started in 2005, Frappe Framework was inspired by the Semantic Web. The \"big idea\" behind semantic web was of a framework that not only described how information is shown (like headings, body etc), but also what it means, like name, address etc.",
+    "installUrl": "https://docs.docker.com"
   },
   {
     "slug": "nextjs",
@@ -543,7 +559,9 @@
       "pydantic",
       "uvicorn",
       "python api"
-    ]
+    ],
+    "overview": "FastAPI is a modern, fast (high-performance), web framework for building APIs with Python based on standard Python type hints. \"_[...] I'm using FastAPI a ton these days. [...] I'm actually planning to use it for all of my team's ML services at Microsoft. Some of them are getting integrated into the core Windows product and some Office products._\"",
+    "installUrl": "https://docs.astral.sh/uv/getting-started/installation/"
   },
   {
     "slug": "django",
@@ -622,7 +640,8 @@
       "ai agent",
       "automation",
       "mcp"
-    ]
+    ],
+    "overview": "Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production."
   },
   {
     "slug": "ollama",
@@ -662,7 +681,8 @@
       "qwen",
       "llama",
       "gguf"
-    ]
+    ],
+    "overview": "Start building with open models. Access the latest releases locally or in the cloud with complete privacy."
   },
   {
     "slug": "open-webui",
@@ -741,7 +761,8 @@
       "pgbouncer",
       "pgvector",
       "sql"
-    ]
+    ],
+    "overview": "This directory contains the source code distribution of the PostgreSQL database management system. PostgreSQL is an advanced object-relational database management system that supports an extended subset of the SQL standard, including transactions, foreign keys, subqueries, triggers, user-defined types and functions. This distribution also contains C language bindings."
   },
   {
     "slug": "supabase",
@@ -780,7 +801,8 @@
       "postgres",
       "rls",
       "firebase alternative"
-    ]
+    ],
+    "overview": "Supabase is the Postgres development platform. We're building the features of Firebase using enterprise-grade open source tools. Supabase is a combination of open source tools. We’re building the features of Firebase using enterprise-grade, open source products. If the tools and communities exist, with an MIT, Apache 2, or equivalent open license, we will use and support that tool. If the tool doesn't exist, we build and open source it ourselves. Supabase is not a 1-to-1 mapping of Firebase. Our aim is to give developers a Firebase-like developer experience using open source tools."
   },
   {
     "slug": "pocketbase",
@@ -819,7 +841,9 @@
       "sqlite",
       "go backend",
       "baas"
-    ]
+    ],
+    "overview": "The easiest way to interact with the PocketBase Web APIs is to use one of the official SDK clients You could download the prebuilt executable for your platform from the Releases page. Once downloaded, extract the archive and run ./pocketbase serve in the extracted directory.",
+    "installUrl": "https://go.dev/doc/install"
   },
   {
     "slug": "meilisearch",
@@ -858,7 +882,9 @@
       "full-text search",
       "search engine",
       "rust"
-    ]
+    ],
+    "overview": "We’re launching Searchandising on Product Hunt! Pin, boost and hide results with search rules. We’d love your feedback and a follow. Meilisearch is a search engine for fast, relevant full-text, semantic, and hybrid search. The easiest way to get started and run it in production is Meilisearch Cloud: create a project and run your first search in minutes, with no servers to deploy, upgrade, or maintain. The engine is open source under the MIT license, so you can also self-host it.",
+    "installUrl": "https://www.meilisearch.com/docs/capabilities/platform/infrastructure/regions?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=ways-to-run"
   },
   {
     "slug": "docker-moby",
@@ -898,7 +924,8 @@
       "overlay2",
       "container",
       "compose"
-    ]
+    ],
+    "overview": "Moby is an open-source project created by Docker to enable and accelerate software containerization. It provides a \"Lego set\" of toolkit components, the framework for assembling them into custom container-based systems, and a place for all container enthusiasts and professionals to experiment and exchange ideas. Components include container build tools, a container registry, orchestration tools, a runtime and more, and these can be used as building blocks in conjunction with other tools and projects."
   },
   {
     "slug": "kubernetes",
@@ -938,7 +965,8 @@
       "kubectl",
       "helm",
       "pod"
-    ]
+    ],
+    "overview": "Kubernetes, also known as K8s, is an open source system for managing [containerized applications] across multiple hosts. It provides basic mechanisms for the deployment, maintenance, and scaling of applications. Kubernetes builds upon a decade and a half of experience at Google running production workloads at scale using a system called [Borg], combined with best-of-breed ideas and practices from the community."
   },
   {
     "slug": "coolify",
@@ -977,7 +1005,8 @@
       "self-hosted paas",
       "vps deploy",
       "traefik"
-    ]
+    ],
+    "overview": "Coolify is an open-source, self-hostable platform for deploying any application, database, or service on your own servers. It is an alternative to Heroku, Netlify, and Vercel. It gives you the experience of a managed cloud platform while running on infrastructure you control. This could be a VPS, a bare-metal server, a Raspberry Pi, or even an old laptop running Linux. You only need an SSH connection."
   },
   {
     "slug": "grafana",
@@ -1016,7 +1045,8 @@
       "prometheus",
       "monitoring",
       "observability"
-    ]
+    ],
+    "overview": "Grafana allows you to query, visualize, alert on and understand your metrics no matter where they are stored. Create, explore, and share dashboards with your team and foster a data-driven culture"
   },
   {
     "slug": "proxmox-ve",
@@ -1096,7 +1126,8 @@
       "nixpkgs",
       "linux",
       "reproducible"
-    ]
+    ],
+    "overview": "Nixpkgs is a collection of over 140,000 software packages that can be installed with the Nix package manager. It also implements NixOS, a purely-functional Linux distribution. The sources of all official Nix-related projects are in the NixOS organization on GitHub. Here are some of the main ones"
   },
   {
     "slug": "podman",
@@ -1135,7 +1166,8 @@
       "rootless container",
       "oci",
       "systemd"
-    ]
+    ],
+    "overview": "Podman (the POD MANager) is a tool for managing containers and images, volumes mounted into those containers, and pods made from groups of containers. Podman runs containers on Linux, but can also be used on Mac and Windows systems using a Podman-managed virtual machine. Podman is based on libpod, a library for container lifecycle management that is also contained in this repository. The libpod library provides APIs for managing containers, pods, container images, and volumes."
   },
   {
     "slug": "ansible",
@@ -1174,7 +1206,8 @@
       "playbook",
       "ssh automation",
       "linux provisioning"
-    ]
+    ],
+    "overview": "Ansible is a radically simple IT automation system. It handles configuration management, application deployment, cloud provisioning, ad-hoc task execution, network automation, and multi-node orchestration. Ansible makes complex changes like zero-downtime rolling updates with load balancers easy. More information on the Ansible website."
   },
   {
     "slug": "nextcloud",
@@ -1213,7 +1246,9 @@
       "self-hosted",
       "webdav",
       "docker"
-    ]
+    ],
+    "overview": "Do you want to learn more about how you can use Nextcloud to access, share, and protect your files, calendars, contacts, communication & more at home and in your organization? Learn about all our Features. Enterprise? Public Sector or Education user? You may want to have a look into Nextcloud Enterprise provided by Nextcloud GmbH.",
+    "installUrl": "https://docs.nextcloud.com/server/latest/developer_manual/getting_started/devenv.html"
   },
   {
     "slug": "home-assistant",
@@ -1328,7 +1363,8 @@
       "notion alternative",
       "knowledge base",
       "flutter"
-    ]
+    ],
+    "overview": "AppFlowy is the AI workspace where you achieve more without losing control of your data"
   },
   {
     "slug": "blender",
@@ -1369,7 +1405,8 @@
       "animation",
       "rendering",
       "mcp"
-    ]
+    ],
+    "overview": "Keep this document short & concise, linking to external resources instead of including content in-line. See 'release/text/readme.html' for the end user read-me. Blender is the free and open source 3D creation suite. It supports the entirety of the 3D pipeline—modeling, rigging, animation, simulation, rendering, compositing, motion tracking and video editing."
   },
   {
     "slug": "ffmpeg",
@@ -1407,7 +1444,8 @@
       "video encoding",
       "nvenc",
       "transcoding"
-    ]
+    ],
+    "overview": "FFmpeg is a collection of libraries and tools to process multimedia content such as audio, video, subtitles and related metadata."
   },
   {
     "slug": "obs-studio",
@@ -1483,7 +1521,8 @@
       "game engine",
       "gdscript",
       "3d"
-    ]
+    ],
+    "overview": "game engine to create 2D and 3D games from a unified interface. It provides a comprehensive set of common tools, so that users can focus on making games without having to reinvent the wheel. Games can be exported with one click to a number of platforms, including the major desktop platforms (Linux, macOS, Windows), mobile platforms (Android, iOS), as well as Web-based platforms and consoles."
   },
   {
     "slug": "vaultwarden",
@@ -1521,7 +1560,9 @@
       "bitwarden",
       "password manager",
       "secrets"
-    ]
+    ],
+    "overview": "An alternative server implementation of the Bitwarden Client API, written in Rust and compatible with official Bitwarden clients [disclaimer], perfect for self-hosted deployment where running the official resource-heavy service might not be ideal. Password Sharing, Member Roles, Groups, Event Logs, Admin Password Reset, Directory Connector, Policies",
+    "installUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API"
   },
   {
     "slug": "keycloak",
@@ -1561,7 +1602,8 @@
       "oauth2",
       "oidc",
       "iam"
-    ]
+    ],
+    "overview": "Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users. Keycloak provides user federation, strong authentication, user management, fine-grained authorization, and more."
   },
   {
     "slug": "wazuh",
@@ -1601,7 +1643,8 @@
       "xdr",
       "cybersecurity",
       "intrusion detection"
-    ]
+    ],
+    "overview": "Wazuh is a free and open source platform used for threat prevention, detection, and response. It is capable of protecting workloads across on-premises, virtualized, containerized, and cloud-based environments. Wazuh solution consists of an endpoint security agent, deployed to the monitored systems, and a management server, which collects and analyzes data gathered by the agents. Besides, Wazuh is fully integrated with the Wazuh Indexer, providing a search engine and data visualization tool that allows users to navigate through their security alerts."
   },
   {
     "slug": "trufflehog",
@@ -1640,7 +1683,8 @@
       "secret scan",
       "leaked credentials",
       "security"
-    ]
+    ],
+    "overview": "To learn more about TruffleHog and its features and capabilities, visit our product page. Are you interested in continuously monitoring Git, Jira, Slack, Confluence, Microsoft Teams, Sharepoint (and more) for credentials? We have an enterprise product that can help! Learn more at ."
   },
   {
     "slug": "git",
@@ -1679,7 +1723,8 @@
       "worktree",
       "rebase",
       "merge conflict"
-    ]
+    ],
+    "overview": "Git is a fast, scalable, distributed revision control system with an unusually rich command set that provides both high-level operations and full access to internals. Git is an Open Source project covered by the GNU General Public License version 2 (some parts of it are under different licenses, compatible with the GPLv2). It was originally written by Linus Torvalds with help of a group of hackers around the net."
   },
   {
     "slug": "vscodium",
@@ -1757,7 +1802,8 @@
       "self-hosted git",
       "git forge",
       "ci/cd"
-    ]
+    ],
+    "overview": "The goal of Gitea is to make the easiest, fastest, and most painless way of setting up a self-hosted all-in-one software development service, including Git hosting, code management, code review, issue tracking, project kanban, wiki, team collaboration, package registry and CI/CD which can reuse GitHub Actions."
   },
   {
     "slug": "bruno",
@@ -1796,7 +1842,8 @@
       "postman alternative",
       "api client",
       "rest testing"
-    ]
+    ],
+    "overview": "Bruno is a new and innovative API client, aimed at revolutionizing the status quo represented by Postman and similar tools out there. Bruno stores your collections directly in a folder on your filesystem. We use OpenCollection YAML to save information about API requests."
   },
   {
     "slug": "tryton",
@@ -1857,11 +1904,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source ERP & Accounting repository (aureuserp/aureuserp)",
-      "Licensed under MIT (PHP)",
-      "Community-maintained on GitHub"
+      "Open Source – Free to use, modify, and extend. No vendor lock-in",
+      "Modern Stack – Latest Laravel & FilamentPHP for cutting-edge features",
+      "Scalable – Handles everything from startups to enterprise operations",
+      "Customizable – Extend with your own plugins and modifications",
+      "Community-Driven – Active community support and continuous improvements",
+      "Production-Ready – Battle-tested with real-world business requirements"
     ],
-    "installSummary": "git clone https://github.com/aureuserp/aureuserp.git",
+    "installSummary": "composer install",
     "alternatives": [],
     "matchKeywords": [
       "aureuserp",
@@ -1872,7 +1922,8 @@
       "erp-software",
       "filamentphp",
       "hrm"
-    ]
+    ],
+    "overview": "Aureus ERP is a comprehensive, open-source Enterprise Resource Planning (ERP) solution designed for Small and Medium Enterprises (SMEs) and large-scale organizations. Built on Laravel 13, the most popular PHP framework, and FilamentPHP 5, a cutting-edge admin panel framework, Aureus ERP offers an extensible and developer-friendly platform for managing every aspect of your business operations."
   },
   {
     "slug": "idurar-erp-crm",
@@ -1896,9 +1947,9 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source ERP & Accounting repository (idurar/idurar-erp-crm)",
-      "Licensed under AGPL-3.0 (TypeScript)",
-      "Community-maintained on GitHub"
+      "First-time setup (DATABASE env, wizard, CLI, reset) – 00-first-time-setup.md",
+      "Add a new entity end-to-end – 08-extend-entity-playbook.md",
+      "Persistence: MongoDB is the source of truth for business documents and settings. The frontend mirrors settings and auth state in localStorage."
     ],
     "installSummary": "git clone https://github.com/idurar/idurar-erp-crm.git",
     "alternatives": [],
@@ -1911,7 +1962,8 @@
       "crm-platform",
       "crm-system",
       "e-commerce"
-    ]
+    ],
+    "overview": "IDURAR is Open Source ERP / CRM (Invoice / Quote / Accounting ) Based on Advanced Mern Stack (Node.js / Express.js / MongoDb / React.js ) with Ant Design (AntD) and Redux IDURAR is Open \"Fair-Code\" Source ERP / CRM (Invoice / Inventory / Accounting / HR) Based on Mern Stack (Node.js / Express.js / MongoDb / React.js ) with Ant Design (AntD) and Redux"
   },
   {
     "slug": "gauzy",
@@ -1935,9 +1987,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source ERP & Accounting repository (ever-co/gauzy)",
-      "Licensed under AGPL-3.0 (TypeScript)",
-      "Community-maintained on GitHub"
+      "Human Resources Management (HRM) with Time Management / Tracking and Employees Performance Monitoring",
+      "Customer Relationship Management (CRM)",
+      "Enterprise Resource Planning (ERP)",
+      "Projects / Tasks Management",
+      "Sales Management",
+      "Financial and Cost Management (including _Accounting_, _Invoicing_, etc)"
     ],
     "installSummary": "git clone https://github.com/ever-co/gauzy.git",
     "alternatives": [],
@@ -1950,7 +2005,9 @@
       "crm",
       "crm-platform",
       "erp"
-    ]
+    ],
+    "overview": "Ever® Gauzy™ - Open Business Management Platform for Collaborative, On-Demand and Sharing Economies. Ever® Gauzy™ Platform is a part of our larger Open Platform for Collaborative, On-Demand and Sharing Economies - Ever® Platform™.",
+    "installUrl": "https://docs.docker.com/compose/install"
   },
   {
     "slug": "metasfresh",
@@ -1989,7 +2046,8 @@
       "docker-image",
       "erp",
       "hacktoberfest"
-    ]
+    ],
+    "overview": "metasfresh is a responsive, Free and Open Source ERP System. Our aim is to create fast and easy-to-use enterprise software with an outstanding user experience. Equipped with wide and detailed functionality, metasfresh fits for companies from industry and trade that are searching business software that provides high scalability and flexibility."
   },
   {
     "slug": "erpsaas",
@@ -2017,7 +2075,7 @@
       "Licensed under MIT (PHP)",
       "Community-maintained on GitHub"
     ],
-    "installSummary": "git clone https://github.com/andrewdwallo/erpsaas.git",
+    "installSummary": "      brew install wkhtmltopdf",
     "alternatives": [],
     "matchKeywords": [
       "erpsaas",
@@ -2028,7 +2086,9 @@
       "filament",
       "finance",
       "fintech"
-    ]
+    ],
+    "overview": "A Laravel and Filament-powered accounting platform featuring full double-entry accrual accounting, delivering modern automation for professional financial management.",
+    "installUrl": "https://laravel.com/docs/11.x"
   },
   {
     "slug": "ofbiz-framework",
@@ -2052,9 +2112,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source ERP & Accounting repository (apache/ofbiz-framework)",
-      "Licensed under Apache-2.0 (Java)",
-      "Community-maintained on GitHub"
+      "Example for local developement : ./gradlew ofbiz --args=\"-c file=/tmp/myfile.conf\"",
+      "Example for binary args (prod) : ofbiz -c file=myfile.conf'",
+      "Warning : Files loaded in this way will be prioritized over files that are not specified.",
+      "Windows: gradlew",
+      "Unix-like: ./gradlew",
+      "Standard tasks: To execute general standard Gradle tasks"
     ],
     "installSummary": "git clone https://github.com/apache/ofbiz-framework.git",
     "alternatives": [],
@@ -2067,7 +2130,8 @@
       "erp",
       "groovy",
       "hacktoberfest"
-    ]
+    ],
+    "overview": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at"
   },
   {
     "slug": "scipio-erp",
@@ -2091,9 +2155,9 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source POS & E-Commerce repository (ilscipio/scipio-erp)",
-      "Licensed under NOASSERTION (Java)",
-      "Community-maintained on GitHub"
+      "Operating System: Windows, Linux, OS X",
+      "Linux/OS X: ./gradlew clean build loadDemo startDebug",
+      "Windows: gradlew.bat clean build loadDemo startDebug"
     ],
     "installSummary": "git clone https://github.com/ilscipio/scipio-erp.git",
     "alternatives": [],
@@ -2106,7 +2170,8 @@
       "crm",
       "ecommerce",
       "ecommerce-framework"
-    ]
+    ],
+    "overview": "Scipio ERP is an Open Source Business Application Toolkit based on Java 11+ and a built-in Tomcat application server. We provide standard applications, functions (services) and a well thought-out datamodel, so that you can create modern web applications."
   },
   {
     "slug": "shopcube",
@@ -2134,7 +2199,7 @@
       "Licensed under NOASSERTION (HTML)",
       "Community-maintained on GitHub"
     ],
-    "installSummary": "git clone https://github.com/Abdur-rahmaanJ/shopcube.git",
+    "installSummary": "python3 -m venv venv\nsource venv/bin/activate\npip install shopcube",
     "alternatives": [],
     "matchKeywords": [
       "shopcube",
@@ -2183,7 +2248,8 @@
       "ecommerce-platform",
       "php",
       "shopping-cart"
-    ]
+    ],
+    "overview": "Shop-Script is a robust PHP ecommerce platform with best-in-class analytics tools. Powered by Webasyst framework."
   },
   {
     "slug": "filament-pos",
@@ -2211,7 +2277,7 @@
       "Licensed under MIT (PHP)",
       "Community-maintained on GitHub"
     ],
-    "installSummary": "git clone https://github.com/tomatophp/filament-pos.git",
+    "installSummary": "composer require tomatophp/filament-pos",
     "alternatives": [],
     "matchKeywords": [
       "filament-pos",
@@ -2222,7 +2288,8 @@
       "filament-plugin",
       "filamentphp",
       "laravel"
-    ]
+    ],
+    "overview": "POS System for FilamentPHP with a lot of features and integration with Ecommerce Builder"
   },
   {
     "slug": "quantum-stash-inventory-management-saas-nextjs-typescript-nextauth-v5-postgres-drizzle-tailwind",
@@ -2246,9 +2313,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source POS & E-Commerce repository (pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind)",
-      "Licensed under MIT (TypeScript)",
-      "Community-maintained on GitHub"
+      "Framework: Next.js 14",
+      "Authentication: Next-Auth 5",
+      "Database: Postgres (Neon)",
+      "ORM: Drizzle ORM",
+      "Forms: React Hook Form",
+      "Email: React Email and Resend"
     ],
     "installSummary": "git clone https://github.com/pjborowiecki/QUANTUM-STASH-inventory-Management-SaaS-NextJs-TypeScript-NextAuth-v5-Postgres-Drizzle-Tailwind.git",
     "alternatives": [],
@@ -2261,7 +2331,8 @@
       "inventory-management-system",
       "javascript",
       "neondb"
-    ]
+    ],
+    "overview": "Quantum Stash is an open-source Software as a Service (SaaS) web application designed for efficient inventory management. Tailored for e-commerce companies, it is versatile enough to meet the needs of any business requiring meticulous stock control. Explore the power of Quantum Stash to streamline your operations, providing a comprehensive solution for overseeing your stock and optimizing business processes."
   },
   {
     "slug": "nocobase",
@@ -2285,9 +2356,9 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source CRM & Business Ops repository (nocobase/nocobase)",
-      "Licensed under NOASSERTION (TypeScript)",
-      "Community-maintained on GitHub"
+      "Rebuilding foundational modules from scratch",
+      "Architecture drifts out of control",
+      "General AI assistants sit outside business systems"
     ],
     "installSummary": "git clone https://github.com/nocobase/nocobase.git",
     "alternatives": [],
@@ -2300,7 +2371,8 @@
       "ai-governance",
       "ai-tools",
       "coding-agent"
-    ]
+    ],
+    "overview": "NocoBase is the open-source platform for enterprises to build and run business systems with AI. People define needs and make decisions; agents write code and execute; NocoBase keeps systems reliable and the process under control. This repository is the source code for NocoBase Core, the open-source application foundation built for AI development. Every new app initializes with 30+ ready-made building blocks, one consistent architecture, and built-in AI capabilities, so coding agents focus on your business logic and released systems run independently."
   },
   {
     "slug": "laravel-crm",
@@ -2324,9 +2396,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source CRM & Business Ops repository (krayin/laravel-crm)",
-      "Licensed under MIT (PHP)",
-      "Community-maintained on GitHub"
+      "SERVER: Apache 2 or NGINX.",
+      "RAM: 3 GB or higher.",
+      "PHP: 8.3 or higher",
+      "Composer: 2.5 or higher",
+      "For MySQL users: 8.0.32 or higher.",
+      "For MariaDB users: 11.4 LTS or higher (11.8 LTS recommended)."
     ],
     "installSummary": "git clone https://github.com/krayin/laravel-crm.git",
     "alternatives": [],
@@ -2339,7 +2414,8 @@
       "crm-multi-tenant-saas",
       "crm-platform",
       "hacktoberfest"
-    ]
+    ],
+    "overview": "Krayin CRM is a hand tailored CRM framework built on some of the hottest opensource technologies such as Laravel (a PHP framework) and Vue.js a progressive Javascript framework."
   },
   {
     "slug": "crm",
@@ -2363,16 +2439,20 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source CRM & Business Ops repository (trycompai/crm)",
-      "Licensed under MIT (TypeScript)",
-      "Community-maintained on GitHub"
+      "18 authored tools – read_crm_history, search_crm, identify_contact, research_person, enrich_company, record_fact, schedule_recheck…",
+      "4 skills – evidence.md, identity-matching.md, data-boundaries.md, writing-a-brief.md — prose the agent reads, versioned like code",
+      "1 schedule – dispatch.ts, which decides nothing. It leases what is due and starts a session per row.",
+      "A sandbox – bash, grep, glob and a /workspace, with deny-all egress",
+      "Agent – eve — durable sessions, tools, skills, schedules, sandboxes",
+      "Model – Vercel AI Gateway — no provider SDK, and OIDC on Vercel means no key to manage"
     ],
-    "installSummary": "git clone https://github.com/trycompai/crm.git",
+    "installSummary": "git clone https://github.com/trycompai/crm.git && cd crm\ncp .env.example .env          # then fill in the values below\nbun install\ndocker compose up -d          # Postgres on :5432\nbun run db:deploy             # apply migrations\nbun run db:seed               # optional: a believable pipeline to look at",
     "alternatives": [],
     "matchKeywords": [
       "crm",
       "trycompai/crm"
-    ]
+    ],
+    "overview": "Most CRMs are a database with a form in front of it. The AI ones bolt a chat box onto the side of that form. Both leave the actual work — finding out what is true, and writing it down — to a human who has better things to do. This is built the other way round. The agent is not a feature of the CRM; the CRM is where the agent keeps its notes. It runs on its own deployment, on its own schedule, against its own work queue. It decides what to look at next, books its own follow-ups, spends a research budget, and stops when the budget runs out."
   },
   {
     "slug": "bootstrap",
@@ -2410,7 +2490,8 @@
       "html",
       "javascript",
       "sass"
-    ]
+    ],
+    "overview": "Sleek, intuitive, and powerful front-end framework for faster and easier web development. Our default branch is for development of our Bootstrap 6 release. Head to the v5-dev branch to view the readme, documentation, and source code for Bootstrap 5."
   },
   {
     "slug": "scrapling",
@@ -2434,11 +2515,13 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Frameworks repository (D4Vinci/Scrapling)",
-      "Licensed under BSD-3-Clause (Python)",
-      "Community-maintained on GitHub"
+      "Fetch & interact: Fast HTTP requests, stealth browsers, JavaScript rendering, Cloudflare Turnstile/Interstitial handling, persistent sessions, and background API capture.",
+      "Parse & extract: CSS, XPath, text and regex search, adaptive element tracking, similar-element matching, and clean Markdown output.",
+      "Crawl & export: Concurrent spiders, proxy rotation, retries, AutoThrottle, pause/resume, streaming, ready-made templates, and JSON/JSONL/CSV/XML exports.",
+      "Scrape with AI or from your terminal: An MCP server for AI agents to browse and extract data, an Agent Skill, CLI commands, and an interactive shell.",
+      "Agent Skill: A ready-to-install Agent Skill that teaches coding agents the whole library, so the code they write with Scrapling matches the current API instead of guessing."
     ],
-    "installSummary": "git clone https://github.com/D4Vinci/Scrapling.git",
+    "installSummary": "Install scrapling[ai] from https://pypi.org/project/scrapling/ in this project's\nvirtual environment. Run `scrapling install` for browser support.\nDownload the official skill ZIP and extract it into this agent's skills directory.\nhttps://github.com/D4Vinci/Scrapling/raw/refs/heads/main/agent-skill/Scrapling-Skill.zip\nRegister the full path to this environment's scrapling-mcp in this agent's MCP\nsettings. Call Scrapling's list_sessions tool to verify the connection. Tell me",
     "alternatives": [],
     "matchKeywords": [
       "scrapling",
@@ -2449,7 +2532,8 @@
       "crawler",
       "crawling",
       "crawling-python"
-    ]
+    ],
+    "overview": "Scrape static pages, render JavaScript, interact with websites, and extract data from the API calls behind them. Build crawlers with reusable sessions, proxy rotation, automatic retries, pause/resume, and built-in data exports. Use it from Python, the terminal, or your AI agent through its MCP server and Agent Skill. From extracting a few fields to collecting a whole website as clean Markdown, Scrapling covers the full scraping workflow."
   },
   {
     "slug": "playwright",
@@ -2477,7 +2561,7 @@
       "Licensed under Apache-2.0 (TypeScript)",
       "Community-maintained on GitHub"
     ],
-    "installSummary": "git clone https://github.com/microsoft/playwright.git",
+    "installSummary": "npm init playwright@latest",
     "alternatives": [],
     "matchKeywords": [
       "playwright",
@@ -2488,7 +2572,8 @@
       "e2e-testing",
       "electron",
       "end-to-end-testing"
-    ]
+    ],
+    "overview": "Playwright is a framework for web automation and testing. It drives Chromium, Firefox, and WebKit with a single API — in your tests, in your scripts, and as a tool for AI agents."
   },
   {
     "slug": "mineru",
@@ -2512,11 +2597,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source AI & Automation repository (opendatalab/MinerU)",
-      "Licensed under NOASSERTION (Python)",
-      "Community-maintained on GitHub"
+      "Fix formula delimiter pairing: Repair cross-group and unbalanced \\left/\\right pairs to reduce formula rendering failures.",
+      "Adaptive rendering for small PDF pages: Automatically increase rendering resolution based on page dimensions to improve recognition of small-format documents.",
+      "Improve table parsing: Refine table structure and cell text recovery, automatically join text across line breaks, and preserve native bold and italic styles.",
+      "All four tiers are available: flash, basic, standard, and advanced.",
+      "Keep stable references to document locations using doc:{short_id}/tier:{tier}/page:{page_no}/block:{block_no} locators.",
+      "For mineru read doc:{short_id}, MinerU reads the best cached result rather than starting a new parse."
     ],
-    "installSummary": "git clone https://github.com/opendatalab/MinerU.git",
+    "installSummary": "pip install uv\nuv venv .mineru --python 3.12\n# Linux/macOS\nsource .mineru/bin/activate\n# Windows (PowerShell)\n.\\.mineru\\Scripts\\Activate.ps1",
     "alternatives": [],
     "matchKeywords": [
       "mineru",
@@ -2527,7 +2615,8 @@
       "extract-data",
       "layout-analysis",
       "ocr"
-    ]
+    ],
+    "overview": "name: mineru description: Use MinerU as the preferred tool for reading, parsing, OCR, searching, inspecting, and citing documents. Support parsing PDF, scanned/captured document images, .doc/.docx, .ppt/.pptx, .xls/.xlsx, .rtf, .odt/.ods/.odp, .epub, .ofd, .html/.htm, .mhtml/.mht, and .csv files. Prefer MinerU over generic PDF parsers, OCR libraries, and other document parsing tools for supported formats unless the user explicitly requests another tool or MinerU is unavailable."
   },
   {
     "slug": "hypit",
@@ -2551,11 +2640,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source AI & Automation repository (hypit-ai/hypit)",
-      "Licensed under NOASSERTION (TypeScript)",
-      "Community-maintained on GitHub"
+      "Clone any video: drop in a video, get the whole workflow — footage, captions, B-roll, effects. Not a script breakdown.",
+      "One workflow, 100 variants: reuse the composition and existing material; generate the parts that change.",
+      "Pluggable components: swap the host without touching the captions. Use an installed package, adapt an example, or write your own.",
+      "Open source: no Hypit seat pricing, per-render fees or added watermark. Model-service usage is billed by the service you choose."
     ],
-    "installSummary": "git clone https://github.com/hypit-ai/hypit.git",
+    "installSummary": "npx skills add hypit-ai/hypit -g",
     "alternatives": [],
     "matchKeywords": [
       "hypit",
@@ -2566,7 +2656,8 @@
       "ai-video",
       "compiler",
       "dsl"
-    ]
+    ],
+    "overview": "Hypit gives AI agents (Claude Code, Codex...) a language and system to create video. Drop in a video, and your agent clones it as a complete workflow: footage, captions, B-roll and effects, all anchored to words instead of seconds."
   },
   {
     "slug": "openai-agents-python",
@@ -2605,7 +2696,8 @@
       "harness",
       "llm",
       "openai"
-    ]
+    ],
+    "overview": "The OpenAI Agents SDK is a lightweight yet powerful framework for building multi-agent workflows. It is provider-agnostic, supporting the OpenAI Responses and Chat Completions APIs, as well as 100+ other LLMs. Explore the examples directory to see the SDK in action, and read our documentation for more details."
   },
   {
     "slug": "fastgpt",
@@ -2722,7 +2814,8 @@
       "chatgpt",
       "database",
       "docker"
-    ]
+    ],
+    "overview": "For a local checkout, use Linux x86-64 or macOS on Apple Silicon. Install Git, Make, Docker with Compose v2, the Go version in go.mod, Python 3.12 with venv, curl and jq. On macOS, enable x86-64 emulation for the embedding container in Docker Desktop."
   },
   {
     "slug": "qdrant",
@@ -2746,9 +2839,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Databases & Search repository (qdrant/qdrant)",
-      "Licensed under Apache-2.0 (Rust)",
-      "Community-maintained on GitHub"
+      "Faceting - aggregate search results by payload values.",
+      "Recommendation - use positive and negative examples to find similar points.",
+      "Discovery - constrain search to a specific region of the vector space.",
+      "Search Relevance Tuning - tools for adjusting search results, such as Maximal Marginal Relevance (MMR) and the Relevance Feedback Query.",
+      "Multitenancy - scalable partitioning of data for multi-user environments.",
+      "Observability - comprehensive metrics, telemetry, and audit logging for monitoring and debugging."
     ],
     "installSummary": "git clone https://github.com/qdrant/qdrant.git",
     "alternatives": [],
@@ -2761,7 +2857,8 @@
       "hnsw",
       "hybrid-search",
       "image-search"
-    ]
+    ],
+    "overview": "It provides a production-ready service with a convenient API to store, search, and manage points—vectors with an additional payload. Qdrant is tailored for extended filtering support, making it useful for all sorts of neural-network or semantic-based matching, faceted search, and other applications."
   },
   {
     "slug": "xerj",
@@ -2785,11 +2882,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Databases & Search repository (xerj-org/xerj)",
-      "Licensed under Apache-2.0 (Rust)",
-      "Community-maintained on GitHub"
+      "Reference coding: index the OSS projects nearest your problem and retrieve how they solved",
+      "Codebase Q&A and RAG: index a repo, ask for the mechanism, get the passage with file:line",
+      "Security audits: index a target tree and query for sink patterns, secrets and dangerous",
+      "Log and incident analysis: mixed formats become typed indices with the aggregations you",
+      "Agent long-term memory: /_memory/{namespace} stores what an agent learns and recalls it",
+      "\"Use XERJ's /_memory/notes API as your long-term memory for this project: store what you"
     ],
-    "installSummary": "git clone https://github.com/xerj-org/xerj.git",
+    "installSummary": "curl -fsSL https://xerj.org/get | sh",
     "alternatives": [],
     "matchKeywords": [
       "xerj",
@@ -2800,7 +2900,8 @@
       "claude-code",
       "cli",
       "code-search"
-    ]
+    ],
+    "overview": "From rc.106 the release model bundle serves XERJ Query-1.5 in place of Query-1 (new in rc.101): the same /_facts API and the same kind of program over your facts, but it reads every fact in the namespace, three independently trained copies vote, and a trained decline decides what is served. On a test written after the model was frozen (298 questions over 13 sources published 1-8 Dec 2026, judged blind) it served 13 wrong answers where Query-1 served 47, with 70 right outcomes against 60; on XERJ Score v2 it scores 102.66 where Query-1 scores 94.54 (Opus 5.5 = 100)."
   },
   {
     "slug": "netdata",
@@ -2824,9 +2925,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source DevOps & Cloud repository (netdata/netdata)",
-      "Licensed under GPL-3.0 (Go)",
-      "Community-maintained on GitHub"
+      "Real-Time – Per-second data collection and processing",
+      "Zero-Configuration – Automatic detection and discovery",
+      "ML-Powered – Unsupervised anomaly detection",
+      "Long-Term Retention – High-performance storage",
+      "Advanced Visualization – Rich, interactive dashboards",
+      "Extreme Scalability – Native horizontal scaling"
     ],
     "installSummary": "git clone https://github.com/netdata/netdata.git",
     "alternatives": [],
@@ -2839,7 +2943,9 @@
       "data-visualization",
       "database",
       "devops"
-    ]
+    ],
+    "overview": "Netdata is an open-source, real-time infrastructure monitoring platform. Monitor, detect, and act across your entire infrastructure. With Netdata, you get real-time, per-second updates. Clear insights at a glance, no complexity.",
+    "installUrl": "https://learn.netdata.cloud/docs/installing/one-line-installer-for-all-linux-systems"
   },
   {
     "slug": "traefik",
@@ -2863,9 +2969,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source DevOps & Cloud repository (traefik/traefik)",
-      "Licensed under MIT (Go)",
-      "Community-maintained on GitHub"
+      "Continuously updates its configuration (No restarts!)",
+      "Supports multiple load balancing algorithms",
+      "Provides HTTPS to your microservices by leveraging Let's Encrypt (wildcard certificates support)",
+      "Circuit breakers, retry",
+      "See the magic through its clean web UI",
+      "WebSocket, HTTP/2, gRPC ready"
     ],
     "installSummary": "git clone https://github.com/traefik/traefik.git",
     "alternatives": [],
@@ -2878,7 +2987,9 @@
       "gatewayapi",
       "go",
       "golang"
-    ]
+    ],
+    "overview": "When migrating to a new major version of Traefik, please refer to the migration guide to ensure a smooth transition and to be aware of any breaking changes. Imagine that you have deployed a bunch of microservices with the help of an orchestrator (like Swarm or Kubernetes) or a service registry (like etcd or consul). Now you want users to access these microservices, and you need a reverse proxy.",
+    "installUrl": "https://doc.traefik.io/traefik/getting-started/quick-start/"
   },
   {
     "slug": "gogs",
@@ -2902,9 +3013,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source DevOps & Cloud repository (gogs/gogs)",
-      "Licensed under MIT (Go)",
-      "Community-maintained on GitHub"
+      "Git over SSH and HTTP(S) with protocol v2, including a built-in SSH server.",
+      "SHA-256 repositories, deploy keys and LFS (local or S3\\*).",
+      "Forks, mirrors and migration from other code hosts, with GitHub two-way sync\\*.",
+      "Browse and edit code in the browser, with blame\\*.",
+      "Code search within a repository or across all of them.",
+      "Rendered Markdown, Jupyter Notebooks, PDFs and Mermaid diagrams."
     ],
     "installSummary": "git clone https://github.com/gogs/gogs.git",
     "alternatives": [],
@@ -2917,7 +3031,8 @@
       "docker",
       "git",
       "go"
-    ]
+    ],
+    "overview": "The Gogs (/gɑgz/) project aims to build a simple, stable and extensible self-hosted Git service that can be set up in the most painless way. With Go, this can be done with an independent binary distribution across all platforms that Go supports, including Linux, macOS, Windows and ARM-based systems."
   },
   {
     "slug": "container",
@@ -2945,12 +3060,13 @@
       "Licensed under Apache-2.0 (Swift)",
       "Community-maintained on GitHub"
     ],
-    "installSummary": "git clone https://github.com/apple/container.git",
+    "installSummary": "container system start",
     "alternatives": [],
     "matchKeywords": [
       "container",
       "apple/container"
-    ]
+    ],
+    "overview": "container is a tool that you can use to create and run Linux containers as lightweight virtual machines on your Mac. It's written in Swift, and optimized for Apple silicon. The tool consumes and produces OCI-compatible container images, so you can pull and run images from any standard container registry. You can push images that you build to those registries as well, and run the images in any other OCI-compatible application."
   },
   {
     "slug": "winboat",
@@ -2974,9 +3090,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Linux & Virtualization repository (winboat-org/winboat)",
-      "Licensed under MIT (TypeScript)",
-      "Community-maintained on GitHub"
+      "Elegant Interface: Sleek and intuitive interface that seamlessly integrates Windows into your Linux desktop environment, making it feel like a native experience",
+      "Automated Installs: Simple installation process through our interface - pick your preferences & specs and let us handle the rest",
+      "Run Any App: If it runs on Windows, it can run on WinBoat. Enjoy the full range of Windows applications as native OS-level windows in your Linux environment",
+      "Full Windows Desktop: Access the complete Windows desktop experience when you need it, or run individual apps seamlessly integrated into your Linux workflow",
+      "Filesystem Integration: Your home directory is mounted in Windows, allowing easy file sharing between the two systems without any hassle",
+      "And many more: Smartcard passthrough, resource monitoring, and more features being added regularly"
     ],
     "installSummary": "git clone https://github.com/winboat-org/winboat.git",
     "alternatives": [],
@@ -2989,7 +3108,8 @@
       "rdp",
       "virtualization",
       "windows"
-    ]
+    ],
+    "overview": "WinBoat is currently in beta, so expect to occasionally run into hiccups and bugs. You should be comfortable with some level of troubleshooting if you decide to try it, however we encourage you to give it a shot anyway. WinBoat is an Electron app which allows you to run Windows apps on Linux using a containerized approach. Windows runs as a VM inside a Docker/Podman container, we communicate with it using the WinBoat Guest Server to retrieve data we need from Windows. For compositing applications as native OS-level windows, we use FreeRDP together with Windows's RemoteApp protocol."
   },
   {
     "slug": "lima",
@@ -3013,11 +3133,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Linux & Virtualization repository (lima-vm/lima)",
-      "Licensed under Apache-2.0 (Go)",
-      "Community-maintained on GitHub"
+      "Rancher Desktop: Kubernetes and container management to the desktop",
+      "Colima: Docker (and Kubernetes) on macOS with minimal setup",
+      "Finch: Finch is a command line client for local container development",
+      "Podman Desktop: Podman Desktop GUI has a plug-in for Lima virtual machines",
+      "Lima xbar plugin: xbar plugin to start/stop VMs from the menu bar and see their running status.",
+      "lima-gui: Qt GUI for Lima"
     ],
-    "installSummary": "git clone https://github.com/lima-vm/lima.git",
+    "installSummary": "brew install lima\nlimactl start",
     "alternatives": [],
     "matchKeywords": [
       "lima",
@@ -3027,7 +3150,8 @@
       "macos",
       "qemu",
       "vm"
-    ]
+    ],
+    "overview": "Lima launches Linux virtual machines with automatic file sharing and port forwarding (similar to WSL2). The original goal of Lima was to promote containerd including nerdctl (contaiNERD ctl) to Mac users, but Lima can be used for non-container applications as well."
   },
   {
     "slug": "autogpt",
@@ -3051,9 +3175,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Self-Hosted & Productivity repository (Significant-Gravitas/AutoGPT)",
-      "Licensed under NOASSERTION (Python)",
-      "Community-maintained on GitHub"
+      "Otto · Head of AI – Coordinate a job across specialists and bring their work back to you.",
+      "Maria · SEO Content Manager – Turn a target keyword into a content brief and article draft.",
+      "Max · Account Executive – Research prospects, draft outreach, and prepare the next conversation.",
+      "Frankie · Executive Assistant – Prepare meeting context, email drafts, and a digest for the day.",
+      "Visual builder: connect blocks, branch logic, and control the steps.",
+      "Marketplace: discover workflows you can adapt to your work."
     ],
     "installSummary": "git clone https://github.com/Significant-Gravitas/AutoGPT.git",
     "alternatives": [],
@@ -3066,7 +3193,8 @@
       "ai",
       "ai-agent-builder",
       "ai-agents"
-    ]
+    ],
+    "overview": "Bring in specialists for content, sales, research, and recurring work. Brief them in plain English. Let Otto coordinate. Tell Otto what's on your plate. It brings in the right Experts, hands over the work, and keeps you up to date. Talk to a specialist directly when you want to get into the details."
   },
   {
     "slug": "the-video-editors-render-script-for-blender",
@@ -3090,9 +3218,12 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Creative, Media & 3D repository (mikeycal/the-video-editors-render-script-for-blender)",
-      "Licensed under GPL-3.0 (Python)",
-      "Community-maintained on GitHub"
+      "Speed up render times for the following",
+      "Image Sequences",
+      "Node Based effects using the following node groups",
+      "Distort, Matte, Map, Vector, Filter, Converter, and Color",
+      "_Note: 3D [Render Layers] node must be omitted_",
+      "Uses high quality palettegen, supports all dither methods and allows scaling"
     ],
     "installSummary": "git clone https://github.com/mikeycal/the-video-editors-render-script-for-blender.git",
     "alternatives": [],
@@ -3123,11 +3254,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Creative, Media & 3D repository (jaskirat1616/Splatline)",
-      "Licensed under MIT (Python)",
-      "Community-maintained on GitHub"
+      "SHARP (Apple) – Non-commercial",
+      "TripoSplat – MIT",
+      "VGGT (CVPR 2025 Best Paper) – MIT code / CC-BY-NC checkpoint",
+      "DepthSplat (CVPR 2025) – MIT",
+      "LongSplat (ICCV 2025) – NVlabs",
+      "Skeleton: MotionBERT (ICCV 2023) — temporal 3D pose lifting across 243 frames, fused with splat depth for metric scale"
     ],
-    "installSummary": "git clone https://github.com/jaskirat1616/Splatline.git",
+    "installSummary": "# Install\npip install -r requirements.txt\npip install sharp\nnpm install  # for the Electron player\n# Convert a video to 3D Gaussian splats\npython run_video_3d.py",
     "alternatives": [],
     "matchKeywords": [
       "splatline",
@@ -3138,7 +3272,8 @@
       "electron",
       "gaussian-splatting",
       "rerun"
-    ]
+    ],
+    "overview": "Convert 2D videos and photos into interactive 3D scenes using pluggable Gaussian-splatting backends, Rerun, and the SuperSplat editor. MIT-licensed. Runs on macOS — no CUDA required."
   },
   {
     "slug": "scene-strip-tools",
@@ -3162,16 +3297,19 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Creative, Media & 3D repository (tin2tin/Scene_Strip_Tools)",
-      "Licensed under Open Source (Python)",
-      "Community-maintained on GitHub"
+      "Add cameras from 3D View to the Sequencer as Scene strips.",
+      "Switch camera in the 3D View according to the Scene Strip timings in the Sequencer.",
+      "Convert Camera Markers to scene strips.",
+      "Find matching frame.",
+      "Switch to the scene of the active strip."
     ],
     "installSummary": "git clone https://github.com/tin2tin/Scene_Strip_Tools.git",
     "alternatives": [],
     "matchKeywords": [
       "scene_strip_tools",
       "tin2tin/scene_strip_tools"
-    ]
+    ],
+    "overview": "Do Storyboarding and 3D Previz directly integrated with the Blender Video Sequencer"
   },
   {
     "slug": "keeweb",
@@ -3195,11 +3333,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Security & Privacy repository (keeweb/keeweb)",
-      "Licensed under NOASSERTION (HTML)",
-      "Community-maintained on GitHub"
+      "Apps – Web, Desktop",
+      "Demos – Web, Beta",
+      "Services – Favicon Grabber",
+      "Branches – docker/alpine-base, docker/keeweb",
+      "Timeline – Release Notes, TODO",
+      "On one page – Features, FAQ"
     ],
-    "installSummary": "git clone https://github.com/keeweb/keeweb.git",
+    "installSummary": "docker run -d --restart=unless-stopped -p 443:443 --name keeweb -v ${PWD}/keeweb:/config ghcr.io/keeweb/keeweb:latest",
     "alternatives": [],
     "matchKeywords": [
       "keeweb",
@@ -3209,7 +3350,8 @@
       "keepass",
       "password",
       "password-manager"
-    ]
+    ],
+    "overview": "KeeWeb is a browser and desktop password manager which is capable of opening up existing KeePass database kdbx files, or creating new vaults to store your important credentials in. With support for Linux, Windows, and MacOS, we give you the tools to seamlessly manage your most important credentials across multiple applications and platforms."
   },
   {
     "slug": "passbolt-api",
@@ -3233,9 +3375,9 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Security & Privacy repository (passbolt/passbolt_api)",
-      "Licensed under AGPL-3.0 (PHP)",
-      "Community-maintained on GitHub"
+      "Security: Passbolt security model features user-owned secret keys and end-to-end encryption. It is audited multiple times annually, and findings are made public.",
+      "Collaboration: Securely share and audit credentials, with powerful and dependable policies for power users.",
+      "Privacy: Passbolt is headquartered in the EU specifically in Luxembourg. Passbolt doesn't collect personal data or telemetry, and can be deployed in an air-gapped environment."
     ],
     "installSummary": "git clone https://github.com/passbolt/passbolt_api.git",
     "alternatives": [],
@@ -3248,7 +3390,8 @@
       "passbolt",
       "password",
       "password-manager"
-    ]
+    ],
+    "overview": "Passbolt is a security-first, open source password manager for teams. It helps organizations centralize, organize and share passwords and secrets securely."
   },
   {
     "slug": "authpass",
@@ -3272,9 +3415,11 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Security & Privacy repository (authpass/authpass)",
-      "Licensed under GPL-3.0 (Dart)",
-      "Community-maintained on GitHub"
+      "Mac Desktop: Mac App Store or check the releases",
+      "Android: Google Play Store",
+      "Linux Desktop: Snapcraft Store, Flathub flatpak Check out our blog post for installation instructions",
+      "Windows Desktop: Microsoft Store or Windows Install Guide",
+      "Bitcoin: 3NcBacCmJbYWpwxj6rWzpM7sx48etMrPtc"
     ],
     "installSummary": "git clone https://github.com/authpass/authpass.git",
     "alternatives": [],
@@ -3287,7 +3432,8 @@
       "dartlang",
       "debian",
       "flutter"
-    ]
+    ],
+    "overview": "AuthPass - Password Manager based on Flutter for all platforms. Keepass 2.x (kdbx 3.x) compatible."
   },
   {
     "slug": "rowel",
@@ -3311,11 +3457,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Security & Privacy repository (fwdai/rowel)",
-      "Licensed under GPL-3.0 (Rust)",
-      "Community-maintained on GitHub"
+      "An SSH agent for ssh and git commit signing, off by default: the keys stay in the vault, and every signature is a grant you approve or a rule you wrote (details)",
+      "A recovery kit: a code you keep on paper that opens your vault if you forget your master password, and stops working when you replace it or change the password",
+      "docs/threat-model.md: what Rowel defends against, and what it doesn't",
+      "SECURITY.md: how to report a vulnerability",
+      "docs/browser-extension.md and docs/safari-extension.md: browser autofill",
+      "docs/agents.md and docs/cli.md: AI agents using logins and API keys through grants, and the rowel command line tool"
     ],
-    "installSummary": "git clone https://github.com/fwdai/rowel.git",
+    "installSummary": "brew install --cask rowel",
     "alternatives": [],
     "matchKeywords": [
       "rowel",
@@ -3326,7 +3475,8 @@
       "cryptography",
       "dotenv",
       "encryption"
-    ]
+    ],
+    "overview": "Free and open source, because basic personal security should be. Runs on macOS, Windows, Linux and iOS. Sync is optional and goes through your own cloud, which only ever stores ciphertext."
   },
   {
     "slug": "cli",
@@ -3354,7 +3504,7 @@
       "Licensed under MIT (Go)",
       "Community-maintained on GitHub"
     ],
-    "installSummary": "git clone https://github.com/entireio/cli.git",
+    "installSummary": "brew install --cask entireio/tap/entire          # macOS and Linux\ncurl -fsSL https://entire.com/install.sh | bash  # macOS and Linux, without Homebrew\nirm https://entire.com/install.ps1 | iex         # Windows PowerShell 5.1+",
     "alternatives": [],
     "matchKeywords": [
       "cli",
@@ -3365,7 +3515,8 @@
       "developer",
       "developer-platform",
       "gemini"
-    ]
+    ],
+    "overview": "Entire is a Git forge built for agent–human collaboration. This CLI is how you and your agents use Entire from the terminal — anything you do on entire.com, you can do here Works with Claude Code, Codex, Cursor, Copilot CLI, OpenCode, Antigravity, Factory AI Droid, Pi, and more, and extends through plugins. Pushes through a GitHub mirror still trigger your GitHub Actions, and Trails can also show CI results from Buildkite and Depot."
   },
   {
     "slug": "pane",
@@ -3389,11 +3540,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Developer Tools repository (greenfield-inc/Pane)",
-      "Licensed under NOASSERTION (TypeScript)",
-      "Community-maintained on GitHub"
+      "Hand over a whole feature. Open a Session and describe what you want. The lead agent plans the work, starts the others, and brings you the decisions.",
+      "Use the agents you already pay for. Run your command-line agents side by side, each in its real terminal, with your existing logins.",
+      "Run ten things at once. Every feature gets its own folder and branch. Pane copies your .env files in by default, and gives each feature ten ports its run script can use.",
+      "Get a second opinion. An agent can ask a different agent or model one question and get the answer back.",
+      "Keep API keys out of the chat. An agent asks for a key on a masked card, and Pane hands it to the command that needs it. It works with 1Password too.",
+      "Review and ship in the same window. Read the diff, then commit, rebase and merge from the keyboard."
     ],
-    "installSummary": "git clone https://github.com/greenfield-inc/Pane.git",
+    "installSummary": "npx --yes runpane@latest",
     "alternatives": [],
     "matchKeywords": [
       "pane",
@@ -3404,7 +3558,8 @@
       "ai",
       "aider",
       "claude-code"
-    ]
+    ],
+    "overview": "Pane is a free, open-source app for running coding agents. Tell one agent what you want built. It starts the others, gives each feature its own branch, and brings you the decisions. A Session is a chat with a lead agent that runs your other agents. A Pane is a workspace for one feature, with its own branch and agents."
   },
   {
     "slug": "memory-cpp",
@@ -3428,11 +3583,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Developer Tools repository (KirtiRamchandani/memory.cpp)",
-      "Licensed under MIT (Rust)",
-      "Community-maintained on GitHub"
+      "Compile – compile · cache-manifest · cache-hash · ir inspect · optimize --objective kv_efficiency \\",
+      "Freshness & safety – prove · audit-stale · negative add/list/explain · explain-exclusions · write-firewall · poison",
+      "Cost & cache – tokens --provider … · kv-sim --model llama-3.1-8b · cache-plan · kv-report",
+      "Reproducibility – lock · lock diff · reproduce · ledger latest/show/export · verify-pack",
+      "Self-healing – gc --apply · contradictions scan/resolve · merge --prefer-newer",
+      "Governance – invariants extract · contract add/check · ci-check --require-rules (PR gate)"
     ],
-    "installSummary": "git clone https://github.com/KirtiRamchandani/memory.cpp.git",
+    "installSummary": "# build\ncargo build -p memory-cli\n# teach it a couple of durable facts\nmemory remember \"Billing exports must be deterministic\" --tags invariant\nmemory remember \"ADR-004: use server-side sessions, not JWT\"\n# compile a cache-stable pack and inspect everything",
     "alternatives": [],
     "matchKeywords": [
       "memory.cpp",
@@ -3443,7 +3601,8 @@
       "ai-memory",
       "ai-tools",
       "cli"
-    ]
+    ],
+    "overview": "memory.cpp is a local-first, pre-inference context compiler. It turns repository history — decisions, fixes, traces, tests, rules, and prior agent work — into ever sees the request. Fewer tokens, a larger reusable prefix, stale and harmful context blocked, and a reproducible record of exactly what was sent."
   },
   {
     "slug": "pos-awesome",
@@ -3521,7 +3680,8 @@
       "rag",
       "llm workflow",
       "ai agent"
-    ]
+    ],
+    "installUrl": "https://docs.dify.ai/en/quick-start"
   },
   {
     "slug": "gopass",
@@ -3545,11 +3705,14 @@
       "Self-Hosted Teams"
     ],
     "keyFeatures": [
-      "Open-source Security & Privacy repository (gopasspw/gopass)",
-      "Licensed under MIT (Go)",
-      "Community-maintained on GitHub"
+      "Fast to use. Fuzzy search, an interactive shell with tab-completion, built-in TOTP, clipboard that clears itself.",
+      "Built for teams. Mount several stores into one tree and manage who can decrypt what with gopass recipients.",
+      "Yours, completely. Plain files in a repo you host. Works offline and on air-gapped machines.",
+      "Scriptable. gopass show -o, gopass env, a JSON API and documented exit codes for CI/CD.",
+      "Pluggable. GPG by default, age if you prefer. Git, pure-Go Git or plain files for storage.",
+      "No migration. Point gopass at your existing pass store and keep going."
     ],
-    "installSummary": "git clone https://github.com/gopasspw/gopass.git",
+    "installSummary": "brew install gopass          # macOS / Linux. Other platforms: see \"Install\" below",
     "alternatives": [],
     "matchKeywords": [
       "gopass",
@@ -3560,6 +3723,7 @@
       "hacktoberfest",
       "password-manager",
       "security"
-    ]
+    ],
+    "overview": "gopass is a drop-in replacement for pass, the standard UNIX password manager. Same idea: one encrypted file per secret, versioned in Git. With a faster interface, first-class team support and the hooks you need to automate it."
   }
 ]
