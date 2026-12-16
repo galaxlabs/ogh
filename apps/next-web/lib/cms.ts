@@ -1,4 +1,5 @@
 import type { CategoryNode, PublishedArticle, PublishedArticleDetail } from "@/lib/galaxy-ops-api";
+import { readingMinutes } from "@/lib/reading-time";
 import { fetchAllPublishedArticles, fetchCategories, fetchContentCategories, type ContentCategoryNode } from "@/lib/galaxy-ops-api";
 import { categories as staticCategories } from "@/lib/data";
 import { slugifyCategoryName } from "@/lib/data";
@@ -220,7 +221,7 @@ export function publishedArticleToArticle(
     language: article.language,
     translations: detail.translations || [],
     tags: keyword ? [keyword] : [],
-    readingTime: Math.max(1, Math.ceil((detail.body || "").split(/\s+/).filter(Boolean).length / 220)),
+    readingTime: readingMinutes(detail.body, article.reading_time),
     publishDate: article.published_at || article.updated_at || new Date().toISOString(),
     author: {
       name: "OpenGuideHub",

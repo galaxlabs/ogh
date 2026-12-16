@@ -34,6 +34,9 @@ export interface PublishedArticle {
   publication?: string;
   language?: string;
   translation_group?: string;
+  /** Minutes to read, counted by the CMS from the body (the list itself carries no body). */
+  reading_time?: number;
+  word_count?: number;
 }
 
 export interface ArticleTranslation {
